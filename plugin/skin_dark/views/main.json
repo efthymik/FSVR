@@ -1,0 +1,517 @@
+{
+ "size": [
+  1514,
+  952
+ ],
+ "fill": {
+  "image": "backgrounds/main"
+ },
+ "fit": true,
+ "widgets": [
+  {
+   "type": "embed",
+   "name": "topbar",
+   "rect": [
+    0,
+    0,
+    1514,
+    134
+   ],
+   "view": "topbar"
+  },
+  {
+   "type": "button",
+   "name": "tab_browser",
+   "rect": [
+    6,
+    136,
+    154,
+    44
+   ],
+   "layer": 4,
+   "fill": {
+    "image": "buttons/tab_1"
+   },
+   "text": {
+    "text": "Browser",
+    "font": "tab_caption",
+    "align": "center",
+    "valign": "middle",
+    "onFont": "tab_caption_active"
+   },
+   "pad": [
+    4,
+    2,
+    4,
+    10
+   ],
+   "hoverTiles": true,
+   "action": {
+    "goto": "page_library",
+    "stack": "pages"
+   },
+   "showIf": {
+    "param": "gui.hide_editor",
+    "equals": 0
+   },
+   "tip": "Preset browser: performances, voices and Fseqs"
+  },
+  {
+   "type": "button",
+   "name": "tab_performance",
+   "rect": [
+    160,
+    136,
+    154,
+    44
+   ],
+   "layer": 4,
+   "fill": {
+    "image": "buttons/tab_2"
+   },
+   "text": {
+    "text": "Performance",
+    "font": "tab_caption",
+    "align": "center",
+    "valign": "middle",
+    "onFont": "tab_caption_active"
+   },
+   "pad": [
+    4,
+    2,
+    4,
+    10
+   ],
+   "hoverTiles": true,
+   "action": {
+    "goto": "page_master",
+    "stack": "pages"
+   },
+   "showIf": {
+    "param": "gui.hide_editor",
+    "equals": 0
+   },
+   "tip": "The performance's global settings"
+  },
+  {
+   "type": "button",
+   "name": "tab_parts",
+   "rect": [
+    314,
+    136,
+    154,
+    44
+   ],
+   "layer": 4,
+   "fill": {
+    "image": "buttons/tab_3"
+   },
+   "text": {
+    "text": "Parts",
+    "font": "tab_caption",
+    "align": "center",
+    "valign": "middle",
+    "onFont": "tab_caption_active"
+   },
+   "pad": [
+    4,
+    2,
+    4,
+    10
+   ],
+   "hoverTiles": true,
+   "action": {
+    "goto": "page_parts",
+    "stack": "pages"
+   },
+   "showIf": {
+    "param": "gui.hide_editor",
+    "equals": 0
+   },
+   "tip": "The four parts' settings"
+  },
+  {
+   "type": "button",
+   "name": "tab_quick",
+   "rect": [
+    468,
+    136,
+    154,
+    44
+   ],
+   "layer": 4,
+   "fill": {
+    "image": "buttons/tab_4"
+   },
+   "text": {
+    "text": "Quick Control",
+    "font": "tab_caption",
+    "align": "center",
+    "valign": "middle",
+    "onFont": "tab_caption_active"
+   },
+   "pad": [
+    4,
+    2,
+    4,
+    10
+   ],
+   "hoverTiles": true,
+   "action": {
+    "goto": "page_quick",
+    "stack": "pages"
+   },
+   "showIf": {
+    "param": "gui.hide_editor",
+    "equals": 0
+   },
+   "tip": "Quick edits"
+  },
+  {
+   "type": "button",
+   "name": "tab_operators",
+   "rect": [
+    622,
+    136,
+    154,
+    44
+   ],
+   "layer": 4,
+   "fill": {
+    "image": "buttons/tab_5"
+   },
+   "text": {
+    "text": "Operators",
+    "font": "tab_caption",
+    "align": "center",
+    "valign": "middle",
+    "onFont": "tab_caption_active"
+   },
+   "pad": [
+    4,
+    2,
+    4,
+    10
+   ],
+   "hoverTiles": true,
+   "action": {
+    "goto": "page_operator",
+    "stack": "pages"
+   },
+   "showIf": {
+    "param": "gui.hide_editor",
+    "equals": 0
+   },
+   "tip": "The operators, their envelopes, the modulation, key scaling, filter and pitch",
+   "onIf": {
+    "any": [
+     {
+      "stack": "pages",
+      "view": "page_operator"
+     },
+     {
+      "stack": "pages",
+      "view": "page_all_ops"
+     },
+     {
+      "stack": "pages",
+      "view": "page_all_envs"
+     },
+     {
+      "stack": "pages",
+      "view": "page_mod_matrix"
+     },
+     {
+      "stack": "pages",
+      "view": "page_key_scaling"
+     },
+     {
+      "stack": "pages",
+      "view": "page_filter"
+     },
+     {
+      "stack": "pages",
+      "view": "page_pitch"
+     }
+    ]
+   }
+  },
+  {
+   "type": "button",
+   "name": "tab_fseq",
+   "rect": [
+    776,
+    136,
+    154,
+    44
+   ],
+   "layer": 4,
+   "fill": {
+    "image": "buttons/tab_6"
+   },
+   "text": {
+    "text": "Fseq",
+    "font": "tab_caption",
+    "align": "center",
+    "valign": "middle",
+    "onFont": "tab_caption_active"
+   },
+   "pad": [
+    4,
+    2,
+    4,
+    10
+   ],
+   "hoverTiles": true,
+   "action": {
+    "goto": "page_fseq",
+    "stack": "pages"
+   },
+   "showIf": {
+    "param": "gui.hide_editor",
+    "equals": 0
+   },
+   "tip": "Format Sequencing (Fseq)"
+  },
+  {
+   "type": "button",
+   "name": "tab_effects",
+   "rect": [
+    930,
+    136,
+    154,
+    44
+   ],
+   "layer": 4,
+   "fill": {
+    "image": "buttons/tab_7"
+   },
+   "text": {
+    "text": "Effects",
+    "font": "tab_caption",
+    "align": "center",
+    "valign": "middle",
+    "onFont": "tab_caption_active"
+   },
+   "pad": [
+    4,
+    2,
+    4,
+    10
+   ],
+   "hoverTiles": true,
+   "action": {
+    "goto": "page_fx",
+    "stack": "pages"
+   },
+   "showIf": {
+    "param": "gui.hide_editor",
+    "equals": 0
+   },
+   "tip": "Insertion, variation, reverb and EQ"
+  },
+  {
+   "type": "button",
+   "name": "tab_options",
+   "rect": [
+    1084,
+    136,
+    154,
+    44
+   ],
+   "layer": 4,
+   "fill": {
+    "image": "buttons/tab_8"
+   },
+   "text": {
+    "text": "Options",
+    "font": "tab_caption",
+    "align": "center",
+    "valign": "middle",
+    "onFont": "tab_caption_active"
+   },
+   "pad": [
+    4,
+    2,
+    4,
+    10
+   ],
+   "hoverTiles": true,
+   "action": {
+    "goto": "page_options",
+    "stack": "pages"
+   },
+   "showIf": {
+    "param": "gui.hide_editor",
+    "equals": 0
+   },
+   "tip": "Options: the keyboard, the display, startup, quality, and in the standalone audio and MIDI"
+  },
+  {
+   "type": "embed",
+   "name": "pages",
+   "rect": [
+    8,
+    172,
+    1235,
+    566
+   ],
+   "view": "page_library",
+   "showIf": {
+    "param": "gui.hide_editor",
+    "equals": 0
+   }
+  },
+  {
+   "type": "embed",
+   "name": "opcol",
+   "rect": [
+    1251,
+    138,
+    255,
+    600
+   ],
+   "view": "opcol",
+   "showIf": {
+    "param": "gui.hide_editor",
+    "equals": 0
+   }
+  },
+  {
+   "type": "embed",
+   "name": "keys",
+   "rect": [
+    0,
+    738,
+    1514,
+    185
+   ],
+   "view": "keys",
+   "showIf": {
+    "all": [
+     {
+      "param": "gui.hide_keys",
+      "equals": 0
+     },
+     {
+      "param": "gui.hide_editor",
+      "equals": 0
+     },
+     {
+      "param": "gui.keys_top",
+      "equals": 0
+     }
+    ]
+   },
+   "fit": true
+  },
+  {
+   "type": "embed",
+   "name": "keys_top",
+   "rect": [
+    0,
+    738,
+    1514,
+    214
+   ],
+   "view": "keys_top",
+   "showIf": {
+    "all": [
+     {
+      "param": "gui.hide_keys",
+      "equals": 0
+     },
+     {
+      "param": "gui.hide_editor",
+      "equals": 0
+     },
+     {
+      "param": "gui.keys_top",
+      "equals": 1
+     }
+    ]
+   },
+   "fit": true
+  },
+  {
+   "type": "embed",
+   "name": "keys_bar",
+   "rect": [
+    0,
+    738,
+    1514,
+    6
+   ],
+   "view": "keys_hidden",
+   "showIf": {
+    "all": [
+     {
+      "param": "gui.hide_keys",
+      "equals": 1
+     },
+     {
+      "param": "gui.hide_editor",
+      "equals": 0
+     }
+    ]
+   },
+   "fit": true
+  },
+  {
+   "type": "embed",
+   "name": "keys_up",
+   "rect": [
+    0,
+    134,
+    1514,
+    185
+   ],
+   "view": "keys",
+   "showIf": {
+    "all": [
+     {
+      "param": "gui.hide_keys",
+      "equals": 0
+     },
+     {
+      "param": "gui.hide_editor",
+      "equals": 1
+     },
+     {
+      "param": "gui.keys_top",
+      "equals": 0
+     }
+    ]
+   },
+   "fit": true
+  },
+  {
+   "type": "embed",
+   "name": "keys_top_up",
+   "rect": [
+    0,
+    134,
+    1514,
+    214
+   ],
+   "view": "keys_top",
+   "showIf": {
+    "all": [
+     {
+      "param": "gui.hide_keys",
+      "equals": 0
+     },
+     {
+      "param": "gui.hide_editor",
+      "equals": 1
+     },
+     {
+      "param": "gui.keys_top",
+      "equals": 1
+     }
+    ]
+   },
+   "fit": true
+  }
+ ]
+}

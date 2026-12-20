@@ -1,0 +1,529 @@
+{
+ "size": [
+  740,
+  268
+ ],
+ "widgets": [
+  {
+   "type": "plate",
+   "name": "frame",
+   "rect": [
+    0,
+    20,
+    740,
+    248
+   ],
+   "layer": 0,
+   "fill": {
+    "image": "panels/group_box_light_tab"
+   }
+  },
+  {
+   "type": "plate",
+   "name": "title",
+   "rect": [
+    0,
+    0,
+    100,
+    20
+   ],
+   "layer": 0,
+   "text": {
+    "text": "Special",
+    "font": "caption_grey_12",
+    "align": "left"
+   },
+   "pad": [
+    22,
+    4,
+    22,
+    0
+   ],
+   "fill": {
+    "image": "panels/group_tab_light"
+   }
+  },
+  {
+   "type": "plate",
+   "name": "fx_label",
+   "rect": [
+    16,
+    38,
+    220,
+    18
+   ],
+   "fill": {
+    "colour": "@caption"
+   },
+   "text": {
+    "text": "Effects",
+    "font": "caption_grey_12",
+    "align": "left"
+   },
+   "pad": [
+    8,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "type": "button",
+   "name": "fx_off",
+   "rect": [
+    246,
+    36,
+    180,
+    24
+   ],
+   "fill": {
+    "image": "buttons/dark_wide"
+   },
+   "press": "up",
+   "pressedTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "text": {
+    "text": "Initialize",
+    "font": "caption_white_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    1,
+    2,
+    0
+   ],
+   "action": {
+    "data": {
+     "opt.request": "fx_off"
+    }
+   },
+   "tip": "Sets all effects to none, and flattens the equalizer"
+  },
+  {
+   "type": "plate",
+   "name": "init_label",
+   "rect": [
+    16,
+    68,
+    220,
+    18
+   ],
+   "fill": {
+    "colour": "@caption"
+   },
+   "text": {
+    "text": "Initialize",
+    "font": "caption_grey_12",
+    "align": "left"
+   },
+   "pad": [
+    8,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "type": "button",
+   "name": "init_patch",
+   "rect": [
+    246,
+    66,
+    180,
+    24
+   ],
+   "fill": {
+    "image": "buttons/dark_wide"
+   },
+   "press": "up",
+   "pressedTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "text": {
+    "text": "Current Patch",
+    "font": "caption_white_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    1,
+    2,
+    0
+   ],
+   "action": {
+    "modal": "dialog_init_patch"
+   },
+   "tip": "Loads the init patch, retaining the system settings"
+  },
+  {
+   "type": "button",
+   "name": "init_all",
+   "rect": [
+    434,
+    66,
+    180,
+    24
+   ],
+   "fill": {
+    "image": "buttons/dark_wide"
+   },
+   "press": "up",
+   "pressedTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "text": {
+    "text": "Everything",
+    "font": "caption_white_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    1,
+    2,
+    0
+   ],
+   "action": {
+    "modal": "dialog_init"
+   },
+   "tip": "Resets the system settings back to default and loads the init patch"
+  },
+  {
+   "type": "plate",
+   "name": "speed_label",
+   "rect": [
+    16,
+    109,
+    220,
+    18
+   ],
+   "fill": {
+    "colour": "@caption"
+   },
+   "text": {
+    "text": "Quality",
+    "font": "caption_grey_12",
+    "align": "left"
+   },
+   "pad": [
+    8,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "speed_track",
+   "rect": [
+    330,
+    107,
+    240,
+    20
+   ],
+   "fill": {
+    "image": "faders/track_h"
+   }
+  },
+  {
+   "type": "dial",
+   "name": "speed",
+   "rect": [
+    323,
+    96,
+    255,
+    42
+   ],
+   "image": "faders/pot_cap",
+   "slider": true,
+   "vertical": false,
+   "sensitivity": 1.5,
+   "fine": 0.2,
+   "wheel": 0.34,
+   "reset": "default",
+   "param": "opt.speed",
+   "tip": "Full is the FS1R engine as measured. Subsequent steps gate quiet operators sooner and work out pitch and level less often, saving CPU"
+  },
+  {
+   "type": "plate",
+   "name": "speed_0",
+   "rect": [
+    314,
+    138,
+    60,
+    18
+   ],
+   "layer": 1,
+   "text": {
+    "text": "Full",
+    "font": "caption_grey_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    0,
+    2,
+    0
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "speed_1",
+   "rect": [
+    385,
+    138,
+    60,
+    18
+   ],
+   "layer": 1,
+   "text": {
+    "text": "Good",
+    "font": "caption_grey_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    0,
+    2,
+    0
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "speed_2",
+   "rect": [
+    455,
+    138,
+    60,
+    18
+   ],
+   "layer": 1,
+   "text": {
+    "text": "Fast",
+    "font": "caption_grey_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    0,
+    2,
+    0
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "speed_3",
+   "rect": [
+    526,
+    138,
+    60,
+    18
+   ],
+   "layer": 1,
+   "text": {
+    "text": "Fastest",
+    "font": "caption_grey_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    0,
+    2,
+    0
+   ]
+  },
+  {
+   "type": "button",
+   "name": "filter32",
+   "rect": [
+    16,
+    166,
+    708,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "Process filter on all voices",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    8,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    2,
+    2
+   ],
+   "param": "opt.filter32",
+   "tip": "When enabled, the original FS1R limitation of a maximum of 16 voice filters is bypassed"
+  },
+  {
+   "type": "plate",
+   "name": "poly_label",
+   "rect": [
+    16,
+    209,
+    220,
+    18
+   ],
+   "fill": {
+    "colour": "@caption"
+   },
+   "text": {
+    "text": "Polyphony",
+    "font": "caption_grey_12",
+    "align": "left"
+   },
+   "pad": [
+    8,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "poly_track",
+   "rect": [
+    330,
+    207,
+    240,
+    20
+   ],
+   "fill": {
+    "image": "faders/track_h"
+   }
+  },
+  {
+   "type": "dial",
+   "name": "poly",
+   "rect": [
+    323,
+    196,
+    255,
+    42
+   ],
+   "image": "faders/pot_cap",
+   "slider": true,
+   "vertical": false,
+   "sensitivity": 1.5,
+   "fine": 0.2,
+   "wheel": 0.34,
+   "reset": "default",
+   "param": "opt.poly",
+   "tip": "FS1R had a maximum of 32 voices of polyphony. This setting allows extending the limit. Note reserve setting for parts and CPU requirements will scale accordingly!"
+  },
+  {
+   "type": "plate",
+   "name": "poly_0",
+   "rect": [
+    314,
+    238,
+    60,
+    18
+   ],
+   "layer": 1,
+   "text": {
+    "text": "32",
+    "font": "caption_grey_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    0,
+    2,
+    0
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "poly_1",
+   "rect": [
+    385,
+    238,
+    60,
+    18
+   ],
+   "layer": 1,
+   "text": {
+    "text": "64",
+    "font": "caption_grey_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    0,
+    2,
+    0
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "poly_2",
+   "rect": [
+    455,
+    238,
+    60,
+    18
+   ],
+   "layer": 1,
+   "text": {
+    "text": "96",
+    "font": "caption_grey_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    0,
+    2,
+    0
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "poly_3",
+   "rect": [
+    526,
+    238,
+    60,
+    18
+   ],
+   "layer": 1,
+   "text": {
+    "text": "128",
+    "font": "caption_grey_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    0,
+    2,
+    0
+   ]
+  }
+ ]
+}

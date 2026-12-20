@@ -81570,9 +81570,9 @@
     "onFont": "caption_white_12"
    },
    "pad": [
+    1,
     2,
-    2,
-    2,
+    1,
     2
    ],
    "hoverTiles": true,
@@ -81727,9 +81727,9 @@
     "onFont": "caption_white_12"
    },
    "pad": [
+    1,
     2,
-    2,
-    2,
+    1,
     2
    ],
    "hoverTiles": true,
@@ -81884,9 +81884,9 @@
     "onFont": "caption_white_12"
    },
    "pad": [
+    1,
     2,
-    2,
-    2,
+    1,
     2
    ],
    "hoverTiles": true,

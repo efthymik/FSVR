@@ -1,0 +1,274 @@
+{
+ "size": [
+  1235,
+  38
+ ],
+ "widgets": [
+  {
+   "type": "plate",
+   "name": "header_bar",
+   "rect": [
+    5,
+    0,
+    1225,
+    38
+   ],
+   "layer": 0,
+   "fill": {
+    "image": "library/toolbar_bar"
+   }
+  },
+  {
+   "type": "button",
+   "name": "tab_all_ops",
+   "rect": [
+    6,
+    8,
+    110,
+    29
+   ],
+   "fill": {
+    "image": "buttons/library_blank_narrow"
+   },
+   "press": "up",
+   "pressOffset": [
+    1,
+    1
+   ],
+   "text": {
+    "text": "Overview",
+    "font": "library_row_white_12",
+    "align": "center",
+    "valign": "middle",
+    "onFont": "library_row_active_12"
+   },
+   "pad": [
+    2,
+    0,
+    2,
+    0
+   ],
+   "tip": "Shows an overview of most important parameters for all operators",
+   "action": {
+    "goto": "page_all_ops",
+    "stack": "pages"
+   }
+  },
+  {
+   "type": "button",
+   "name": "tab_operator",
+   "rect": [
+    116,
+    8,
+    110,
+    29
+   ],
+   "fill": {
+    "image": "buttons/library_blank_narrow"
+   },
+   "press": "up",
+   "pressOffset": [
+    1,
+    1
+   ],
+   "text": {
+    "text": "Operator",
+    "font": "library_row_white_12",
+    "align": "center",
+    "valign": "middle",
+    "onFont": "library_row_active_12"
+   },
+   "pad": [
+    2,
+    0,
+    2,
+    0
+   ],
+   "tip": "Every setting of the currently focused operator",
+   "action": {
+    "goto": "page_operator",
+    "stack": "pages"
+   }
+  },
+  {
+   "type": "button",
+   "name": "tab_filter",
+   "rect": [
+    226,
+    8,
+    90,
+    29
+   ],
+   "fill": {
+    "image": "buttons/library_blank_narrow"
+   },
+   "press": "up",
+   "pressOffset": [
+    1,
+    1
+   ],
+   "text": {
+    "text": "Filter",
+    "font": "library_row_white_12",
+    "align": "center",
+    "valign": "middle",
+    "onFont": "library_row_active_12"
+   },
+   "pad": [
+    2,
+    0,
+    2,
+    0
+   ],
+   "tip": "Currently selected part's filter and its envelope",
+   "action": {
+    "goto": "page_filter",
+    "stack": "pages"
+   }
+  },
+  {
+   "type": "button",
+   "name": "tab_pitch",
+   "rect": [
+    316,
+    8,
+    90,
+    29
+   ],
+   "fill": {
+    "image": "buttons/library_blank_narrow"
+   },
+   "press": "up",
+   "pressOffset": [
+    1,
+    1
+   ],
+   "text": {
+    "text": "Pitch",
+    "font": "library_row_white_12",
+    "align": "center",
+    "valign": "middle",
+    "onFont": "library_row_active_12"
+   },
+   "pad": [
+    2,
+    0,
+    2,
+    0
+   ],
+   "tip": "Tuning, portamento and pitch envelope",
+   "action": {
+    "goto": "page_pitch",
+    "stack": "pages"
+   }
+  },
+  {
+   "type": "button",
+   "name": "tab_all_envs",
+   "rect": [
+    406,
+    8,
+    110,
+    29
+   ],
+   "fill": {
+    "image": "buttons/library_blank_narrow"
+   },
+   "press": "up",
+   "pressOffset": [
+    1,
+    1
+   ],
+   "text": {
+    "text": "Envelopes",
+    "font": "library_row_white_12",
+    "align": "center",
+    "valign": "middle",
+    "onFont": "library_row_active_12"
+   },
+   "pad": [
+    2,
+    0,
+    2,
+    0
+   ],
+   "tip": "All operator envelopes",
+   "action": {
+    "goto": "page_all_envs",
+    "stack": "pages"
+   }
+  },
+  {
+   "type": "button",
+   "name": "tab_key_scaling",
+   "rect": [
+    516,
+    8,
+    120,
+    29
+   ],
+   "fill": {
+    "image": "buttons/library_blank_narrow"
+   },
+   "press": "up",
+   "pressOffset": [
+    1,
+    1
+   ],
+   "text": {
+    "text": "Key Scaling",
+    "font": "library_row_white_12",
+    "align": "center",
+    "valign": "middle",
+    "onFont": "library_row_active_12"
+   },
+   "pad": [
+    2,
+    0,
+    2,
+    0
+   ],
+   "tip": "Level and rate scaling across the keyboard",
+   "action": {
+    "goto": "page_key_scaling",
+    "stack": "pages"
+   }
+  },
+  {
+   "type": "button",
+   "name": "tab_mod_matrix",
+   "rect": [
+    636,
+    8,
+    120,
+    29
+   ],
+   "fill": {
+    "image": "buttons/library_blank_narrow"
+   },
+   "press": "up",
+   "pressOffset": [
+    1,
+    1
+   ],
+   "text": {
+    "text": "Modulation",
+    "font": "library_row_white_12",
+    "align": "center",
+    "valign": "middle",
+    "onFont": "library_row_active_12"
+   },
+   "pad": [
+    2,
+    0,
+    2,
+    0
+   ],
+   "tip": "LFOs, Formant and FM control, controller sets",
+   "action": {
+    "goto": "page_mod_matrix",
+    "stack": "pages"
+   }
+  }
+ ]
+}

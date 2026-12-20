@@ -1,0 +1,2973 @@
+{
+ "size": [
+  1235,
+  566
+ ],
+ "widgets": [
+  {
+   "type": "embed",
+   "name": "subtabs",
+   "rect": [
+    0,
+    0,
+    1235,
+    38
+   ],
+   "view": "ops_tabs"
+  },
+  {
+   "type": "plate",
+   "name": "matrix_title",
+   "rect": [
+    821,
+    45,
+    104,
+    23
+   ],
+   "layer": 4,
+   "text": {
+    "text": "Algorithm",
+    "font": "caption_white_12",
+    "align": "left"
+   },
+   "pad": [
+    22,
+    4,
+    18,
+    0
+   ],
+   "fill": {
+    "image": "panels/group_tab_dark"
+   }
+  },
+  {
+   "type": "embed",
+   "name": "fm_matrix",
+   "rect": [
+    821,
+    65,
+    408,
+    472
+   ],
+   "view": "fm_matrix",
+   "layer": 3
+  },
+  {
+   "type": "plate",
+   "name": "ks_title",
+   "rect": [
+    14,
+    46,
+    126,
+    20
+   ],
+   "layer": 0,
+   "text": {
+    "text": "Level Scaling",
+    "font": "caption_grey_12",
+    "align": "left"
+   },
+   "pad": [
+    22,
+    4,
+    22,
+    0
+   ],
+   "fill": {
+    "image": "panels/group_tab"
+   }
+  },
+  {
+   "type": "plate",
+   "name": "head_break",
+   "rect": [
+    411,
+    45,
+    80,
+    21
+   ],
+   "layer": 0,
+   "text": {
+    "text": "Break",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "head_l_depth",
+   "rect": [
+    459,
+    45,
+    80,
+    21
+   ],
+   "layer": 0,
+   "text": {
+    "text": "L Depth",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "head_l_curve",
+   "rect": [
+    519,
+    45,
+    80,
+    21
+   ],
+   "layer": 0,
+   "text": {
+    "text": "L Curve",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "head_r_depth",
+   "rect": [
+    583,
+    45,
+    80,
+    21
+   ],
+   "layer": 0,
+   "text": {
+    "text": "R Depth",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "head_r_curve",
+   "rect": [
+    643,
+    45,
+    80,
+    21
+   ],
+   "layer": 0,
+   "text": {
+    "text": "R Curve",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "head_noise",
+   "rect": [
+    717,
+    45,
+    80,
+    21
+   ],
+   "layer": 0,
+   "text": {
+    "text": "Noise",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "row_1_bg",
+   "rect": [
+    14,
+    66,
+    778,
+    53
+   ],
+   "layer": 0,
+   "fill": {
+    "image": "panels/group_box_tab"
+   },
+   "context": [
+    {
+     "label": "Operator 1",
+     "value": 0,
+     "disabled": true
+    },
+    {
+     "separator": true
+    },
+    {
+     "label": "Copy Operator",
+     "value": 1,
+     "action": {
+      "data": {
+       "clip.request": "copy operator.{layer} op.1.{layer}. .{part}"
+      }
+     }
+    },
+    {
+     "label": "Paste Operator",
+     "value": 2,
+     "action": {
+      "data": {
+       "clip.request": "paste operator.{layer} op.1.{layer}. .{part}"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "type": "button",
+   "name": "op_1",
+   "rect": [
+    19,
+    80,
+    28,
+    24
+   ],
+   "text": {
+    "text": "1",
+    "font": "op_chip_ink",
+    "align": "center",
+    "valign": "middle",
+    "onFont": "op_chip_white"
+   },
+   "press": "up",
+   "pressOffset": [
+    1,
+    1
+   ],
+   "action": {
+    "goto": "page_operator",
+    "stack": "pages",
+    "set": {
+     "op": "1"
+    }
+   },
+   "tip": "Operator 1's page",
+   "fill": {
+    "image": "buttons/op_key",
+    "tint": "@op1"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "hoverTiles": true
+  },
+  {
+   "type": "plate",
+   "name": "curve_1_screen",
+   "rect": [
+    57,
+    72,
+    360,
+    41
+   ],
+   "fill": {
+    "colour": "#1a1e22ff"
+   },
+   "surface": false
+  },
+  {
+   "type": "custom",
+   "name": "curve_1",
+   "rect": [
+    57,
+    72,
+    360,
+    41
+   ],
+   "kind": "level_scale",
+   "surface": false,
+   "breakPoint": "op.1.v.ls_break.{part}",
+   "leftDepth": "op.1.v.ls_left_depth.{part}",
+   "rightDepth": "op.1.v.ls_right_depth.{part}",
+   "leftCurve": "op.1.v.ls_left_curve.{part}",
+   "rightCurve": "op.1.v.ls_right_curve.{part}",
+   "line": "@op1_line",
+   "grid": "#ffffff24",
+   "dots": "#ff8a6bff"
+  },
+  {
+   "type": "plate",
+   "name": "ks_1_frame",
+   "rect": [
+    424,
+    71,
+    299,
+    43
+   ],
+   "layer": 1,
+   "fill": {
+    "image": "panels/inset_light_inv"
+   }
+  },
+  {
+   "type": "number",
+   "name": "break_1",
+   "rect": [
+    427,
+    83,
+    48,
+    18
+   ],
+   "fill": {
+    "image": "panels/label_plate_inv"
+   },
+   "text": {
+    "text": "",
+    "font": "value_dark_12_inv",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "op.1.v.ls_break.{part}",
+   "tip": "Break point"
+  },
+  {
+   "type": "number",
+   "name": "left_depth_1",
+   "rect": [
+    478,
+    83,
+    42,
+    18
+   ],
+   "fill": {
+    "image": "panels/label_plate_inv"
+   },
+   "text": {
+    "text": "",
+    "font": "value_dark_12_inv",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "op.1.v.ls_left_depth.{part}"
+  },
+  {
+   "type": "dropdown",
+   "name": "left_curve_1",
+   "rect": [
+    524,
+    83,
+    70,
+    18
+   ],
+   "fill": {
+    "image": "buttons/dropdown_small_inv"
+   },
+   "text": {
+    "text": "...",
+    "font": "value_dark_12_inv",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    21,
+    2
+   ],
+   "pressOffset": [
+    2,
+    2
+   ],
+   "items": [
+    {
+     "label": "-Lin",
+     "value": 0
+    },
+    {
+     "label": "-Exp",
+     "value": 1
+    },
+    {
+     "label": "+Exp",
+     "value": 2
+    },
+    {
+     "label": "+Lin",
+     "value": 3
+    }
+   ],
+   "captionFromItem": true,
+   "param": "op.1.v.ls_left_curve.{part}"
+  },
+  {
+   "type": "number",
+   "name": "right_depth_1",
+   "rect": [
+    602,
+    83,
+    42,
+    18
+   ],
+   "fill": {
+    "image": "panels/label_plate_inv"
+   },
+   "text": {
+    "text": "",
+    "font": "value_dark_12_inv",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "op.1.v.ls_right_depth.{part}"
+  },
+  {
+   "type": "dropdown",
+   "name": "right_curve_1",
+   "rect": [
+    648,
+    83,
+    70,
+    18
+   ],
+   "fill": {
+    "image": "buttons/dropdown_small_inv"
+   },
+   "text": {
+    "text": "...",
+    "font": "value_dark_12_inv",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    21,
+    2
+   ],
+   "pressOffset": [
+    2,
+    2
+   ],
+   "items": [
+    {
+     "label": "-Lin",
+     "value": 0
+    },
+    {
+     "label": "-Exp",
+     "value": 1
+    },
+    {
+     "label": "+Exp",
+     "value": 2
+    },
+    {
+     "label": "+Lin",
+     "value": 3
+    }
+   ],
+   "captionFromItem": true,
+   "param": "op.1.v.ls_right_curve.{part}"
+  },
+  {
+   "type": "number",
+   "name": "noise_key_1",
+   "rect": [
+    733,
+    83,
+    50,
+    18
+   ],
+   "fill": {
+    "image": "panels/label_plate"
+   },
+   "text": {
+    "text": "",
+    "font": "value_dark_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "op.1.u.level_key_scale.{part}",
+   "tip": "The unvoiced (noise) operator's level key scaling, its only key scaling"
+  },
+  {
+   "type": "plate",
+   "name": "row_2_bg",
+   "rect": [
+    14,
+    125,
+    778,
+    53
+   ],
+   "layer": 0,
+   "fill": {
+    "image": "panels/group_box"
+   },
+   "context": [
+    {
+     "label": "Operator 2",
+     "value": 0,
+     "disabled": true
+    },
+    {
+     "separator": true
+    },
+    {
+     "label": "Copy Operator",
+     "value": 1,
+     "action": {
+      "data": {
+       "clip.request": "copy operator.{layer} op.2.{layer}. .{part}"
+      }
+     }
+    },
+    {
+     "label": "Paste Operator",
+     "value": 2,
+     "action": {
+      "data": {
+       "clip.request": "paste operator.{layer} op.2.{layer}. .{part}"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "type": "button",
+   "name": "op_2",
+   "rect": [
+    19,
+    139,
+    28,
+    24
+   ],
+   "text": {
+    "text": "2",
+    "font": "op_chip_ink",
+    "align": "center",
+    "valign": "middle",
+    "onFont": "op_chip_white"
+   },
+   "press": "up",
+   "pressOffset": [
+    1,
+    1
+   ],
+   "action": {
+    "goto": "page_operator",
+    "stack": "pages",
+    "set": {
+     "op": "2"
+    }
+   },
+   "tip": "Operator 2's page",
+   "fill": {
+    "image": "buttons/op_key",
+    "tint": "@op2"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "hoverTiles": true
+  },
+  {
+   "type": "plate",
+   "name": "curve_2_screen",
+   "rect": [
+    57,
+    131,
+    360,
+    41
+   ],
+   "fill": {
+    "colour": "#1a1e22ff"
+   },
+   "surface": false
+  },
+  {
+   "type": "custom",
+   "name": "curve_2",
+   "rect": [
+    57,
+    131,
+    360,
+    41
+   ],
+   "kind": "level_scale",
+   "surface": false,
+   "breakPoint": "op.2.v.ls_break.{part}",
+   "leftDepth": "op.2.v.ls_left_depth.{part}",
+   "rightDepth": "op.2.v.ls_right_depth.{part}",
+   "leftCurve": "op.2.v.ls_left_curve.{part}",
+   "rightCurve": "op.2.v.ls_right_curve.{part}",
+   "line": "@op2_line",
+   "grid": "#ffffff24",
+   "dots": "#ff8a6bff"
+  },
+  {
+   "type": "plate",
+   "name": "ks_2_frame",
+   "rect": [
+    424,
+    130,
+    299,
+    43
+   ],
+   "layer": 1,
+   "fill": {
+    "image": "panels/inset_light_inv"
+   }
+  },
+  {
+   "type": "number",
+   "name": "break_2",
+   "rect": [
+    427,
+    142,
+    48,
+    18
+   ],
+   "fill": {
+    "image": "panels/label_plate_inv"
+   },
+   "text": {
+    "text": "",
+    "font": "value_dark_12_inv",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "op.2.v.ls_break.{part}",
+   "tip": "Break point"
+  },
+  {
+   "type": "number",
+   "name": "left_depth_2",
+   "rect": [
+    478,
+    142,
+    42,
+    18
+   ],
+   "fill": {
+    "image": "panels/label_plate_inv"
+   },
+   "text": {
+    "text": "",
+    "font": "value_dark_12_inv",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "op.2.v.ls_left_depth.{part}"
+  },
+  {
+   "type": "dropdown",
+   "name": "left_curve_2",
+   "rect": [
+    524,
+    142,
+    70,
+    18
+   ],
+   "fill": {
+    "image": "buttons/dropdown_small_inv"
+   },
+   "text": {
+    "text": "...",
+    "font": "value_dark_12_inv",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    21,
+    2
+   ],
+   "pressOffset": [
+    2,
+    2
+   ],
+   "items": [
+    {
+     "label": "-Lin",
+     "value": 0
+    },
+    {
+     "label": "-Exp",
+     "value": 1
+    },
+    {
+     "label": "+Exp",
+     "value": 2
+    },
+    {
+     "label": "+Lin",
+     "value": 3
+    }
+   ],
+   "captionFromItem": true,
+   "param": "op.2.v.ls_left_curve.{part}"
+  },
+  {
+   "type": "number",
+   "name": "right_depth_2",
+   "rect": [
+    602,
+    142,
+    42,
+    18
+   ],
+   "fill": {
+    "image": "panels/label_plate_inv"
+   },
+   "text": {
+    "text": "",
+    "font": "value_dark_12_inv",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "op.2.v.ls_right_depth.{part}"
+  },
+  {
+   "type": "dropdown",
+   "name": "right_curve_2",
+   "rect": [
+    648,
+    142,
+    70,
+    18
+   ],
+   "fill": {
+    "image": "buttons/dropdown_small_inv"
+   },
+   "text": {
+    "text": "...",
+    "font": "value_dark_12_inv",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    21,
+    2
+   ],
+   "pressOffset": [
+    2,
+    2
+   ],
+   "items": [
+    {
+     "label": "-Lin",
+     "value": 0
+    },
+    {
+     "label": "-Exp",
+     "value": 1
+    },
+    {
+     "label": "+Exp",
+     "value": 2
+    },
+    {
+     "label": "+Lin",
+     "value": 3
+    }
+   ],
+   "captionFromItem": true,
+   "param": "op.2.v.ls_right_curve.{part}"
+  },
+  {
+   "type": "number",
+   "name": "noise_key_2",
+   "rect": [
+    733,
+    142,
+    50,
+    18
+   ],
+   "fill": {
+    "image": "panels/label_plate"
+   },
+   "text": {
+    "text": "",
+    "font": "value_dark_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "op.2.u.level_key_scale.{part}",
+   "tip": "The unvoiced (noise) operator's level key scaling, its only key scaling"
+  },
+  {
+   "type": "plate",
+   "name": "row_3_bg",
+   "rect": [
+    14,
+    183,
+    778,
+    53
+   ],
+   "layer": 0,
+   "fill": {
+    "image": "panels/group_box"
+   },
+   "context": [
+    {
+     "label": "Operator 3",
+     "value": 0,
+     "disabled": true
+    },
+    {
+     "separator": true
+    },
+    {
+     "label": "Copy Operator",
+     "value": 1,
+     "action": {
+      "data": {
+       "clip.request": "copy operator.{layer} op.3.{layer}. .{part}"
+      }
+     }
+    },
+    {
+     "label": "Paste Operator",
+     "value": 2,
+     "action": {
+      "data": {
+       "clip.request": "paste operator.{layer} op.3.{layer}. .{part}"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "type": "button",
+   "name": "op_3",
+   "rect": [
+    19,
+    197,
+    28,
+    24
+   ],
+   "text": {
+    "text": "3",
+    "font": "op_chip_ink",
+    "align": "center",
+    "valign": "middle",
+    "onFont": "op_chip_white"
+   },
+   "press": "up",
+   "pressOffset": [
+    1,
+    1
+   ],
+   "action": {
+    "goto": "page_operator",
+    "stack": "pages",
+    "set": {
+     "op": "3"
+    }
+   },
+   "tip": "Operator 3's page",
+   "fill": {
+    "image": "buttons/op_key",
+    "tint": "@op3"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "hoverTiles": true
+  },
+  {
+   "type": "plate",
+   "name": "curve_3_screen",
+   "rect": [
+    57,
+    189,
+    360,
+    41
+   ],
+   "fill": {
+    "colour": "#1a1e22ff"
+   },
+   "surface": false
+  },
+  {
+   "type": "custom",
+   "name": "curve_3",
+   "rect": [
+    57,
+    189,
+    360,
+    41
+   ],
+   "kind": "level_scale",
+   "surface": false,
+   "breakPoint": "op.3.v.ls_break.{part}",
+   "leftDepth": "op.3.v.ls_left_depth.{part}",
+   "rightDepth": "op.3.v.ls_right_depth.{part}",
+   "leftCurve": "op.3.v.ls_left_curve.{part}",
+   "rightCurve": "op.3.v.ls_right_curve.{part}",
+   "line": "@op3_line",
+   "grid": "#ffffff24",
+   "dots": "#ff8a6bff"
+  },
+  {
+   "type": "plate",
+   "name": "ks_3_frame",
+   "rect": [
+    424,
+    188,
+    299,
+    43
+   ],
+   "layer": 1,
+   "fill": {
+    "image": "panels/inset_light_inv"
+   }
+  },
+  {
+   "type": "number",
+   "name": "break_3",
+   "rect": [
+    427,
+    200,
+    48,
+    18
+   ],
+   "fill": {
+    "image": "panels/label_plate_inv"
+   },
+   "text": {
+    "text": "",
+    "font": "value_dark_12_inv",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "op.3.v.ls_break.{part}",
+   "tip": "Break point"
+  },
+  {
+   "type": "number",
+   "name": "left_depth_3",
+   "rect": [
+    478,
+    200,
+    42,
+    18
+   ],
+   "fill": {
+    "image": "panels/label_plate_inv"
+   },
+   "text": {
+    "text": "",
+    "font": "value_dark_12_inv",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "op.3.v.ls_left_depth.{part}"
+  },
+  {
+   "type": "dropdown",
+   "name": "left_curve_3",
+   "rect": [
+    524,
+    200,
+    70,
+    18
+   ],
+   "fill": {
+    "image": "buttons/dropdown_small_inv"
+   },
+   "text": {
+    "text": "...",
+    "font": "value_dark_12_inv",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    21,
+    2
+   ],
+   "pressOffset": [
+    2,
+    2
+   ],
+   "items": [
+    {
+     "label": "-Lin",
+     "value": 0
+    },
+    {
+     "label": "-Exp",
+     "value": 1
+    },
+    {
+     "label": "+Exp",
+     "value": 2
+    },
+    {
+     "label": "+Lin",
+     "value": 3
+    }
+   ],
+   "captionFromItem": true,
+   "param": "op.3.v.ls_left_curve.{part}"
+  },
+  {
+   "type": "number",
+   "name": "right_depth_3",
+   "rect": [
+    602,
+    200,
+    42,
+    18
+   ],
+   "fill": {
+    "image": "panels/label_plate_inv"
+   },
+   "text": {
+    "text": "",
+    "font": "value_dark_12_inv",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "op.3.v.ls_right_depth.{part}"
+  },
+  {
+   "type": "dropdown",
+   "name": "right_curve_3",
+   "rect": [
+    648,
+    200,
+    70,
+    18
+   ],
+   "fill": {
+    "image": "buttons/dropdown_small_inv"
+   },
+   "text": {
+    "text": "...",
+    "font": "value_dark_12_inv",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    21,
+    2
+   ],
+   "pressOffset": [
+    2,
+    2
+   ],
+   "items": [
+    {
+     "label": "-Lin",
+     "value": 0
+    },
+    {
+     "label": "-Exp",
+     "value": 1
+    },
+    {
+     "label": "+Exp",
+     "value": 2
+    },
+    {
+     "label": "+Lin",
+     "value": 3
+    }
+   ],
+   "captionFromItem": true,
+   "param": "op.3.v.ls_right_curve.{part}"
+  },
+  {
+   "type": "number",
+   "name": "noise_key_3",
+   "rect": [
+    733,
+    200,
+    50,
+    18
+   ],
+   "fill": {
+    "image": "panels/label_plate"
+   },
+   "text": {
+    "text": "",
+    "font": "value_dark_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "op.3.u.level_key_scale.{part}",
+   "tip": "The unvoiced (noise) operator's level key scaling, its only key scaling"
+  },
+  {
+   "type": "plate",
+   "name": "row_4_bg",
+   "rect": [
+    14,
+    242,
+    778,
+    53
+   ],
+   "layer": 0,
+   "fill": {
+    "image": "panels/group_box"
+   },
+   "context": [
+    {
+     "label": "Operator 4",
+     "value": 0,
+     "disabled": true
+    },
+    {
+     "separator": true
+    },
+    {
+     "label": "Copy Operator",
+     "value": 1,
+     "action": {
+      "data": {
+       "clip.request": "copy operator.{layer} op.4.{layer}. .{part}"
+      }
+     }
+    },
+    {
+     "label": "Paste Operator",
+     "value": 2,
+     "action": {
+      "data": {
+       "clip.request": "paste operator.{layer} op.4.{layer}. .{part}"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "type": "button",
+   "name": "op_4",
+   "rect": [
+    19,
+    256,
+    28,
+    24
+   ],
+   "text": {
+    "text": "4",
+    "font": "op_chip_ink",
+    "align": "center",
+    "valign": "middle",
+    "onFont": "op_chip_white"
+   },
+   "press": "up",
+   "pressOffset": [
+    1,
+    1
+   ],
+   "action": {
+    "goto": "page_operator",
+    "stack": "pages",
+    "set": {
+     "op": "4"
+    }
+   },
+   "tip": "Operator 4's page",
+   "fill": {
+    "image": "buttons/op_key",
+    "tint": "@op4"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "hoverTiles": true
+  },
+  {
+   "type": "plate",
+   "name": "curve_4_screen",
+   "rect": [
+    57,
+    248,
+    360,
+    41
+   ],
+   "fill": {
+    "colour": "#1a1e22ff"
+   },
+   "surface": false
+  },
+  {
+   "type": "custom",
+   "name": "curve_4",
+   "rect": [
+    57,
+    248,
+    360,
+    41
+   ],
+   "kind": "level_scale",
+   "surface": false,
+   "breakPoint": "op.4.v.ls_break.{part}",
+   "leftDepth": "op.4.v.ls_left_depth.{part}",
+   "rightDepth": "op.4.v.ls_right_depth.{part}",
+   "leftCurve": "op.4.v.ls_left_curve.{part}",
+   "rightCurve": "op.4.v.ls_right_curve.{part}",
+   "line": "@op4_line",
+   "grid": "#ffffff24",
+   "dots": "#ff8a6bff"
+  },
+  {
+   "type": "plate",
+   "name": "ks_4_frame",
+   "rect": [
+    424,
+    247,
+    299,
+    43
+   ],
+   "layer": 1,
+   "fill": {
+    "image": "panels/inset_light_inv"
+   }
+  },
+  {
+   "type": "number",
+   "name": "break_4",
+   "rect": [
+    427,
+    259,
+    48,
+    18
+   ],
+   "fill": {
+    "image": "panels/label_plate_inv"
+   },
+   "text": {
+    "text": "",
+    "font": "value_dark_12_inv",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "op.4.v.ls_break.{part}",
+   "tip": "Break point"
+  },
+  {
+   "type": "number",
+   "name": "left_depth_4",
+   "rect": [
+    478,
+    259,
+    42,
+    18
+   ],
+   "fill": {
+    "image": "panels/label_plate_inv"
+   },
+   "text": {
+    "text": "",
+    "font": "value_dark_12_inv",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "op.4.v.ls_left_depth.{part}"
+  },
+  {
+   "type": "dropdown",
+   "name": "left_curve_4",
+   "rect": [
+    524,
+    259,
+    70,
+    18
+   ],
+   "fill": {
+    "image": "buttons/dropdown_small_inv"
+   },
+   "text": {
+    "text": "...",
+    "font": "value_dark_12_inv",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    21,
+    2
+   ],
+   "pressOffset": [
+    2,
+    2
+   ],
+   "items": [
+    {
+     "label": "-Lin",
+     "value": 0
+    },
+    {
+     "label": "-Exp",
+     "value": 1
+    },
+    {
+     "label": "+Exp",
+     "value": 2
+    },
+    {
+     "label": "+Lin",
+     "value": 3
+    }
+   ],
+   "captionFromItem": true,
+   "param": "op.4.v.ls_left_curve.{part}"
+  },
+  {
+   "type": "number",
+   "name": "right_depth_4",
+   "rect": [
+    602,
+    259,
+    42,
+    18
+   ],
+   "fill": {
+    "image": "panels/label_plate_inv"
+   },
+   "text": {
+    "text": "",
+    "font": "value_dark_12_inv",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "op.4.v.ls_right_depth.{part}"
+  },
+  {
+   "type": "dropdown",
+   "name": "right_curve_4",
+   "rect": [
+    648,
+    259,
+    70,
+    18
+   ],
+   "fill": {
+    "image": "buttons/dropdown_small_inv"
+   },
+   "text": {
+    "text": "...",
+    "font": "value_dark_12_inv",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    21,
+    2
+   ],
+   "pressOffset": [
+    2,
+    2
+   ],
+   "items": [
+    {
+     "label": "-Lin",
+     "value": 0
+    },
+    {
+     "label": "-Exp",
+     "value": 1
+    },
+    {
+     "label": "+Exp",
+     "value": 2
+    },
+    {
+     "label": "+Lin",
+     "value": 3
+    }
+   ],
+   "captionFromItem": true,
+   "param": "op.4.v.ls_right_curve.{part}"
+  },
+  {
+   "type": "number",
+   "name": "noise_key_4",
+   "rect": [
+    733,
+    259,
+    50,
+    18
+   ],
+   "fill": {
+    "image": "panels/label_plate"
+   },
+   "text": {
+    "text": "",
+    "font": "value_dark_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "op.4.u.level_key_scale.{part}",
+   "tip": "The unvoiced (noise) operator's level key scaling, its only key scaling"
+  },
+  {
+   "type": "plate",
+   "name": "row_5_bg",
+   "rect": [
+    14,
+    300,
+    778,
+    53
+   ],
+   "layer": 0,
+   "fill": {
+    "image": "panels/group_box"
+   },
+   "context": [
+    {
+     "label": "Operator 5",
+     "value": 0,
+     "disabled": true
+    },
+    {
+     "separator": true
+    },
+    {
+     "label": "Copy Operator",
+     "value": 1,
+     "action": {
+      "data": {
+       "clip.request": "copy operator.{layer} op.5.{layer}. .{part}"
+      }
+     }
+    },
+    {
+     "label": "Paste Operator",
+     "value": 2,
+     "action": {
+      "data": {
+       "clip.request": "paste operator.{layer} op.5.{layer}. .{part}"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "type": "button",
+   "name": "op_5",
+   "rect": [
+    19,
+    314,
+    28,
+    24
+   ],
+   "text": {
+    "text": "5",
+    "font": "op_chip_ink",
+    "align": "center",
+    "valign": "middle",
+    "onFont": "op_chip_white"
+   },
+   "press": "up",
+   "pressOffset": [
+    1,
+    1
+   ],
+   "action": {
+    "goto": "page_operator",
+    "stack": "pages",
+    "set": {
+     "op": "5"
+    }
+   },
+   "tip": "Operator 5's page",
+   "fill": {
+    "image": "buttons/op_key",
+    "tint": "@op5"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "hoverTiles": true
+  },
+  {
+   "type": "plate",
+   "name": "curve_5_screen",
+   "rect": [
+    57,
+    306,
+    360,
+    41
+   ],
+   "fill": {
+    "colour": "#1a1e22ff"
+   },
+   "surface": false
+  },
+  {
+   "type": "custom",
+   "name": "curve_5",
+   "rect": [
+    57,
+    306,
+    360,
+    41
+   ],
+   "kind": "level_scale",
+   "surface": false,
+   "breakPoint": "op.5.v.ls_break.{part}",
+   "leftDepth": "op.5.v.ls_left_depth.{part}",
+   "rightDepth": "op.5.v.ls_right_depth.{part}",
+   "leftCurve": "op.5.v.ls_left_curve.{part}",
+   "rightCurve": "op.5.v.ls_right_curve.{part}",
+   "line": "@op5_line",
+   "grid": "#ffffff24",
+   "dots": "#ff8a6bff"
+  },
+  {
+   "type": "plate",
+   "name": "ks_5_frame",
+   "rect": [
+    424,
+    305,
+    299,
+    43
+   ],
+   "layer": 1,
+   "fill": {
+    "image": "panels/inset_light_inv"
+   }
+  },
+  {
+   "type": "number",
+   "name": "break_5",
+   "rect": [
+    427,
+    317,
+    48,
+    18
+   ],
+   "fill": {
+    "image": "panels/label_plate_inv"
+   },
+   "text": {
+    "text": "",
+    "font": "value_dark_12_inv",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "op.5.v.ls_break.{part}",
+   "tip": "Break point"
+  },
+  {
+   "type": "number",
+   "name": "left_depth_5",
+   "rect": [
+    478,
+    317,
+    42,
+    18
+   ],
+   "fill": {
+    "image": "panels/label_plate_inv"
+   },
+   "text": {
+    "text": "",
+    "font": "value_dark_12_inv",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "op.5.v.ls_left_depth.{part}"
+  },
+  {
+   "type": "dropdown",
+   "name": "left_curve_5",
+   "rect": [
+    524,
+    317,
+    70,
+    18
+   ],
+   "fill": {
+    "image": "buttons/dropdown_small_inv"
+   },
+   "text": {
+    "text": "...",
+    "font": "value_dark_12_inv",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    21,
+    2
+   ],
+   "pressOffset": [
+    2,
+    2
+   ],
+   "items": [
+    {
+     "label": "-Lin",
+     "value": 0
+    },
+    {
+     "label": "-Exp",
+     "value": 1
+    },
+    {
+     "label": "+Exp",
+     "value": 2
+    },
+    {
+     "label": "+Lin",
+     "value": 3
+    }
+   ],
+   "captionFromItem": true,
+   "param": "op.5.v.ls_left_curve.{part}"
+  },
+  {
+   "type": "number",
+   "name": "right_depth_5",
+   "rect": [
+    602,
+    317,
+    42,
+    18
+   ],
+   "fill": {
+    "image": "panels/label_plate_inv"
+   },
+   "text": {
+    "text": "",
+    "font": "value_dark_12_inv",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "op.5.v.ls_right_depth.{part}"
+  },
+  {
+   "type": "dropdown",
+   "name": "right_curve_5",
+   "rect": [
+    648,
+    317,
+    70,
+    18
+   ],
+   "fill": {
+    "image": "buttons/dropdown_small_inv"
+   },
+   "text": {
+    "text": "...",
+    "font": "value_dark_12_inv",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    21,
+    2
+   ],
+   "pressOffset": [
+    2,
+    2
+   ],
+   "items": [
+    {
+     "label": "-Lin",
+     "value": 0
+    },
+    {
+     "label": "-Exp",
+     "value": 1
+    },
+    {
+     "label": "+Exp",
+     "value": 2
+    },
+    {
+     "label": "+Lin",
+     "value": 3
+    }
+   ],
+   "captionFromItem": true,
+   "param": "op.5.v.ls_right_curve.{part}"
+  },
+  {
+   "type": "number",
+   "name": "noise_key_5",
+   "rect": [
+    733,
+    317,
+    50,
+    18
+   ],
+   "fill": {
+    "image": "panels/label_plate"
+   },
+   "text": {
+    "text": "",
+    "font": "value_dark_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "op.5.u.level_key_scale.{part}",
+   "tip": "The unvoiced (noise) operator's level key scaling, its only key scaling"
+  },
+  {
+   "type": "plate",
+   "name": "row_6_bg",
+   "rect": [
+    14,
+    359,
+    778,
+    53
+   ],
+   "layer": 0,
+   "fill": {
+    "image": "panels/group_box"
+   },
+   "context": [
+    {
+     "label": "Operator 6",
+     "value": 0,
+     "disabled": true
+    },
+    {
+     "separator": true
+    },
+    {
+     "label": "Copy Operator",
+     "value": 1,
+     "action": {
+      "data": {
+       "clip.request": "copy operator.{layer} op.6.{layer}. .{part}"
+      }
+     }
+    },
+    {
+     "label": "Paste Operator",
+     "value": 2,
+     "action": {
+      "data": {
+       "clip.request": "paste operator.{layer} op.6.{layer}. .{part}"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "type": "button",
+   "name": "op_6",
+   "rect": [
+    19,
+    373,
+    28,
+    24
+   ],
+   "text": {
+    "text": "6",
+    "font": "op_chip_ink",
+    "align": "center",
+    "valign": "middle",
+    "onFont": "op_chip_white"
+   },
+   "press": "up",
+   "pressOffset": [
+    1,
+    1
+   ],
+   "action": {
+    "goto": "page_operator",
+    "stack": "pages",
+    "set": {
+     "op": "6"
+    }
+   },
+   "tip": "Operator 6's page",
+   "fill": {
+    "image": "buttons/op_key",
+    "tint": "@op6"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "hoverTiles": true
+  },
+  {
+   "type": "plate",
+   "name": "curve_6_screen",
+   "rect": [
+    57,
+    365,
+    360,
+    41
+   ],
+   "fill": {
+    "colour": "#1a1e22ff"
+   },
+   "surface": false
+  },
+  {
+   "type": "custom",
+   "name": "curve_6",
+   "rect": [
+    57,
+    365,
+    360,
+    41
+   ],
+   "kind": "level_scale",
+   "surface": false,
+   "breakPoint": "op.6.v.ls_break.{part}",
+   "leftDepth": "op.6.v.ls_left_depth.{part}",
+   "rightDepth": "op.6.v.ls_right_depth.{part}",
+   "leftCurve": "op.6.v.ls_left_curve.{part}",
+   "rightCurve": "op.6.v.ls_right_curve.{part}",
+   "line": "@op6_line",
+   "grid": "#ffffff24",
+   "dots": "#ff8a6bff"
+  },
+  {
+   "type": "plate",
+   "name": "ks_6_frame",
+   "rect": [
+    424,
+    364,
+    299,
+    43
+   ],
+   "layer": 1,
+   "fill": {
+    "image": "panels/inset_light_inv"
+   }
+  },
+  {
+   "type": "number",
+   "name": "break_6",
+   "rect": [
+    427,
+    376,
+    48,
+    18
+   ],
+   "fill": {
+    "image": "panels/label_plate_inv"
+   },
+   "text": {
+    "text": "",
+    "font": "value_dark_12_inv",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "op.6.v.ls_break.{part}",
+   "tip": "Break point"
+  },
+  {
+   "type": "number",
+   "name": "left_depth_6",
+   "rect": [
+    478,
+    376,
+    42,
+    18
+   ],
+   "fill": {
+    "image": "panels/label_plate_inv"
+   },
+   "text": {
+    "text": "",
+    "font": "value_dark_12_inv",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "op.6.v.ls_left_depth.{part}"
+  },
+  {
+   "type": "dropdown",
+   "name": "left_curve_6",
+   "rect": [
+    524,
+    376,
+    70,
+    18
+   ],
+   "fill": {
+    "image": "buttons/dropdown_small_inv"
+   },
+   "text": {
+    "text": "...",
+    "font": "value_dark_12_inv",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    21,
+    2
+   ],
+   "pressOffset": [
+    2,
+    2
+   ],
+   "items": [
+    {
+     "label": "-Lin",
+     "value": 0
+    },
+    {
+     "label": "-Exp",
+     "value": 1
+    },
+    {
+     "label": "+Exp",
+     "value": 2
+    },
+    {
+     "label": "+Lin",
+     "value": 3
+    }
+   ],
+   "captionFromItem": true,
+   "param": "op.6.v.ls_left_curve.{part}"
+  },
+  {
+   "type": "number",
+   "name": "right_depth_6",
+   "rect": [
+    602,
+    376,
+    42,
+    18
+   ],
+   "fill": {
+    "image": "panels/label_plate_inv"
+   },
+   "text": {
+    "text": "",
+    "font": "value_dark_12_inv",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "op.6.v.ls_right_depth.{part}"
+  },
+  {
+   "type": "dropdown",
+   "name": "right_curve_6",
+   "rect": [
+    648,
+    376,
+    70,
+    18
+   ],
+   "fill": {
+    "image": "buttons/dropdown_small_inv"
+   },
+   "text": {
+    "text": "...",
+    "font": "value_dark_12_inv",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    21,
+    2
+   ],
+   "pressOffset": [
+    2,
+    2
+   ],
+   "items": [
+    {
+     "label": "-Lin",
+     "value": 0
+    },
+    {
+     "label": "-Exp",
+     "value": 1
+    },
+    {
+     "label": "+Exp",
+     "value": 2
+    },
+    {
+     "label": "+Lin",
+     "value": 3
+    }
+   ],
+   "captionFromItem": true,
+   "param": "op.6.v.ls_right_curve.{part}"
+  },
+  {
+   "type": "number",
+   "name": "noise_key_6",
+   "rect": [
+    733,
+    376,
+    50,
+    18
+   ],
+   "fill": {
+    "image": "panels/label_plate"
+   },
+   "text": {
+    "text": "",
+    "font": "value_dark_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "op.6.u.level_key_scale.{part}",
+   "tip": "The unvoiced (noise) operator's level key scaling, its only key scaling"
+  },
+  {
+   "type": "plate",
+   "name": "row_7_bg",
+   "rect": [
+    14,
+    418,
+    778,
+    53
+   ],
+   "layer": 0,
+   "fill": {
+    "image": "panels/group_box"
+   },
+   "context": [
+    {
+     "label": "Operator 7",
+     "value": 0,
+     "disabled": true
+    },
+    {
+     "separator": true
+    },
+    {
+     "label": "Copy Operator",
+     "value": 1,
+     "action": {
+      "data": {
+       "clip.request": "copy operator.{layer} op.7.{layer}. .{part}"
+      }
+     }
+    },
+    {
+     "label": "Paste Operator",
+     "value": 2,
+     "action": {
+      "data": {
+       "clip.request": "paste operator.{layer} op.7.{layer}. .{part}"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "type": "button",
+   "name": "op_7",
+   "rect": [
+    19,
+    432,
+    28,
+    24
+   ],
+   "text": {
+    "text": "7",
+    "font": "op_chip_ink",
+    "align": "center",
+    "valign": "middle",
+    "onFont": "op_chip_white"
+   },
+   "press": "up",
+   "pressOffset": [
+    1,
+    1
+   ],
+   "action": {
+    "goto": "page_operator",
+    "stack": "pages",
+    "set": {
+     "op": "7"
+    }
+   },
+   "tip": "Operator 7's page",
+   "fill": {
+    "image": "buttons/op_key",
+    "tint": "@op7"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "hoverTiles": true
+  },
+  {
+   "type": "plate",
+   "name": "curve_7_screen",
+   "rect": [
+    57,
+    424,
+    360,
+    41
+   ],
+   "fill": {
+    "colour": "#1a1e22ff"
+   },
+   "surface": false
+  },
+  {
+   "type": "custom",
+   "name": "curve_7",
+   "rect": [
+    57,
+    424,
+    360,
+    41
+   ],
+   "kind": "level_scale",
+   "surface": false,
+   "breakPoint": "op.7.v.ls_break.{part}",
+   "leftDepth": "op.7.v.ls_left_depth.{part}",
+   "rightDepth": "op.7.v.ls_right_depth.{part}",
+   "leftCurve": "op.7.v.ls_left_curve.{part}",
+   "rightCurve": "op.7.v.ls_right_curve.{part}",
+   "line": "@op7_line",
+   "grid": "#ffffff24",
+   "dots": "#ff8a6bff"
+  },
+  {
+   "type": "plate",
+   "name": "ks_7_frame",
+   "rect": [
+    424,
+    423,
+    299,
+    43
+   ],
+   "layer": 1,
+   "fill": {
+    "image": "panels/inset_light_inv"
+   }
+  },
+  {
+   "type": "number",
+   "name": "break_7",
+   "rect": [
+    427,
+    435,
+    48,
+    18
+   ],
+   "fill": {
+    "image": "panels/label_plate_inv"
+   },
+   "text": {
+    "text": "",
+    "font": "value_dark_12_inv",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "op.7.v.ls_break.{part}",
+   "tip": "Break point"
+  },
+  {
+   "type": "number",
+   "name": "left_depth_7",
+   "rect": [
+    478,
+    435,
+    42,
+    18
+   ],
+   "fill": {
+    "image": "panels/label_plate_inv"
+   },
+   "text": {
+    "text": "",
+    "font": "value_dark_12_inv",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "op.7.v.ls_left_depth.{part}"
+  },
+  {
+   "type": "dropdown",
+   "name": "left_curve_7",
+   "rect": [
+    524,
+    435,
+    70,
+    18
+   ],
+   "fill": {
+    "image": "buttons/dropdown_small_inv"
+   },
+   "text": {
+    "text": "...",
+    "font": "value_dark_12_inv",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    21,
+    2
+   ],
+   "pressOffset": [
+    2,
+    2
+   ],
+   "items": [
+    {
+     "label": "-Lin",
+     "value": 0
+    },
+    {
+     "label": "-Exp",
+     "value": 1
+    },
+    {
+     "label": "+Exp",
+     "value": 2
+    },
+    {
+     "label": "+Lin",
+     "value": 3
+    }
+   ],
+   "captionFromItem": true,
+   "param": "op.7.v.ls_left_curve.{part}"
+  },
+  {
+   "type": "number",
+   "name": "right_depth_7",
+   "rect": [
+    602,
+    435,
+    42,
+    18
+   ],
+   "fill": {
+    "image": "panels/label_plate_inv"
+   },
+   "text": {
+    "text": "",
+    "font": "value_dark_12_inv",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "op.7.v.ls_right_depth.{part}"
+  },
+  {
+   "type": "dropdown",
+   "name": "right_curve_7",
+   "rect": [
+    648,
+    435,
+    70,
+    18
+   ],
+   "fill": {
+    "image": "buttons/dropdown_small_inv"
+   },
+   "text": {
+    "text": "...",
+    "font": "value_dark_12_inv",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    21,
+    2
+   ],
+   "pressOffset": [
+    2,
+    2
+   ],
+   "items": [
+    {
+     "label": "-Lin",
+     "value": 0
+    },
+    {
+     "label": "-Exp",
+     "value": 1
+    },
+    {
+     "label": "+Exp",
+     "value": 2
+    },
+    {
+     "label": "+Lin",
+     "value": 3
+    }
+   ],
+   "captionFromItem": true,
+   "param": "op.7.v.ls_right_curve.{part}"
+  },
+  {
+   "type": "number",
+   "name": "noise_key_7",
+   "rect": [
+    733,
+    435,
+    50,
+    18
+   ],
+   "fill": {
+    "image": "panels/label_plate"
+   },
+   "text": {
+    "text": "",
+    "font": "value_dark_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "op.7.u.level_key_scale.{part}",
+   "tip": "The unvoiced (noise) operator's level key scaling, its only key scaling"
+  },
+  {
+   "type": "plate",
+   "name": "row_8_bg",
+   "rect": [
+    14,
+    477,
+    778,
+    53
+   ],
+   "layer": 0,
+   "fill": {
+    "image": "panels/group_box"
+   },
+   "context": [
+    {
+     "label": "Operator 8",
+     "value": 0,
+     "disabled": true
+    },
+    {
+     "separator": true
+    },
+    {
+     "label": "Copy Operator",
+     "value": 1,
+     "action": {
+      "data": {
+       "clip.request": "copy operator.{layer} op.8.{layer}. .{part}"
+      }
+     }
+    },
+    {
+     "label": "Paste Operator",
+     "value": 2,
+     "action": {
+      "data": {
+       "clip.request": "paste operator.{layer} op.8.{layer}. .{part}"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "type": "button",
+   "name": "op_8",
+   "rect": [
+    19,
+    491,
+    28,
+    24
+   ],
+   "text": {
+    "text": "8",
+    "font": "op_chip_ink",
+    "align": "center",
+    "valign": "middle",
+    "onFont": "op_chip_white"
+   },
+   "press": "up",
+   "pressOffset": [
+    1,
+    1
+   ],
+   "action": {
+    "goto": "page_operator",
+    "stack": "pages",
+    "set": {
+     "op": "8"
+    }
+   },
+   "tip": "Operator 8's page",
+   "fill": {
+    "image": "buttons/op_key",
+    "tint": "@op8"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "hoverTiles": true
+  },
+  {
+   "type": "plate",
+   "name": "curve_8_screen",
+   "rect": [
+    57,
+    483,
+    360,
+    41
+   ],
+   "fill": {
+    "colour": "#1a1e22ff"
+   },
+   "surface": false
+  },
+  {
+   "type": "custom",
+   "name": "curve_8",
+   "rect": [
+    57,
+    483,
+    360,
+    41
+   ],
+   "kind": "level_scale",
+   "surface": false,
+   "breakPoint": "op.8.v.ls_break.{part}",
+   "leftDepth": "op.8.v.ls_left_depth.{part}",
+   "rightDepth": "op.8.v.ls_right_depth.{part}",
+   "leftCurve": "op.8.v.ls_left_curve.{part}",
+   "rightCurve": "op.8.v.ls_right_curve.{part}",
+   "line": "@op8_line",
+   "grid": "#ffffff24",
+   "dots": "#ff8a6bff"
+  },
+  {
+   "type": "plate",
+   "name": "ks_8_frame",
+   "rect": [
+    424,
+    482,
+    299,
+    43
+   ],
+   "layer": 1,
+   "fill": {
+    "image": "panels/inset_light_inv"
+   }
+  },
+  {
+   "type": "number",
+   "name": "break_8",
+   "rect": [
+    427,
+    494,
+    48,
+    18
+   ],
+   "fill": {
+    "image": "panels/label_plate_inv"
+   },
+   "text": {
+    "text": "",
+    "font": "value_dark_12_inv",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "op.8.v.ls_break.{part}",
+   "tip": "Break point"
+  },
+  {
+   "type": "number",
+   "name": "left_depth_8",
+   "rect": [
+    478,
+    494,
+    42,
+    18
+   ],
+   "fill": {
+    "image": "panels/label_plate_inv"
+   },
+   "text": {
+    "text": "",
+    "font": "value_dark_12_inv",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "op.8.v.ls_left_depth.{part}"
+  },
+  {
+   "type": "dropdown",
+   "name": "left_curve_8",
+   "rect": [
+    524,
+    494,
+    70,
+    18
+   ],
+   "fill": {
+    "image": "buttons/dropdown_small_inv"
+   },
+   "text": {
+    "text": "...",
+    "font": "value_dark_12_inv",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    21,
+    2
+   ],
+   "pressOffset": [
+    2,
+    2
+   ],
+   "items": [
+    {
+     "label": "-Lin",
+     "value": 0
+    },
+    {
+     "label": "-Exp",
+     "value": 1
+    },
+    {
+     "label": "+Exp",
+     "value": 2
+    },
+    {
+     "label": "+Lin",
+     "value": 3
+    }
+   ],
+   "captionFromItem": true,
+   "param": "op.8.v.ls_left_curve.{part}"
+  },
+  {
+   "type": "number",
+   "name": "right_depth_8",
+   "rect": [
+    602,
+    494,
+    42,
+    18
+   ],
+   "fill": {
+    "image": "panels/label_plate_inv"
+   },
+   "text": {
+    "text": "",
+    "font": "value_dark_12_inv",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "op.8.v.ls_right_depth.{part}"
+  },
+  {
+   "type": "dropdown",
+   "name": "right_curve_8",
+   "rect": [
+    648,
+    494,
+    70,
+    18
+   ],
+   "fill": {
+    "image": "buttons/dropdown_small_inv"
+   },
+   "text": {
+    "text": "...",
+    "font": "value_dark_12_inv",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    21,
+    2
+   ],
+   "pressOffset": [
+    2,
+    2
+   ],
+   "items": [
+    {
+     "label": "-Lin",
+     "value": 0
+    },
+    {
+     "label": "-Exp",
+     "value": 1
+    },
+    {
+     "label": "+Exp",
+     "value": 2
+    },
+    {
+     "label": "+Lin",
+     "value": 3
+    }
+   ],
+   "captionFromItem": true,
+   "param": "op.8.v.ls_right_curve.{part}"
+  },
+  {
+   "type": "number",
+   "name": "noise_key_8",
+   "rect": [
+    733,
+    494,
+    50,
+    18
+   ],
+   "fill": {
+    "image": "panels/label_plate"
+   },
+   "text": {
+    "text": "",
+    "font": "value_dark_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "op.8.u.level_key_scale.{part}",
+   "tip": "The unvoiced (noise) operator's level key scaling, its only key scaling"
+  }
+ ]
+}

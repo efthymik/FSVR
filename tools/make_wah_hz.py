@@ -1,4 +1,4 @@
-"""The wahs' centre frequency for each Cutoff value, for the Effects page's plots (plugin/skin/data/fx_wah_hz.json).
+"""The wahs' centre frequency for each Cutoff value, for the Effects page's plots (plugin/skin/data/fx_wah_hz.json and plugin/skin_dark/data/fx_wah_hz.json).
 
 A wah is a state-variable filter whose frequency word is c^4 + bias, with c the host's cutoff word (wahCutoff,
 src/effects/host/fx_common.h) and bias the program's constant (src/effects/var_m04.cpp, ins_m04.cpp, ins_m12.cpp),
@@ -22,7 +22,8 @@ def hz(v, base, bias):
     return RATE / math.pi * math.asin((c ** 4 + bias) / 2)
 
 
-path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "plugin", "skin", "data", "fx_wah_hz.json")
-with open(path, "w", encoding="utf-8", newline="\n") as f:
-    rows = [json.dumps(["%.0f" % hz(v, base, bias) for v in range(128)]) for base, bias in ROWS]
-    f.write("[\n " + ",\n ".join(rows) + "\n]\n")
+rows_text = "[\n " + ",\n ".join(json.dumps(["%.0f" % hz(v, base, bias) for v in range(128)]) for base, bias in ROWS) + "\n]\n"
+for skin in ("skin", "skin_dark"):
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "plugin", skin, "data", "fx_wah_hz.json")
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(rows_text)

@@ -1,0 +1,2453 @@
+{
+ "size": [
+  255,
+  600
+ ],
+ "widgets": [
+  {
+   "type": "plate",
+   "name": "title",
+   "rect": [
+    12,
+    10,
+    120,
+    22
+   ],
+   "text": {
+    "text": "Operator {op}",
+    "font": "title_dark_bold_12",
+    "align": "left",
+    "valign": "middle"
+   }
+  },
+  {
+   "type": "button",
+   "name": "layer_v",
+   "rect": [
+    175,
+    10,
+    32,
+    22
+   ],
+   "fill": {
+    "image": "buttons/nav_small"
+   },
+   "text": {
+    "text": "V",
+    "font": "caption_grey_12",
+    "align": "center",
+    "valign": "middle",
+    "onFont": "caption_white_12"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "hoverTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "action": {
+    "set": {
+     "layer": "v"
+    }
+   },
+   "tip": "Voiced operators"
+  },
+  {
+   "type": "button",
+   "name": "layer_u",
+   "rect": [
+    211,
+    10,
+    32,
+    22
+   ],
+   "fill": {
+    "image": "buttons/nav_small"
+   },
+   "text": {
+    "text": "N",
+    "font": "caption_grey_12",
+    "align": "center",
+    "valign": "middle",
+    "onFont": "caption_white_12"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "hoverTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "action": {
+    "set": {
+     "layer": "u"
+    }
+   },
+   "tip": "Unvoiced (noise) operators, N on the unit"
+  },
+  {
+   "type": "button",
+   "name": "op_1",
+   "rect": [
+    12,
+    38,
+    28,
+    24
+   ],
+   "fill": {
+    "image": "buttons/op_key",
+    "tint": "@op1"
+   },
+   "text": {
+    "text": "1",
+    "font": "op_chip_ink",
+    "align": "center",
+    "valign": "middle",
+    "onFont": "op_chip_white"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "hoverTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "action": {
+    "set": {
+     "op": "1"
+    }
+   },
+   "tip": "Operator 1",
+   "context": [
+    {
+     "label": "Operator 1",
+     "value": 0,
+     "disabled": true
+    },
+    {
+     "separator": true
+    },
+    {
+     "label": "Copy Operator",
+     "value": 1,
+     "action": {
+      "data": {
+       "clip.request": "copy operator.{layer} op.1.{layer}. .{part}"
+      }
+     }
+    },
+    {
+     "label": "Paste Operator",
+     "value": 2,
+     "action": {
+      "data": {
+       "clip.request": "paste operator.{layer} op.1.{layer}. .{part}"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "type": "button",
+   "name": "op_2",
+   "rect": [
+    41,
+    38,
+    28,
+    24
+   ],
+   "fill": {
+    "image": "buttons/op_key",
+    "tint": "@op2"
+   },
+   "text": {
+    "text": "2",
+    "font": "op_chip_ink",
+    "align": "center",
+    "valign": "middle",
+    "onFont": "op_chip_white"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "hoverTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "action": {
+    "set": {
+     "op": "2"
+    }
+   },
+   "tip": "Operator 2",
+   "context": [
+    {
+     "label": "Operator 2",
+     "value": 0,
+     "disabled": true
+    },
+    {
+     "separator": true
+    },
+    {
+     "label": "Copy Operator",
+     "value": 1,
+     "action": {
+      "data": {
+       "clip.request": "copy operator.{layer} op.2.{layer}. .{part}"
+      }
+     }
+    },
+    {
+     "label": "Paste Operator",
+     "value": 2,
+     "action": {
+      "data": {
+       "clip.request": "paste operator.{layer} op.2.{layer}. .{part}"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "type": "button",
+   "name": "op_3",
+   "rect": [
+    70,
+    38,
+    28,
+    24
+   ],
+   "fill": {
+    "image": "buttons/op_key",
+    "tint": "@op3"
+   },
+   "text": {
+    "text": "3",
+    "font": "op_chip_ink",
+    "align": "center",
+    "valign": "middle",
+    "onFont": "op_chip_white"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "hoverTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "action": {
+    "set": {
+     "op": "3"
+    }
+   },
+   "tip": "Operator 3",
+   "context": [
+    {
+     "label": "Operator 3",
+     "value": 0,
+     "disabled": true
+    },
+    {
+     "separator": true
+    },
+    {
+     "label": "Copy Operator",
+     "value": 1,
+     "action": {
+      "data": {
+       "clip.request": "copy operator.{layer} op.3.{layer}. .{part}"
+      }
+     }
+    },
+    {
+     "label": "Paste Operator",
+     "value": 2,
+     "action": {
+      "data": {
+       "clip.request": "paste operator.{layer} op.3.{layer}. .{part}"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "type": "button",
+   "name": "op_4",
+   "rect": [
+    99,
+    38,
+    28,
+    24
+   ],
+   "fill": {
+    "image": "buttons/op_key",
+    "tint": "@op4"
+   },
+   "text": {
+    "text": "4",
+    "font": "op_chip_ink",
+    "align": "center",
+    "valign": "middle",
+    "onFont": "op_chip_white"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "hoverTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "action": {
+    "set": {
+     "op": "4"
+    }
+   },
+   "tip": "Operator 4",
+   "context": [
+    {
+     "label": "Operator 4",
+     "value": 0,
+     "disabled": true
+    },
+    {
+     "separator": true
+    },
+    {
+     "label": "Copy Operator",
+     "value": 1,
+     "action": {
+      "data": {
+       "clip.request": "copy operator.{layer} op.4.{layer}. .{part}"
+      }
+     }
+    },
+    {
+     "label": "Paste Operator",
+     "value": 2,
+     "action": {
+      "data": {
+       "clip.request": "paste operator.{layer} op.4.{layer}. .{part}"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "type": "button",
+   "name": "op_5",
+   "rect": [
+    128,
+    38,
+    28,
+    24
+   ],
+   "fill": {
+    "image": "buttons/op_key",
+    "tint": "@op5"
+   },
+   "text": {
+    "text": "5",
+    "font": "op_chip_ink",
+    "align": "center",
+    "valign": "middle",
+    "onFont": "op_chip_white"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "hoverTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "action": {
+    "set": {
+     "op": "5"
+    }
+   },
+   "tip": "Operator 5",
+   "context": [
+    {
+     "label": "Operator 5",
+     "value": 0,
+     "disabled": true
+    },
+    {
+     "separator": true
+    },
+    {
+     "label": "Copy Operator",
+     "value": 1,
+     "action": {
+      "data": {
+       "clip.request": "copy operator.{layer} op.5.{layer}. .{part}"
+      }
+     }
+    },
+    {
+     "label": "Paste Operator",
+     "value": 2,
+     "action": {
+      "data": {
+       "clip.request": "paste operator.{layer} op.5.{layer}. .{part}"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "type": "button",
+   "name": "op_6",
+   "rect": [
+    157,
+    38,
+    28,
+    24
+   ],
+   "fill": {
+    "image": "buttons/op_key",
+    "tint": "@op6"
+   },
+   "text": {
+    "text": "6",
+    "font": "op_chip_ink",
+    "align": "center",
+    "valign": "middle",
+    "onFont": "op_chip_white"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "hoverTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "action": {
+    "set": {
+     "op": "6"
+    }
+   },
+   "tip": "Operator 6",
+   "context": [
+    {
+     "label": "Operator 6",
+     "value": 0,
+     "disabled": true
+    },
+    {
+     "separator": true
+    },
+    {
+     "label": "Copy Operator",
+     "value": 1,
+     "action": {
+      "data": {
+       "clip.request": "copy operator.{layer} op.6.{layer}. .{part}"
+      }
+     }
+    },
+    {
+     "label": "Paste Operator",
+     "value": 2,
+     "action": {
+      "data": {
+       "clip.request": "paste operator.{layer} op.6.{layer}. .{part}"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "type": "button",
+   "name": "op_7",
+   "rect": [
+    186,
+    38,
+    28,
+    24
+   ],
+   "fill": {
+    "image": "buttons/op_key",
+    "tint": "@op7"
+   },
+   "text": {
+    "text": "7",
+    "font": "op_chip_ink",
+    "align": "center",
+    "valign": "middle",
+    "onFont": "op_chip_white"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "hoverTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "action": {
+    "set": {
+     "op": "7"
+    }
+   },
+   "tip": "Operator 7",
+   "context": [
+    {
+     "label": "Operator 7",
+     "value": 0,
+     "disabled": true
+    },
+    {
+     "separator": true
+    },
+    {
+     "label": "Copy Operator",
+     "value": 1,
+     "action": {
+      "data": {
+       "clip.request": "copy operator.{layer} op.7.{layer}. .{part}"
+      }
+     }
+    },
+    {
+     "label": "Paste Operator",
+     "value": 2,
+     "action": {
+      "data": {
+       "clip.request": "paste operator.{layer} op.7.{layer}. .{part}"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "type": "button",
+   "name": "op_8",
+   "rect": [
+    215,
+    38,
+    28,
+    24
+   ],
+   "fill": {
+    "image": "buttons/op_key",
+    "tint": "@op8"
+   },
+   "text": {
+    "text": "8",
+    "font": "op_chip_ink",
+    "align": "center",
+    "valign": "middle",
+    "onFont": "op_chip_white"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "hoverTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "action": {
+    "set": {
+     "op": "8"
+    }
+   },
+   "tip": "Operator 8",
+   "context": [
+    {
+     "label": "Operator 8",
+     "value": 0,
+     "disabled": true
+    },
+    {
+     "separator": true
+    },
+    {
+     "label": "Copy Operator",
+     "value": 1,
+     "action": {
+      "data": {
+       "clip.request": "copy operator.{layer} op.8.{layer}. .{part}"
+      }
+     }
+    },
+    {
+     "label": "Paste Operator",
+     "value": 2,
+     "action": {
+      "data": {
+       "clip.request": "paste operator.{layer} op.8.{layer}. .{part}"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "screen",
+   "rect": [
+    12,
+    68,
+    231,
+    108
+   ],
+   "layer": 2,
+   "fill": {
+    "image": "displays/op_screen"
+   },
+   "surface": false
+  },
+  {
+   "type": "dropdown",
+   "name": "form",
+   "rect": [
+    16,
+    72,
+    223,
+    22
+   ],
+   "fill": {
+    "image": "buttons/dropdown_header"
+   },
+   "text": {
+    "text": "...",
+    "font": "header_light",
+    "valign": "middle"
+   },
+   "pad": [
+    10,
+    1,
+    26,
+    1
+   ],
+   "items": [
+    {
+     "label": "Sine",
+     "value": 0
+    },
+    {
+     "label": "All 1",
+     "value": 1
+    },
+    {
+     "label": "All 2",
+     "value": 2
+    },
+    {
+     "label": "Odd 1",
+     "value": 3
+    },
+    {
+     "label": "Odd 2",
+     "value": 4
+    },
+    {
+     "label": "Res 1",
+     "value": 5
+    },
+    {
+     "label": "Res 2",
+     "value": 6
+    },
+    {
+     "label": "Formant",
+     "value": 7
+    }
+   ],
+   "captionFromItem": true,
+   "param": "op.{op}.v.form.{part}",
+   "showIf": {
+    "var": "layer",
+    "equals": "v"
+   },
+   "tip": "Spectral form. Sine: one partial. All 1 and 2: a group of harmonics from the operator's frequency up; Odd 1 and 2: the odd ones of it. Res 1 and 2: the group with a resonant peak. Formant: a band of harmonics centred on the operator's frequency, as wide as Width, the way a voice's formant is",
+   "hoverTiles": true
+  },
+  {
+   "type": "plate",
+   "name": "noise",
+   "rect": [
+    16,
+    72,
+    223,
+    22
+   ],
+   "text": {
+    "text": "Noise",
+    "font": "header_light",
+    "valign": "middle"
+   },
+   "showIf": {
+    "var": "layer",
+    "equals": "u"
+   },
+   "fill": {
+    "image": "panels/header_band"
+   },
+   "pad": [
+    10,
+    1,
+    10,
+    1
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "noise_note",
+   "rect": [
+    18,
+    104,
+    219,
+    60
+   ],
+   "text": {
+    "text": "A band of noise",
+    "font": "library_text_grey_10",
+    "align": "center",
+    "valign": "middle"
+   },
+   "showIf": {
+    "var": "layer",
+    "equals": "u"
+   }
+  },
+  {
+   "type": "plot",
+   "name": "wave",
+   "rect": [
+    20,
+    100,
+    215,
+    38
+   ],
+   "key": "live.wave.{part}.{op}",
+   "line": "@op{op}_line",
+   "showIf": {
+    "var": "layer",
+    "equals": "v"
+   },
+   "tip": "The operator's waveform alone, as the engine makes it",
+   "glow": "@op{op}_line/22"
+  },
+  {
+   "type": "plot",
+   "name": "harmonics",
+   "rect": [
+    20,
+    144,
+    215,
+    26
+   ],
+   "key": "live.harmonics.{part}.{op}",
+   "draw": "bars",
+   "line": "@op{op}_line/99",
+   "showIf": {
+    "var": "layer",
+    "equals": "v"
+   },
+   "tip": "Its first 16 harmonics: one line for Sine, a band around the operator's frequency for Formant"
+  },
+  {
+   "type": "number",
+   "name": "wave_ratio",
+   "rect": [
+    12,
+    298,
+    106,
+    20
+   ],
+   "param": "op.{op}.{layer}.coarse.{part}",
+   "text": {
+    "text": "",
+    "font": "value_dark_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "format": "%.0f",
+   "valueText": {
+    "table": "op_ratio",
+    "col": "op.{op}.{layer}.fine.{part}"
+   },
+   "showIf": {
+    "all": [
+     {
+      "var": "layer",
+      "equals": "v"
+     },
+     {
+      "param": "op.{op}.v.mode.{part}",
+      "equals": 0
+     },
+     {
+      "param": "op.{op}.v.form.{part}",
+      "notEquals": 7
+     }
+    ]
+   },
+   "fill": {
+    "image": "panels/label_plate"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "tip": "The frequency as a multiple of the note's: drag it or step it to change Coarse, and Fine for between"
+  },
+  {
+   "type": "number",
+   "name": "wave_fixed",
+   "rect": [
+    12,
+    298,
+    106,
+    20
+   ],
+   "param": "op.{op}.{layer}.coarse.{part}",
+   "text": {
+    "text": "",
+    "font": "value_dark_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "format": "%.0f",
+   "valueText": {
+    "table": "fixed_freq",
+    "col": "op.{op}.{layer}.fine.{part}"
+   },
+   "showIf": {
+    "all": [
+     {
+      "var": "layer",
+      "equals": "v"
+     },
+     {
+      "any": [
+       {
+        "param": "op.{op}.v.mode.{part}",
+        "equals": 1
+       },
+       {
+        "param": "op.{op}.v.form.{part}",
+        "equals": 7
+       }
+      ]
+     }
+    ]
+   },
+   "fill": {
+    "image": "panels/label_plate"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "tip": "The fixed frequency in Hz: drag it or step it to change Coarse, and Fine for between"
+  },
+  {
+   "type": "plate",
+   "name": "coarse_label",
+   "rect": [
+    12,
+    180,
+    58,
+    16
+   ],
+   "text": {
+    "text": "Coarse",
+    "font": "caption_grey_12",
+    "align": "center",
+    "valign": "middle"
+   }
+  },
+  {
+   "type": "dial",
+   "name": "coarse",
+   "rect": [
+    19,
+    196,
+    44,
+    44
+   ],
+   "image": "knobs/rotary_small",
+   "param": "op.{op}.{layer}.coarse.{part}",
+   "fine": 0.2,
+   "wheel": 0.05,
+   "enableIf": {
+    "any": [
+     {
+      "var": "layer",
+      "equals": "v"
+     },
+     {
+      "param": "op.{op}.u.mode.{part}",
+      "equals": 0
+     }
+    ]
+   }
+  },
+  {
+   "type": "number",
+   "name": "coarse_value",
+   "rect": [
+    12,
+    240,
+    58,
+    14
+   ],
+   "param": "op.{op}.{layer}.coarse.{part}",
+   "text": {
+    "text": "",
+    "font": "value_dark_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "enableIf": {
+    "any": [
+     {
+      "var": "layer",
+      "equals": "v"
+     },
+     {
+      "param": "op.{op}.u.mode.{part}",
+      "equals": 0
+     }
+    ]
+   }
+  },
+  {
+   "type": "plate",
+   "name": "fine_label",
+   "rect": [
+    70,
+    180,
+    58,
+    16
+   ],
+   "text": {
+    "text": "Fine",
+    "font": "caption_grey_12",
+    "align": "center",
+    "valign": "middle"
+   }
+  },
+  {
+   "type": "dial",
+   "name": "fine",
+   "rect": [
+    77,
+    196,
+    44,
+    44
+   ],
+   "image": "knobs/rotary_small",
+   "param": "op.{op}.{layer}.fine.{part}",
+   "fine": 0.2,
+   "wheel": 0.05,
+   "enableIf": {
+    "any": [
+     {
+      "var": "layer",
+      "equals": "v"
+     },
+     {
+      "param": "op.{op}.u.mode.{part}",
+      "equals": 0
+     }
+    ]
+   }
+  },
+  {
+   "type": "number",
+   "name": "fine_value",
+   "rect": [
+    70,
+    240,
+    58,
+    14
+   ],
+   "param": "op.{op}.{layer}.fine.{part}",
+   "text": {
+    "text": "",
+    "font": "value_dark_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "enableIf": {
+    "any": [
+     {
+      "var": "layer",
+      "equals": "v"
+     },
+     {
+      "param": "op.{op}.u.mode.{part}",
+      "equals": 0
+     }
+    ]
+   }
+  },
+  {
+   "type": "plate",
+   "name": "detune_label",
+   "rect": [
+    128,
+    180,
+    58,
+    16
+   ],
+   "text": {
+    "text": "Detune",
+    "font": "caption_grey_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "showIf": {
+    "var": "layer",
+    "equals": "v"
+   }
+  },
+  {
+   "type": "dial",
+   "name": "detune",
+   "rect": [
+    135,
+    196,
+    44,
+    44
+   ],
+   "image": "knobs/rotary_small",
+   "param": "op.{op}.v.detune.{part}",
+   "fine": 0.2,
+   "wheel": 0.05,
+   "showIf": {
+    "var": "layer",
+    "equals": "v"
+   }
+  },
+  {
+   "type": "number",
+   "name": "detune_value",
+   "rect": [
+    128,
+    240,
+    58,
+    14
+   ],
+   "param": "op.{op}.v.detune.{part}",
+   "text": {
+    "text": "",
+    "font": "value_dark_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "showIf": {
+    "var": "layer",
+    "equals": "v"
+   }
+  },
+  {
+   "type": "plate",
+   "name": "transpose_label",
+   "rect": [
+    66,
+    256,
+    52,
+    16
+   ],
+   "text": {
+    "text": "Trans",
+    "font": "caption_grey_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "showIf": {
+    "all": [
+     {
+      "var": "layer",
+      "equals": "v"
+     },
+     {
+      "param": "op.{op}.v.form.{part}",
+      "equals": 7
+     }
+    ]
+   }
+  },
+  {
+   "type": "number",
+   "name": "transpose",
+   "rect": [
+    66,
+    272,
+    52,
+    22
+   ],
+   "param": "op.{op}.v.transpose.{part}",
+   "text": {
+    "text": "",
+    "font": "value_dark_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "fill": {
+    "image": "panels/label_plate"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "showIf": {
+    "all": [
+     {
+      "var": "layer",
+      "equals": "v"
+     },
+     {
+      "param": "op.{op}.v.form.{part}",
+      "equals": 7
+     }
+    ]
+   },
+   "tip": "Semitones on the formant operator's pitch, -24 to +24. The formant frequency stays where Coarse and Fine put it"
+  },
+  {
+   "type": "plate",
+   "name": "bandwidth_label",
+   "rect": [
+    122,
+    180,
+    70,
+    16
+   ],
+   "text": {
+    "text": "Bandwidth",
+    "font": "caption_grey_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "showIf": {
+    "var": "layer",
+    "equals": "u"
+   }
+  },
+  {
+   "type": "dial",
+   "name": "bandwidth",
+   "rect": [
+    135,
+    196,
+    44,
+    44
+   ],
+   "image": "knobs/rotary_small",
+   "param": "op.{op}.u.bandwidth.{part}",
+   "fine": 0.2,
+   "wheel": 0.05,
+   "showIf": {
+    "var": "layer",
+    "equals": "u"
+   },
+   "tip": "Bandwidth"
+  },
+  {
+   "type": "number",
+   "name": "bandwidth_value",
+   "rect": [
+    128,
+    240,
+    58,
+    14
+   ],
+   "param": "op.{op}.u.bandwidth.{part}",
+   "text": {
+    "text": "",
+    "font": "value_dark_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "showIf": {
+    "var": "layer",
+    "equals": "u"
+   }
+  },
+  {
+   "type": "plate",
+   "name": "level_label",
+   "rect": [
+    186,
+    180,
+    58,
+    16
+   ],
+   "text": {
+    "text": "Level",
+    "font": "caption_grey_12",
+    "align": "center",
+    "valign": "middle"
+   }
+  },
+  {
+   "type": "dial",
+   "name": "level",
+   "rect": [
+    193,
+    196,
+    44,
+    44
+   ],
+   "image": "knobs/rotary_small",
+   "param": "op.{op}.{layer}.level.{part}",
+   "fine": 0.2,
+   "wheel": 0.05,
+   "enableIf": {
+    "any": [
+     {
+      "param": "op.{op}.{layer}.fseq_sw.{part}",
+      "equals": 0
+     },
+     {
+      "all": [
+       {
+        "var": "part",
+        "equals": "p1"
+       },
+       {
+        "param": "fseq.part",
+        "notEquals": 1
+       }
+      ]
+     },
+     {
+      "all": [
+       {
+        "var": "part",
+        "equals": "p2"
+       },
+       {
+        "param": "fseq.part",
+        "notEquals": 2
+       }
+      ]
+     },
+     {
+      "all": [
+       {
+        "var": "part",
+        "equals": "p3"
+       },
+       {
+        "param": "fseq.part",
+        "notEquals": 3
+       }
+      ]
+     },
+     {
+      "all": [
+       {
+        "var": "part",
+        "equals": "p4"
+       },
+       {
+        "param": "fseq.part",
+        "notEquals": 4
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "number",
+   "name": "level_value",
+   "rect": [
+    186,
+    240,
+    58,
+    14
+   ],
+   "param": "op.{op}.{layer}.level.{part}",
+   "text": {
+    "text": "",
+    "font": "value_dark_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "enableIf": {
+    "any": [
+     {
+      "param": "op.{op}.{layer}.fseq_sw.{part}",
+      "equals": 0
+     },
+     {
+      "all": [
+       {
+        "var": "part",
+        "equals": "p1"
+       },
+       {
+        "param": "fseq.part",
+        "notEquals": 1
+       }
+      ]
+     },
+     {
+      "all": [
+       {
+        "var": "part",
+        "equals": "p2"
+       },
+       {
+        "param": "fseq.part",
+        "notEquals": 2
+       }
+      ]
+     },
+     {
+      "all": [
+       {
+        "var": "part",
+        "equals": "p3"
+       },
+       {
+        "param": "fseq.part",
+        "notEquals": 3
+       }
+      ]
+     },
+     {
+      "all": [
+       {
+        "var": "part",
+        "equals": "p4"
+       },
+       {
+        "param": "fseq.part",
+        "notEquals": 4
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "fill": {
+    "image": "buttons/nav_small"
+   },
+   "text": {
+    "font": "caption_grey_12",
+    "align": "center",
+    "valign": "middle",
+    "text": "Ratio",
+    "onFont": "caption_white_12"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "hoverTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "op.{op}.v.mode.{part}",
+   "showIf": {
+    "all": [
+     {
+      "var": "layer",
+      "equals": "v"
+     },
+     {
+      "param": "op.{op}.v.form.{part}",
+      "notEquals": 7
+     }
+    ]
+   },
+   "type": "button",
+   "name": "mode_ratio",
+   "rect": [
+    12,
+    272,
+    52,
+    22
+   ],
+   "action": {
+    "value": 0
+   },
+   "tip": "Ratio: the frequency follows the note"
+  },
+  {
+   "fill": {
+    "image": "buttons/nav_small"
+   },
+   "text": {
+    "font": "caption_grey_12",
+    "align": "center",
+    "valign": "middle",
+    "text": "Fixed",
+    "onFont": "caption_white_12"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "hoverTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "param": "op.{op}.v.mode.{part}",
+   "showIf": {
+    "all": [
+     {
+      "var": "layer",
+      "equals": "v"
+     },
+     {
+      "param": "op.{op}.v.form.{part}",
+      "notEquals": 7
+     }
+    ]
+   },
+   "type": "button",
+   "name": "mode_fixed",
+   "rect": [
+    66,
+    272,
+    52,
+    22
+   ],
+   "action": {
+    "value": 1
+   },
+   "tip": "Fixed: the frequency stays put whatever the note"
+  },
+  {
+   "type": "dropdown",
+   "name": "pitch_mode",
+   "rect": [
+    12,
+    272,
+    106,
+    20
+   ],
+   "fill": {
+    "image": "buttons/dropdown_small"
+   },
+   "text": {
+    "text": "...",
+    "font": "value_dark_12",
+    "valign": "middle"
+   },
+   "pad": [
+    8,
+    2,
+    21,
+    2
+   ],
+   "pressOffset": [
+    1,
+    1
+   ],
+   "items": [
+    {
+     "label": "Normal",
+     "value": 0
+    },
+    {
+     "label": "Link FO",
+     "value": 1
+    },
+    {
+     "label": "Link FF",
+     "value": 2
+    }
+   ],
+   "captionFromItem": true,
+   "param": "op.{op}.u.mode.{part}",
+   "showIf": {
+    "var": "layer",
+    "equals": "u"
+   },
+   "tip": "Normal, following the fundamental (Link FO), or voiced operator {op}'s formant (Link FF)"
+  },
+  {
+   "type": "plate",
+   "name": "form_label",
+   "rect": [
+    12,
+    256,
+    106,
+    16
+   ],
+   "text": {
+    "text": "Frequency",
+    "font": "caption_grey_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "showIf": {
+    "all": [
+     {
+      "var": "layer",
+      "equals": "v"
+     },
+     {
+      "param": "op.{op}.v.mode.{part}",
+      "equals": 0
+     },
+     {
+      "param": "op.{op}.v.form.{part}",
+      "notEquals": 7
+     }
+    ]
+   }
+  },
+  {
+   "type": "plate",
+   "name": "freq_hz_label",
+   "rect": [
+    12,
+    256,
+    106,
+    16
+   ],
+   "text": {
+    "text": "Frequency, Hz",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "showIf": {
+    "all": [
+     {
+      "var": "layer",
+      "equals": "v"
+     },
+     {
+      "param": "op.{op}.v.mode.{part}",
+      "equals": 1
+     },
+     {
+      "param": "op.{op}.v.form.{part}",
+      "notEquals": 7
+     }
+    ]
+   }
+  },
+  {
+   "type": "plate",
+   "name": "freq_hz_frmt",
+   "rect": [
+    12,
+    256,
+    52,
+    16
+   ],
+   "text": {
+    "text": "Hz",
+    "font": "caption_grey_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "showIf": {
+    "all": [
+     {
+      "var": "layer",
+      "equals": "v"
+     },
+     {
+      "param": "op.{op}.v.form.{part}",
+      "equals": 7
+     }
+    ]
+   }
+  },
+  {
+   "type": "plate",
+   "name": "fixed_mark",
+   "rect": [
+    12,
+    272,
+    52,
+    22
+   ],
+   "fill": {
+    "colour": "@caption"
+   },
+   "text": {
+    "text": "Fixed",
+    "font": "caption_grey_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "showIf": {
+    "all": [
+     {
+      "var": "layer",
+      "equals": "v"
+     },
+     {
+      "param": "op.{op}.v.form.{part}",
+      "equals": 7
+     }
+    ]
+   },
+   "tip": "A formant frequency is fixed, in Hz"
+  },
+  {
+   "type": "plate",
+   "name": "pitch_label",
+   "rect": [
+    12,
+    256,
+    106,
+    16
+   ],
+   "text": {
+    "text": "Pitch",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "showIf": {
+    "var": "layer",
+    "equals": "u"
+   }
+  },
+  {
+   "type": "plate",
+   "name": "skirt_label",
+   "rect": [
+    128,
+    256,
+    58,
+    16
+   ],
+   "text": {
+    "text": "Skirt",
+    "font": "caption_grey_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "enableIf": {
+    "any": [
+     {
+      "var": "layer",
+      "equals": "u"
+     },
+     {
+      "param": "op.{op}.v.form.{part}",
+      "notEquals": 0
+     }
+    ]
+   }
+  },
+  {
+   "type": "dial",
+   "name": "skirt",
+   "rect": [
+    135,
+    272,
+    44,
+    44
+   ],
+   "image": "knobs/rotary_small",
+   "param": "op.{op}.{layer}.skirt.{part}",
+   "fine": 0.2,
+   "wheel": 0.05,
+   "enableIf": {
+    "any": [
+     {
+      "var": "layer",
+      "equals": "u"
+     },
+     {
+      "param": "op.{op}.v.form.{part}",
+      "notEquals": 0
+     }
+    ]
+   },
+   "tip": "How steeply the group falls away; a sine has none"
+  },
+  {
+   "type": "number",
+   "name": "skirt_value",
+   "rect": [
+    128,
+    316,
+    58,
+    14
+   ],
+   "param": "op.{op}.{layer}.skirt.{part}",
+   "text": {
+    "text": "",
+    "font": "value_dark_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "enableIf": {
+    "any": [
+     {
+      "var": "layer",
+      "equals": "u"
+     },
+     {
+      "param": "op.{op}.v.form.{part}",
+      "notEquals": 0
+     }
+    ]
+   }
+  },
+  {
+   "type": "plate",
+   "name": "band_ratio_label",
+   "rect": [
+    180,
+    256,
+    70,
+    16
+   ],
+   "text": {
+    "text": "Bandwidth",
+    "font": "caption_grey_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "showIf": {
+    "all": [
+     {
+      "var": "layer",
+      "equals": "v"
+     },
+     {
+      "param": "op.{op}.v.form.{part}",
+      "notEquals": 5
+     },
+     {
+      "param": "op.{op}.v.form.{part}",
+      "notEquals": 6
+     }
+    ]
+   },
+   "enableIf": {
+    "param": "op.{op}.v.form.{part}",
+    "atLeast": 5
+   }
+  },
+  {
+   "type": "plate",
+   "name": "band_ratio_res_label",
+   "rect": [
+    180,
+    256,
+    70,
+    16
+   ],
+   "text": {
+    "text": "Resonance",
+    "font": "caption_grey_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "showIf": {
+    "all": [
+     {
+      "var": "layer",
+      "equals": "v"
+     },
+     {
+      "any": [
+       {
+        "param": "op.{op}.v.form.{part}",
+        "equals": 5
+       },
+       {
+        "param": "op.{op}.v.form.{part}",
+        "equals": 6
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "dial",
+   "name": "band_ratio",
+   "rect": [
+    193,
+    272,
+    44,
+    44
+   ],
+   "image": "knobs/rotary_small",
+   "param": "op.{op}.v.band_ratio.{part}",
+   "fine": 0.2,
+   "wheel": 0.05,
+   "showIf": {
+    "var": "layer",
+    "equals": "v"
+   },
+   "tip": "Formant: the band's width. Res 1 and 2: the resonance. The other forms read neither (voice byte 6)",
+   "enableIf": {
+    "param": "op.{op}.v.form.{part}",
+    "atLeast": 5
+   }
+  },
+  {
+   "type": "number",
+   "name": "band_ratio_value",
+   "rect": [
+    186,
+    316,
+    58,
+    14
+   ],
+   "param": "op.{op}.v.band_ratio.{part}",
+   "text": {
+    "text": "",
+    "font": "value_dark_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "showIf": {
+    "var": "layer",
+    "equals": "v"
+   },
+   "enableIf": {
+    "param": "op.{op}.v.form.{part}",
+    "atLeast": 5
+   }
+  },
+  {
+   "type": "plate",
+   "name": "resonance_label",
+   "rect": [
+    180,
+    256,
+    70,
+    16
+   ],
+   "text": {
+    "text": "Resonance",
+    "font": "caption_grey_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "showIf": {
+    "var": "layer",
+    "equals": "u"
+   }
+  },
+  {
+   "type": "dial",
+   "name": "resonance",
+   "rect": [
+    193,
+    272,
+    44,
+    44
+   ],
+   "image": "knobs/rotary_small",
+   "param": "op.{op}.u.resonance.{part}",
+   "fine": 0.2,
+   "wheel": 0.05,
+   "showIf": {
+    "var": "layer",
+    "equals": "u"
+   },
+   "tip": "Resonance"
+  },
+  {
+   "type": "number",
+   "name": "resonance_value",
+   "rect": [
+    186,
+    316,
+    58,
+    14
+   ],
+   "param": "op.{op}.u.resonance.{part}",
+   "text": {
+    "text": "",
+    "font": "value_dark_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "showIf": {
+    "var": "layer",
+    "equals": "u"
+   }
+  },
+  {
+   "type": "plate",
+   "name": "eg_title",
+   "rect": [
+    12,
+    332,
+    160,
+    16
+   ],
+   "text": {
+    "text": "Envelope",
+    "font": "caption_grey_12",
+    "align": "left",
+    "valign": "middle"
+   }
+  },
+  {
+   "type": "plate",
+   "name": "eg_screen",
+   "rect": [
+    12,
+    350,
+    231,
+    80
+   ],
+   "layer": 2,
+   "fill": {
+    "image": "displays/op_screen"
+   },
+   "surface": false
+  },
+  {
+   "type": "custom",
+   "name": "envelope",
+   "rect": [
+    16,
+    354,
+    223,
+    72
+   ],
+   "kind": "stage_env",
+   "surface": false,
+   "start": "op.{op}.{layer}.eg_l4.{part}",
+   "sustain": 3,
+   "range": [
+    0,
+    99
+   ],
+   "points": [
+    [
+     "op.{op}.{layer}.eg_hold.{part}",
+     "op.{op}.{layer}.eg_l4.{part}"
+    ],
+    [
+     "op.{op}.{layer}.eg_t1.{part}",
+     "op.{op}.{layer}.eg_l1.{part}"
+    ],
+    [
+     "op.{op}.{layer}.eg_t2.{part}",
+     "op.{op}.{layer}.eg_l2.{part}"
+    ],
+    [
+     "op.{op}.{layer}.eg_t3.{part}",
+     "op.{op}.{layer}.eg_l3.{part}"
+    ],
+    [
+     "op.{op}.{layer}.eg_t4.{part}",
+     "op.{op}.{layer}.eg_l4.{part}"
+    ]
+   ],
+   "tip": "Drag a point to move it: sideways, the points after it move along; up and down, the stage after it keeps its length. Shift: finer. The curve is the engine's own, for middle C at velocity 64",
+   "grid": "#ffffff24",
+   "area": "@op{op}_line/40",
+   "curve": "@op{op}_line",
+   "handle": "#effff8ff",
+   "dots": "#ffffff59",
+   "area2": "@op{op}_line/05",
+   "glow": "@op{op}_line/22",
+   "ring": "#1a1e22ff",
+   "width": 1,
+   "model": "fsvr.aeg",
+   "stepsParam": "gui.eg_steps",
+   "inputs": {
+    "L1": "op.{op}.{layer}.eg_l1.{part}",
+    "L2": "op.{op}.{layer}.eg_l2.{part}",
+    "L3": "op.{op}.{layer}.eg_l3.{part}",
+    "L4": "op.{op}.{layer}.eg_l4.{part}",
+    "T1": "op.{op}.{layer}.eg_t1.{part}",
+    "T2": "op.{op}.{layer}.eg_t2.{part}",
+    "T3": "op.{op}.{layer}.eg_t3.{part}",
+    "T4": "op.{op}.{layer}.eg_t4.{part}",
+    "hold": "op.{op}.{layer}.eg_hold.{part}",
+    "timeScale": "op.{op}.{layer}.eg_time_scale.{part}",
+    "attack": "part.attack.{part}",
+    "decay": "part.decay.{part}",
+    "release": "part.release.{part}"
+   },
+   "dbParam": "gui.eg_db",
+   "overlay": {
+    "var": "op",
+    "values": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ],
+    "param": "gui.eg_overlay"
+   },
+   "text": {
+    "font": "plot_tiny"
+   },
+   "overlayCurve": "@op{op}_line/80",
+   "context": [
+    {
+     "label": "Operator {op} Envelope",
+     "value": 0,
+     "disabled": true
+    },
+    {
+     "separator": true
+    },
+    {
+     "label": "Copy Envelope",
+     "value": 1,
+     "action": {
+      "data": {
+       "clip.request": "copy aeg op.{op}.{layer}.eg_ .{part}"
+      }
+     }
+    },
+    {
+     "label": "Paste Envelope",
+     "value": 2,
+     "action": {
+      "data": {
+       "clip.request": "paste aeg op.{op}.{layer}.eg_ .{part}"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "type": "button",
+   "name": "edit",
+   "rect": [
+    12,
+    436,
+    231,
+    26
+   ],
+   "fill": {
+    "image": "buttons/dark_wide"
+   },
+   "text": {
+    "text": "Edit Operator {op}",
+    "font": "caption_white_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    0,
+    2,
+    5
+   ],
+   "press": "up",
+   "pressedTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "action": {
+    "goto": "page_operator",
+    "stack": "pages"
+   },
+   "tip": "Every setting of this operator"
+  },
+  {
+   "type": "button",
+   "name": "page_all_ops",
+   "rect": [
+    10,
+    468,
+    116,
+    38
+   ],
+   "fill": {
+    "image": "buttons/page_button"
+   },
+   "text": {
+    "text": "Overview",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    36,
+    2,
+    4,
+    2
+   ],
+   "hoverTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "action": {
+    "goto": "page_all_ops",
+    "stack": "pages"
+   },
+   "tip": "All eight operators"
+  },
+  {
+   "type": "plate",
+   "name": "page_all_ops_icon",
+   "rect": [
+    17,
+    474,
+    24,
+    24
+   ],
+   "layer": 4,
+   "fill": {
+    "image": "icons/page_all_ops"
+   }
+  },
+  {
+   "type": "button",
+   "name": "page_all_envs",
+   "rect": [
+    129,
+    468,
+    116,
+    38
+   ],
+   "fill": {
+    "image": "buttons/page_button"
+   },
+   "text": {
+    "text": "Envelopes",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    36,
+    2,
+    4,
+    2
+   ],
+   "hoverTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "action": {
+    "goto": "page_all_envs",
+    "stack": "pages"
+   },
+   "tip": "All eight envelopes"
+  },
+  {
+   "type": "plate",
+   "name": "page_all_envs_icon",
+   "rect": [
+    136,
+    474,
+    24,
+    24
+   ],
+   "layer": 4,
+   "fill": {
+    "image": "icons/page_all_envs"
+   }
+  },
+  {
+   "type": "button",
+   "name": "page_mod",
+   "rect": [
+    10,
+    511,
+    116,
+    38
+   ],
+   "fill": {
+    "image": "buttons/page_button"
+   },
+   "text": {
+    "text": "Modulation",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    36,
+    2,
+    4,
+    2
+   ],
+   "hoverTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "action": {
+    "goto": "page_mod_matrix",
+    "stack": "pages"
+   },
+   "tip": "LFOs, Formant and FM control, and controller sets"
+  },
+  {
+   "type": "plate",
+   "name": "page_mod_icon",
+   "rect": [
+    17,
+    517,
+    24,
+    24
+   ],
+   "layer": 4,
+   "fill": {
+    "image": "icons/page_mod"
+   }
+  },
+  {
+   "type": "button",
+   "name": "page_keysc",
+   "rect": [
+    129,
+    511,
+    116,
+    38
+   ],
+   "fill": {
+    "image": "buttons/page_button"
+   },
+   "text": {
+    "text": "Key Scaling",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    36,
+    2,
+    4,
+    2
+   ],
+   "hoverTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "action": {
+    "goto": "page_key_scaling",
+    "stack": "pages"
+   },
+   "tip": "Level and rate scaling across the keyboard"
+  },
+  {
+   "type": "plate",
+   "name": "page_keysc_icon",
+   "rect": [
+    136,
+    517,
+    24,
+    24
+   ],
+   "layer": 4,
+   "fill": {
+    "image": "icons/page_keysc"
+   }
+  },
+  {
+   "type": "button",
+   "name": "page_filter",
+   "rect": [
+    10,
+    554,
+    116,
+    38
+   ],
+   "fill": {
+    "image": "buttons/page_button"
+   },
+   "text": {
+    "text": "Filter",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    36,
+    2,
+    4,
+    2
+   ],
+   "hoverTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "action": {
+    "goto": "page_filter",
+    "stack": "pages"
+   },
+   "tip": "The part's filter and its EG"
+  },
+  {
+   "type": "plate",
+   "name": "page_filter_icon",
+   "rect": [
+    17,
+    560,
+    24,
+    24
+   ],
+   "layer": 4,
+   "fill": {
+    "image": "icons/page_filter"
+   }
+  },
+  {
+   "type": "button",
+   "name": "page_pitch",
+   "rect": [
+    129,
+    554,
+    116,
+    38
+   ],
+   "fill": {
+    "image": "buttons/page_button"
+   },
+   "text": {
+    "text": "Pitch",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    36,
+    2,
+    4,
+    2
+   ],
+   "hoverTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "action": {
+    "goto": "page_pitch",
+    "stack": "pages"
+   },
+   "tip": "Tuning, portamento and the pitch EG"
+  },
+  {
+   "type": "plate",
+   "name": "page_pitch_icon",
+   "rect": [
+    136,
+    560,
+    24,
+    24
+   ],
+   "layer": 4,
+   "fill": {
+    "image": "icons/page_pitch"
+   }
+  }
+ ]
+}

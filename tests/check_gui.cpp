@@ -140,18 +140,33 @@ struct Ui {   // one instance and its editor, run a block and a GUI tick at a ti
         else clickAt(x, y);
         return true;
     }
-    bool tabLit(const std::string& tab) {   // a page tab sunk into the well (its grey floor), not raised (the bright aqua)
+    bool lightTheme() const { return gui.skin().themeName == "light"; }
+    uint32_t selectFill() const { return lightTheme() ? 0x82ca9c : 0x23565c; }
+    uint32_t rowFill() const { return lightTheme() ? 0x434f50 : 0x242a30; }
+    uint32_t gapFill() const { return lightTheme() ? 0x3a4546 : 0x1a1f24; }
+    uint32_t litColour() const { return lightTheme() ? 0x2fb487 : 0x56c4d6; }
+    bool tabLit(const std::string& tab) {   // the chosen page tab: rimmed in cyan in the dark theme, sunk into the grey floor in the light
         Rect r;
         if (!gui.widgetRect(tab, r)) return false;
-        const uint32_t p = gui.pixels()[(size_t)(r.y + r.h / 3) * gui.width() + r.x + 12];
-        return (77 * (p >> 16 & 255) + 150 * (p >> 8 & 255) + 29 * (p & 255)) >> 8 < 180;
+        const auto& px = gui.pixels();
+        if (lightTheme()) {
+            const uint32_t p = px[(size_t)(r.y + r.h / 3) * gui.width() + r.x + 12];
+            return (77 * (p >> 16 & 255) + 150 * (p >> 8 & 255) + 29 * (p & 255)) >> 8 < 180;
+        }
+        for (int y = r.y + 1; y < r.y + 7; ++y)
+            for (int x = r.x + 16; x < r.x + r.w - 16; ++x) {
+                const uint32_t p = px[(size_t)y * gui.width() + x];
+                const int cr = p >> 16 & 255, cg = p >> 8 & 255, cb = p & 255;
+                if (cg > cr + 12 && cb > cr + 12 && cg > 70) return true;
+            }
+        return false;
     }
     bool lit(const std::string& list, int n) {   // row n drawn in the browser's lit green (its selectFill)
         Rect r;
         if (!gui.widgetRect(list, r)) return false;
         const auto& px = gui.pixels();
         const int x = r.x + r.w - 20, y = r.y + n * 25 + 11;
-        return (px[(size_t)y * gui.width() + x] & 0xffffff) == 0x82ca9c;
+        return (px[(size_t)y * gui.width() + x] & 0xffffff) == selectFill();
     }
     void drag(int x, int y, int dx, int dy) {
         gui.mouseMove(x, y, false);
@@ -201,7 +216,7 @@ struct Ui {   // one instance and its editor, run a block and a GUI tick at a ti
             for (int y = std::max(r.y + k * 25, r.y + 3); y < r.y + k * 25 + 23 && !ink; ++y)
                 for (int x = r.x + 3; x < r.x + 252 && !ink; ++x) {
                     const uint32_t p = px[(size_t)y * gui.width() + x] & 0xffffff;
-                    ink = p != 0x434f50 && p != 0x82ca9c && p != 0x3a4546;
+                    ink = p != rowFill() && p != selectFill() && p != gapFill();
                 }
             n += ink;
         }
@@ -1294,7 +1309,7 @@ int main() {
                         // The dot under the pointer outlines the fields it sets, and a field under it haloes the dot
                         Rect f;
                         CHECK(u.rect("pages/both/eq_mid_gain_value", f), "no eq_mid_gain_value");
-                        auto outlined = [&] { return (u.gui.pixels()[(size_t)f.y * u.gui.width() + f.x + f.w / 2] & 0xffffff) == 0x2fb487; };
+                        auto outlined = [&] { return (u.gui.pixels()[(size_t)f.y * u.gui.width() + f.x + f.w / 2] & 0xffffff) == u.litColour(); };
                         auto halo = [&] {   // the pixels around the dot
                             std::vector<uint32_t> v;
                             for (int y = mid - 8; y <= mid + 8; ++y)
@@ -1372,6 +1387,19 @@ int main() {
             CHECK(u.until([&] { return has("\"poly\": 3"); }), "Settings.json did not follow Polyphony");
             u.set("opt.poly", 0);
             u.shot("options");
+            // Theme: Light is the default; Options > Display switches the embedded skin at once and keeps the page
+            // and scale, writes the choice to Settings.json, and back again to Light.
+            CHECK(u.gui.skin().themeName == "light" && u.is("gui.theme", 0), "Theme did not open on Light (skin %s, value %g)",
+                  u.gui.skin().themeName.c_str(), u.get("gui.theme"));
+            u.click("pages/list/display/theme_dark");
+            CHECK(u.until([&] { return u.gui.skin().themeName == "dark" && has("\"theme\": 1"); }),
+                  "Dark theme left the skin %s", u.gui.skin().themeName.c_str());
+            CHECK(u.shows("pages/list/display/theme_dark") && u.shows("pages/list/display/theme_light"),
+                  "the theme picker left the Options page");
+            u.shot("options_dark");
+            u.click("pages/list/display/theme_light");
+            CHECK(u.until([&] { return u.gui.skin().themeName == "light" && has("\"theme\": 0"); }),
+                  "Light theme left the skin %s", u.gui.skin().themeName.c_str());
         }
 
         // ---- the operator panel: it picks the operator the operator page shows, and draws the engine's wave
@@ -2484,11 +2512,11 @@ int main() {
                 const auto& px = u.gui.pixels();
                 auto at = [&](int y) { return px[(size_t)y * u.gui.width() + L.x + 2] & 0xffffff; };
                 for (int y = L.y; y < L.y + 26; ++y)
-                    if (at(y) != 0x3a4546 && (y == L.y ? at(y + 23) == 0x3a4546 : at(y - 1) == 0x3a4546)) return y;
+                    if (at(y) != u.gapFill() && (y == L.y ? at(y + 23) == u.gapFill() : at(y - 1) == u.gapFill())) return y;
                 return L.y;
             };
             auto rowY = [&](int place) { return top() + place * 25 + 11; };
-            auto lit = [&](int place) { return (u.gui.pixels()[(size_t)rowY(place) * u.gui.width() + L.x + L.w - 20] & 0xffffff) == 0x82ca9c; };
+            auto lit = [&](int place) { return (u.gui.pixels()[(size_t)rowY(place) * u.gui.width() + L.x + L.w - 20] & 0xffffff) == u.selectFill(); };
             auto drawn = [&](int place) {   // the lit stars the row shows: a lit star's middle is the row text's near white
                 const auto& px = u.gui.pixels();
                 int n = 0;
@@ -3096,7 +3124,7 @@ int main() {
                 int n = 0;
                 bool was = false;
                 for (int y = r.y + 3; y < r.y + r.h - 3; ++y) {   // inside the focus ring
-                    const bool on = (px[(size_t)y * u.gui.width() + r.x + r.w - 20] & 0xffffff) == 0x82ca9c;
+                    const bool on = (px[(size_t)y * u.gui.width() + r.x + r.w - 20] & 0xffffff) == u.selectFill();
                     n += on && !was;
                     was = on;
                 }

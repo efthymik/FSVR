@@ -947,12 +947,22 @@
   "modal": "dialog_quit",
   "if": "gui.edited"
  },
+ "themes": {
+  "param": "gui.theme",
+  "names": [
+   "light",
+   "dark"
+  ]
+ },
  "standalone": {
   "settings": "options_audio",
   "icon": "app_icon"
  },
  "drop": [
-  {"types": "*", "key": "patch.import"}
+  {
+   "types": "*",
+   "key": "patch.import"
+  }
  ],
  "keys": [
   {
@@ -1112,22 +1122,90 @@
     "part": "p4"
    }
   },
-  {"chord": "ctrl+minus", "scale": "prev"},
-  {"chord": "ctrl+equals", "scale": "next"},
-  {"chord": "ctrl+shift+equals", "scale": "next"},
-  {"chord": "ctrl+period", "scale": "next"},
-  {"chord": "alt+period", "focus": "nextGroup"},
-  {"chord": "alt+comma", "focus": "prevGroup"},
-  {"chord": "f6", "focus": "nextPane"},
-  {"chord": "shift+f6", "focus": "prevPane"},
-  {"chord": "f1", "set": {"part": "p1"}},
-  {"chord": "f2", "set": {"part": "p2"}},
-  {"chord": "f3", "set": {"part": "p3"}},
-  {"chord": "f4", "set": {"part": "p4"}},
-  {"chord": "shift+f1", "modal": "dialog_about"},
-  {"chord": "ctrl+s", "modal": "dialog_save", "data": {"save.open": "1", "save.then_close": ""}},
-  {"chord": "ctrl+o", "file": "open", "key": "patch.import", "multiple": true, "types": {"Patch files": "syx;fs1;fsvr;mid;midi;ini;bin;dat;dx7;dx7voice", "All files": "*"}, "title": "Import"},
-  {"chord": "ctrl+comma", "goto": "page_options", "stack": "pages"}
+  {
+   "chord": "ctrl+minus",
+   "scale": "prev"
+  },
+  {
+   "chord": "ctrl+equals",
+   "scale": "next"
+  },
+  {
+   "chord": "ctrl+shift+equals",
+   "scale": "next"
+  },
+  {
+   "chord": "ctrl+period",
+   "scale": "next"
+  },
+  {
+   "chord": "alt+period",
+   "focus": "nextGroup"
+  },
+  {
+   "chord": "alt+comma",
+   "focus": "prevGroup"
+  },
+  {
+   "chord": "f6",
+   "focus": "nextPane"
+  },
+  {
+   "chord": "shift+f6",
+   "focus": "prevPane"
+  },
+  {
+   "chord": "f1",
+   "set": {
+    "part": "p1"
+   }
+  },
+  {
+   "chord": "f2",
+   "set": {
+    "part": "p2"
+   }
+  },
+  {
+   "chord": "f3",
+   "set": {
+    "part": "p3"
+   }
+  },
+  {
+   "chord": "f4",
+   "set": {
+    "part": "p4"
+   }
+  },
+  {
+   "chord": "shift+f1",
+   "modal": "dialog_about"
+  },
+  {
+   "chord": "ctrl+s",
+   "modal": "dialog_save",
+   "data": {
+    "save.open": "1",
+    "save.then_close": ""
+   }
+  },
+  {
+   "chord": "ctrl+o",
+   "file": "open",
+   "key": "patch.import",
+   "multiple": true,
+   "types": {
+    "Patch files": "syx;fs1;fsvr;mid;midi;ini;bin;dat;dx7;dx7voice",
+    "All files": "*"
+   },
+   "title": "Import"
+  },
+  {
+   "chord": "ctrl+comma",
+   "goto": "page_options",
+   "stack": "pages"
+  }
  ],
  "steppers": {
   "width": 9,

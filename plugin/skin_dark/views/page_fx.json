@@ -1,0 +1,1694 @@
+{
+ "size": [
+  1235,
+  566
+ ],
+ "widgets": [
+  {
+   "type": "plate",
+   "name": "ins_frame",
+   "rect": [
+    14,
+    51,
+    1207,
+    114
+   ],
+   "layer": 0,
+   "fill": {
+    "image": "panels/group_box_tab"
+   }
+  },
+  {
+   "type": "plate",
+   "name": "ins_title",
+   "rect": [
+    24,
+    59,
+    140,
+    21
+   ],
+   "layer": 1,
+   "text": {
+    "text": "Insertion",
+    "font": "caption_grey_12",
+    "align": "left"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "type": "dropdown",
+   "name": "ins_type",
+   "rect": [
+    24,
+    83,
+    154,
+    18
+   ],
+   "fill": {
+    "image": "buttons/dropdown_small"
+   },
+   "text": {
+    "text": "...",
+    "font": "value_dark_12",
+    "valign": "middle"
+   },
+   "pad": [
+    10,
+    2,
+    21,
+    2
+   ],
+   "pressOffset": [
+    2,
+    2
+   ],
+   "items": [
+    {
+     "label": "No Effect",
+     "value": 0
+    },
+    {
+     "label": "Chorus",
+     "value": 1
+    },
+    {
+     "label": "Celeste",
+     "value": 2
+    },
+    {
+     "label": "Flanger",
+     "value": 3
+    },
+    {
+     "label": "Symphonic",
+     "value": 4
+    },
+    {
+     "label": "Phaser 1",
+     "value": 5
+    },
+    {
+     "label": "Phaser 2",
+     "value": 6
+    },
+    {
+     "label": "Pitch Change",
+     "value": 7
+    },
+    {
+     "label": "Ensemble Detune",
+     "value": 8
+    },
+    {
+     "label": "Rotary Speaker",
+     "value": 9
+    },
+    {
+     "label": "2-Way Rotary",
+     "value": 10
+    },
+    {
+     "label": "Tremolo",
+     "value": 11
+    },
+    {
+     "label": "Auto Pan",
+     "value": 12
+    },
+    {
+     "label": "Ambience",
+     "value": 13
+    },
+    {
+     "label": "Auto Wah + Dist",
+     "value": 14,
+     "columnBreak": true
+    },
+    {
+     "label": "Auto Wah + OD",
+     "value": 15
+    },
+    {
+     "label": "Touch Wah + Dist",
+     "value": 16
+    },
+    {
+     "label": "Touch Wah + OD",
+     "value": 17
+    },
+    {
+     "label": "Wah + Dist + Delay",
+     "value": 18
+    },
+    {
+     "label": "Wah + OD + Delay",
+     "value": 19
+    },
+    {
+     "label": "Lo-Fi",
+     "value": 20
+    },
+    {
+     "label": "3-Band EQ",
+     "value": 21
+    },
+    {
+     "label": "Harmonic Enhancer",
+     "value": 22
+    },
+    {
+     "label": "Noise Gate",
+     "value": 23
+    },
+    {
+     "label": "Compressor",
+     "value": 24
+    },
+    {
+     "label": "Comp + Distortion",
+     "value": 25
+    },
+    {
+     "label": "Comp + Dist + Delay",
+     "value": 26
+    },
+    {
+     "label": "Comp + OD + Delay",
+     "value": 27
+    },
+    {
+     "label": "Distortion",
+     "value": 28,
+     "columnBreak": true
+    },
+    {
+     "label": "Distortion + Delay",
+     "value": 29
+    },
+    {
+     "label": "Overdrive",
+     "value": 30
+    },
+    {
+     "label": "Overdrive + Delay",
+     "value": 31
+    },
+    {
+     "label": "Amp Simulator",
+     "value": 32
+    },
+    {
+     "label": "Delay LCR",
+     "value": 33
+    },
+    {
+     "label": "Delay LR",
+     "value": 34
+    },
+    {
+     "label": "Echo",
+     "value": 35
+    },
+    {
+     "label": "Cross Delay",
+     "value": 36
+    },
+    {
+     "label": "Early Reflection 1",
+     "value": 37
+    },
+    {
+     "label": "Early Reflection 2",
+     "value": 38
+    },
+    {
+     "label": "Gate Reverb",
+     "value": 39
+    },
+    {
+     "label": "Reverse Gate",
+     "value": 40
+    }
+   ],
+   "captionFromItem": true,
+   "param": "fx.ins.type"
+  },
+  {
+   "type": "plate",
+   "name": "ins_preset_title",
+   "rect": [
+    24,
+    107,
+    140,
+    21
+   ],
+   "layer": 1,
+   "text": {
+    "text": "Preset",
+    "font": "caption_grey_12",
+    "align": "left"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "type": "dropdown",
+   "name": "ins_preset",
+   "rect": [
+    24,
+    131,
+    154,
+    18
+   ],
+   "fill": {
+    "image": "buttons/dropdown_small"
+   },
+   "text": {
+    "text": "{data:live.fx.ins.preset_name|Init}",
+    "font": "value_dark_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    21,
+    2
+   ],
+   "pressOffset": [
+    2,
+    2
+   ],
+   "param": "fx.ins.preset",
+   "itemsData": "live.fx.ins.presets",
+   "perColumn": 36,
+   "tip": "Presets for the insertion effect's type: the FS1R's own values, presets for it, and your own"
+  },
+  {
+   "type": "plate",
+   "name": "ins_pan_label",
+   "rect": [
+    172,
+    60,
+    80,
+    21
+   ],
+   "layer": 1,
+   "text": {
+    "text": "Pan",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "type": "number",
+   "name": "ins_pan_value",
+   "rect": [
+    176,
+    125,
+    74,
+    14
+   ],
+   "text": {
+    "text": "",
+    "font": "value_dark_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "fx.ins.pan"
+  },
+  {
+   "type": "dial",
+   "name": "ins_pan",
+   "rect": [
+    190,
+    81,
+    44,
+    44
+   ],
+   "image": "knobs/rotary_small",
+   "sensitivity": 1.61111,
+   "fine": 0.2,
+   "wheel": 0.029,
+   "reset": "default",
+   "param": "fx.ins.pan"
+  },
+  {
+   "type": "plate",
+   "name": "ins_level_label",
+   "rect": [
+    236,
+    60,
+    80,
+    21
+   ],
+   "layer": 1,
+   "text": {
+    "text": "Level",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "type": "number",
+   "name": "ins_level_value",
+   "rect": [
+    240,
+    125,
+    74,
+    14
+   ],
+   "text": {
+    "text": "",
+    "font": "value_dark_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "fx.ins.level"
+  },
+  {
+   "type": "dial",
+   "name": "ins_level",
+   "rect": [
+    254,
+    81,
+    44,
+    44
+   ],
+   "image": "knobs/rotary_small",
+   "sensitivity": 1.61111,
+   "fine": 0.2,
+   "wheel": 0.029,
+   "reset": "default",
+   "param": "fx.ins.level"
+  },
+  {
+   "type": "plate",
+   "name": "ins_to_rev_label",
+   "rect": [
+    300,
+    60,
+    80,
+    21
+   ],
+   "layer": 1,
+   "text": {
+    "text": "To Reverb",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "type": "dial",
+   "name": "ins_to_rev",
+   "rect": [
+    318,
+    81,
+    44,
+    44
+   ],
+   "image": "knobs/rotary_small",
+   "sensitivity": 1.61111,
+   "fine": 0.2,
+   "wheel": 0.029,
+   "reset": "default",
+   "param": "fx.ins.to_rev"
+  },
+  {
+   "type": "number",
+   "name": "ins_to_rev_value",
+   "rect": [
+    304,
+    125,
+    74,
+    14
+   ],
+   "text": {
+    "text": "",
+    "font": "value_dark_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "fx.ins.to_rev"
+  },
+  {
+   "type": "plate",
+   "name": "ins_to_var_label",
+   "rect": [
+    364,
+    60,
+    80,
+    21
+   ],
+   "layer": 1,
+   "text": {
+    "text": "To Var",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "type": "number",
+   "name": "ins_to_var_value",
+   "rect": [
+    368,
+    125,
+    74,
+    14
+   ],
+   "text": {
+    "text": "",
+    "font": "value_dark_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "fx.ins.to_var"
+  },
+  {
+   "type": "dial",
+   "name": "ins_to_var",
+   "rect": [
+    382,
+    81,
+    44,
+    44
+   ],
+   "image": "knobs/rotary_small",
+   "sensitivity": 1.61111,
+   "fine": 0.2,
+   "wheel": 0.029,
+   "reset": "default",
+   "param": "fx.ins.to_var"
+  },
+  {
+   "type": "plate",
+   "name": "var_frame",
+   "rect": [
+    14,
+    179,
+    1207,
+    114
+   ],
+   "layer": 0,
+   "fill": {
+    "image": "panels/group_box_light"
+   }
+  },
+  {
+   "type": "plate",
+   "name": "var_title",
+   "rect": [
+    24,
+    187,
+    140,
+    21
+   ],
+   "layer": 1,
+   "text": {
+    "text": "Variation",
+    "font": "caption_grey_12",
+    "align": "left"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "type": "dropdown",
+   "name": "var_type",
+   "rect": [
+    24,
+    211,
+    154,
+    18
+   ],
+   "fill": {
+    "image": "buttons/dropdown_small"
+   },
+   "text": {
+    "text": "...",
+    "font": "value_dark_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    21,
+    2
+   ],
+   "pressOffset": [
+    2,
+    2
+   ],
+   "items": [
+    {
+     "label": "No Effect",
+     "value": 0
+    },
+    {
+     "label": "Chorus",
+     "value": 1
+    },
+    {
+     "label": "Celeste",
+     "value": 2
+    },
+    {
+     "label": "Flanger",
+     "value": 3
+    },
+    {
+     "label": "Symphonic",
+     "value": 4
+    },
+    {
+     "label": "Phaser 1",
+     "value": 5
+    },
+    {
+     "label": "Phaser 2",
+     "value": 6
+    },
+    {
+     "label": "Ensemble Detune",
+     "value": 7
+    },
+    {
+     "label": "Rotary Speaker",
+     "value": 8
+    },
+    {
+     "label": "Tremolo",
+     "value": 9
+    },
+    {
+     "label": "Auto Pan",
+     "value": 10
+    },
+    {
+     "label": "Auto Wah",
+     "value": 11
+    },
+    {
+     "label": "Touch Wah",
+     "value": 12
+    },
+    {
+     "label": "3-Band EQ",
+     "value": 13
+    },
+    {
+     "label": "Harmonic Enhncer",
+     "value": 14
+    },
+    {
+     "label": "Noise Gate",
+     "value": 15,
+     "columnBreak": true
+    },
+    {
+     "label": "Compressor",
+     "value": 16
+    },
+    {
+     "label": "Distortion",
+     "value": 17
+    },
+    {
+     "label": "Overdrive",
+     "value": 18
+    },
+    {
+     "label": "Amp Simulator",
+     "value": 19
+    },
+    {
+     "label": "Delay LCR",
+     "value": 20
+    },
+    {
+     "label": "Delay LR",
+     "value": 21
+    },
+    {
+     "label": "Echo",
+     "value": 22
+    },
+    {
+     "label": "Cross Delay",
+     "value": 23
+    },
+    {
+     "label": "Karaoke",
+     "value": 24
+    },
+    {
+     "label": "Hall",
+     "value": 25
+    },
+    {
+     "label": "Room",
+     "value": 26
+    },
+    {
+     "label": "Stage",
+     "value": 27
+    },
+    {
+     "label": "Plate",
+     "value": 28
+    }
+   ],
+   "captionFromItem": true,
+   "param": "fx.var.type"
+  },
+  {
+   "type": "plate",
+   "name": "var_preset_title",
+   "rect": [
+    24,
+    235,
+    140,
+    21
+   ],
+   "layer": 1,
+   "text": {
+    "text": "Preset",
+    "font": "caption_grey_12",
+    "align": "left"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "type": "dropdown",
+   "name": "var_preset",
+   "rect": [
+    24,
+    259,
+    154,
+    18
+   ],
+   "fill": {
+    "image": "buttons/dropdown_small"
+   },
+   "text": {
+    "text": "{data:live.fx.var.preset_name|Init}",
+    "font": "value_dark_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    21,
+    2
+   ],
+   "pressOffset": [
+    2,
+    2
+   ],
+   "param": "fx.var.preset",
+   "itemsData": "live.fx.var.presets",
+   "perColumn": 36,
+   "tip": "Presets for the variation effect's type: the FS1R's own values, presets for it, and your own"
+  },
+  {
+   "type": "plate",
+   "name": "var_pan_label",
+   "rect": [
+    172,
+    188,
+    80,
+    21
+   ],
+   "layer": 1,
+   "text": {
+    "text": "Pan",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "type": "number",
+   "name": "var_pan_value",
+   "rect": [
+    176,
+    253,
+    74,
+    14
+   ],
+   "text": {
+    "text": "",
+    "font": "value_dark_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "fx.var.pan"
+  },
+  {
+   "type": "dial",
+   "name": "var_pan",
+   "rect": [
+    190,
+    209,
+    44,
+    44
+   ],
+   "image": "knobs/rotary_small",
+   "sensitivity": 1.61111,
+   "fine": 0.2,
+   "wheel": 0.029,
+   "reset": "default",
+   "param": "fx.var.pan"
+  },
+  {
+   "type": "plate",
+   "name": "var_return_label",
+   "rect": [
+    236,
+    188,
+    80,
+    21
+   ],
+   "layer": 1,
+   "text": {
+    "text": "Return",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "type": "number",
+   "name": "var_return_value",
+   "rect": [
+    240,
+    253,
+    74,
+    14
+   ],
+   "text": {
+    "text": "",
+    "font": "value_dark_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "fx.var.return"
+  },
+  {
+   "type": "dial",
+   "name": "var_return",
+   "rect": [
+    254,
+    209,
+    44,
+    44
+   ],
+   "image": "knobs/rotary_small",
+   "sensitivity": 1.61111,
+   "fine": 0.2,
+   "wheel": 0.029,
+   "reset": "default",
+   "param": "fx.var.return"
+  },
+  {
+   "type": "plate",
+   "name": "var_to_rev_label",
+   "rect": [
+    300,
+    188,
+    80,
+    21
+   ],
+   "layer": 1,
+   "text": {
+    "text": "To Reverb",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "type": "number",
+   "name": "var_to_rev_value",
+   "rect": [
+    304,
+    253,
+    74,
+    14
+   ],
+   "text": {
+    "text": "",
+    "font": "value_dark_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "fx.var.to_rev"
+  },
+  {
+   "type": "dial",
+   "name": "var_to_rev",
+   "rect": [
+    318,
+    209,
+    44,
+    44
+   ],
+   "image": "knobs/rotary_small",
+   "sensitivity": 1.61111,
+   "fine": 0.2,
+   "wheel": 0.029,
+   "reset": "default",
+   "param": "fx.var.to_rev"
+  },
+  {
+   "type": "plate",
+   "name": "rev_frame",
+   "rect": [
+    14,
+    307,
+    1207,
+    114
+   ],
+   "layer": 0,
+   "fill": {
+    "image": "panels/group_box_light"
+   }
+  },
+  {
+   "type": "plate",
+   "name": "rev_title",
+   "rect": [
+    24,
+    315,
+    140,
+    21
+   ],
+   "layer": 1,
+   "text": {
+    "text": "Reverb",
+    "font": "caption_grey_12",
+    "align": "left"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "type": "dropdown",
+   "name": "rev_type",
+   "rect": [
+    24,
+    339,
+    154,
+    18
+   ],
+   "fill": {
+    "image": "buttons/dropdown_small"
+   },
+   "text": {
+    "text": "...",
+    "font": "value_dark_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    21,
+    2
+   ],
+   "pressOffset": [
+    2,
+    2
+   ],
+   "items": [
+    {
+     "label": "No Effect",
+     "value": 0
+    },
+    {
+     "label": "Hall 1",
+     "value": 1
+    },
+    {
+     "label": "Hall 2",
+     "value": 2
+    },
+    {
+     "label": "Room 1",
+     "value": 3
+    },
+    {
+     "label": "Room 2",
+     "value": 4
+    },
+    {
+     "label": "Room 3",
+     "value": 5
+    },
+    {
+     "label": "Stage 1",
+     "value": 6
+    },
+    {
+     "label": "Stage 2",
+     "value": 7
+    },
+    {
+     "label": "Plate",
+     "value": 8
+    },
+    {
+     "label": "White Room",
+     "value": 9,
+     "columnBreak": true
+    },
+    {
+     "label": "Tunnel",
+     "value": 10
+    },
+    {
+     "label": "Basement",
+     "value": 11
+    },
+    {
+     "label": "Canyon",
+     "value": 12
+    },
+    {
+     "label": "Delay LCR",
+     "value": 13
+    },
+    {
+     "label": "Delay LR",
+     "value": 14
+    },
+    {
+     "label": "Echo",
+     "value": 15
+    },
+    {
+     "label": "Cross Delay",
+     "value": 16
+    }
+   ],
+   "captionFromItem": true,
+   "param": "fx.rev.type"
+  },
+  {
+   "type": "plate",
+   "name": "rev_preset_title",
+   "rect": [
+    24,
+    363,
+    140,
+    21
+   ],
+   "layer": 1,
+   "text": {
+    "text": "Preset",
+    "font": "caption_grey_12",
+    "align": "left"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "type": "dropdown",
+   "name": "rev_preset",
+   "rect": [
+    24,
+    387,
+    154,
+    18
+   ],
+   "fill": {
+    "image": "buttons/dropdown_small"
+   },
+   "text": {
+    "text": "{data:live.fx.rev.preset_name|Init}",
+    "font": "value_dark_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    21,
+    2
+   ],
+   "pressOffset": [
+    2,
+    2
+   ],
+   "param": "fx.rev.preset",
+   "itemsData": "live.fx.rev.presets",
+   "perColumn": 36,
+   "tip": "Presets for the reverb's type: the FS1R's own values, presets for it, and your own"
+  },
+  {
+   "type": "plate",
+   "name": "rev_pan_label",
+   "rect": [
+    172,
+    316,
+    80,
+    21
+   ],
+   "layer": 1,
+   "text": {
+    "text": "Pan",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "type": "number",
+   "name": "rev_pan_value",
+   "rect": [
+    176,
+    381,
+    74,
+    14
+   ],
+   "text": {
+    "text": "",
+    "font": "value_dark_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "fx.rev.pan"
+  },
+  {
+   "type": "dial",
+   "name": "rev_pan",
+   "rect": [
+    190,
+    337,
+    44,
+    44
+   ],
+   "image": "knobs/rotary_small",
+   "sensitivity": 1.61111,
+   "fine": 0.2,
+   "wheel": 0.029,
+   "reset": "default",
+   "param": "fx.rev.pan"
+  },
+  {
+   "type": "plate",
+   "name": "rev_return_label",
+   "rect": [
+    236,
+    316,
+    80,
+    21
+   ],
+   "layer": 1,
+   "text": {
+    "text": "Return",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "type": "number",
+   "name": "rev_return_value",
+   "rect": [
+    240,
+    381,
+    74,
+    14
+   ],
+   "text": {
+    "text": "",
+    "font": "value_dark_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "fx.rev.return"
+  },
+  {
+   "type": "dial",
+   "name": "rev_return",
+   "rect": [
+    254,
+    337,
+    44,
+    44
+   ],
+   "image": "knobs/rotary_small",
+   "sensitivity": 1.61111,
+   "fine": 0.2,
+   "wheel": 0.029,
+   "reset": "default",
+   "param": "fx.rev.return"
+  },
+  {
+   "type": "plate",
+   "name": "fx_title",
+   "rect": [
+    14,
+    31,
+    91,
+    20
+   ],
+   "layer": 0,
+   "text": {
+    "text": "Effects",
+    "font": "caption_grey_12",
+    "align": "left"
+   },
+   "pad": [
+    22,
+    4,
+    22,
+    0
+   ],
+   "fill": {
+    "image": "panels/group_tab"
+   }
+  },
+  {
+   "type": "dropdown",
+   "name": "fx_section_preset",
+   "rect": [
+    116,
+    31,
+    196,
+    18
+   ],
+   "fill": {
+    "image": "buttons/dropdown_small"
+   },
+   "text": {
+    "text": "{data:live.fx.section.preset_name|Effects from...}",
+    "font": "value_dark_12",
+    "valign": "middle"
+   },
+   "pad": [
+    11,
+    2,
+    21,
+    2
+   ],
+   "pressOffset": [
+    2,
+    2
+   ],
+   "param": "fx.section.preset",
+   "itemsData": "live.fx.section.presets",
+   "perColumn": 36,
+   "tip": "All three effects and the EQ at once, types and all: as a performance has them, or as you saved them"
+  },
+  {
+   "type": "button",
+   "name": "fx_section_random",
+   "rect": [
+    318,
+    29,
+    62,
+    22
+   ],
+   "fill": {
+    "image": "buttons/nav_small"
+   },
+   "text": {
+    "text": "Random",
+    "font": "caption_grey_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "press": "up",
+   "hoverTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "action": {
+    "data": {
+     "fxp.request": "random:section"
+    }
+   },
+   "tip": "Another of the menu's settings at random: all three effects and the EQ, types and all"
+  },
+  {
+   "type": "button",
+   "name": "fx_time_ms",
+   "rect": [
+    1131,
+    28,
+    36,
+    22
+   ],
+   "fill": {
+    "image": "buttons/nav_small"
+   },
+   "text": {
+    "text": "ms",
+    "font": "caption_grey_12",
+    "align": "center",
+    "valign": "middle",
+    "onFont": "caption_white_12"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "hoverTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "action": {
+    "set": {
+     "fx_time": "ms"
+    }
+   },
+   "tip": "Delay times in milliseconds, LFO rates in hertz"
+  },
+  {
+   "type": "button",
+   "name": "fx_time_bpm",
+   "rect": [
+    1171,
+    28,
+    36,
+    22
+   ],
+   "fill": {
+    "image": "buttons/nav_small"
+   },
+   "text": {
+    "text": "BPM",
+    "font": "caption_grey_12",
+    "align": "center",
+    "valign": "middle",
+    "onFont": "caption_white_12"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "hoverTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "action": {
+    "set": {
+     "fx_time": "bpm"
+    }
+   },
+   "tip": "Delay times and LFO rates as the tempo they make a quarter note or one cycle a beat"
+  },
+  {
+   "type": "plate",
+   "name": "eq_frame",
+   "rect": [
+    14,
+    435,
+    1207,
+    114
+   ],
+   "layer": 0,
+   "fill": {
+    "image": "panels/group_box"
+   }
+  },
+  {
+   "type": "plate",
+   "name": "eq_title",
+   "rect": [
+    24,
+    443,
+    60,
+    21
+   ],
+   "layer": 1,
+   "text": {
+    "text": "EQ",
+    "font": "caption_grey_12",
+    "align": "left"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "type": "button",
+   "name": "fx_bypass",
+   "rect": [
+    836,
+    30,
+    70,
+    18
+   ],
+   "fill": {
+    "image": "buttons/lamp_row"
+   },
+   "text": {
+    "text": "Bypass",
+    "font": "caption_grey_12",
+    "align": "left",
+    "valign": "middle"
+   },
+   "pad": [
+    23,
+    0,
+    2,
+    0
+   ],
+   "toggle": true,
+   "pressOffset": [
+    2,
+    2
+   ],
+   "param": "fx.bypass",
+   "tip": "Bypass the effects: every part plays dry, as with no effects, and the effect section stops costing CPU. The performance keeps its effects"
+  },
+  {
+   "type": "button",
+   "name": "fx_show_graphs",
+   "rect": [
+    916,
+    28,
+    58,
+    22
+   ],
+   "fill": {
+    "image": "buttons/nav_small"
+   },
+   "text": {
+    "text": "Graphs",
+    "font": "caption_grey_12",
+    "align": "center",
+    "valign": "middle",
+    "onFont": "caption_white_12"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "hoverTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "action": {
+    "set": {
+     "fx_show": "graphs"
+    }
+   },
+   "tip": "Every plot a type has, side by side, and numbers for what they don't set"
+  },
+  {
+   "type": "button",
+   "name": "fx_show_both",
+   "rect": [
+    976,
+    28,
+    46,
+    22
+   ],
+   "fill": {
+    "image": "buttons/nav_small"
+   },
+   "text": {
+    "text": "Both",
+    "font": "caption_grey_12",
+    "align": "center",
+    "valign": "middle",
+    "onFont": "caption_white_12"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "hoverTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "action": {
+    "set": {
+     "fx_show": "both"
+    }
+   },
+   "tip": "One plot beside all the numbers"
+  },
+  {
+   "type": "button",
+   "name": "fx_show_numbers",
+   "rect": [
+    1024,
+    28,
+    66,
+    22
+   ],
+   "fill": {
+    "image": "buttons/nav_small"
+   },
+   "text": {
+    "text": "Numbers",
+    "font": "caption_grey_12",
+    "align": "center",
+    "valign": "middle",
+    "onFont": "caption_white_12"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "hoverTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "action": {
+    "set": {
+     "fx_show": "numbers"
+    }
+   },
+   "tip": "Every number, and no plots"
+  },
+  {
+   "type": "embed",
+   "name": "graphs",
+   "rect": [
+    0,
+    0,
+    1235,
+    566
+   ],
+   "view": "fx_graphs",
+   "showIf": {
+    "var": "fx_show",
+    "equals": "graphs"
+   }
+  },
+  {
+   "type": "embed",
+   "name": "both",
+   "rect": [
+    0,
+    0,
+    1235,
+    566
+   ],
+   "view": "fx_both",
+   "showIf": {
+    "var": "fx_show",
+    "equals": "both"
+   }
+  },
+  {
+   "type": "embed",
+   "name": "numbers",
+   "rect": [
+    0,
+    0,
+    1235,
+    566
+   ],
+   "view": "fx_numbers",
+   "showIf": {
+    "var": "fx_show",
+    "equals": "numbers"
+   }
+  }
+ ]
+}

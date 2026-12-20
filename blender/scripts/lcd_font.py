@@ -1,4 +1,4 @@
-# Writes plugin/skin/fonts/FSVR-LCD.ttf, the LCD's 5 x 7 dot font, as a TrueType font of square dots, so the
+# Writes the skins' fonts/FSVR-LCD.ttf, the LCD's 5 x 7 dot font, as a TrueType font of square dots, so the
 # runtime draws the LCD's text at any scale. At a 16 px em a dot is 2 px and a cell 12 x 16, the old strip's.
 #   python blender/scripts/lcd_font.py      (from the repo root; the standard library only)
 #
@@ -28,7 +28,8 @@ GLYPHS = """
 """
 EM, DOT = 1000, 125
 ADVANCE, ASCENT, DESCENT = 6 * DOT, 7 * DOT + DOT // 2, DOT // 2
-OUT = Path(__file__).resolve().parents[2] / 'plugin' / 'skin' / 'fonts' / 'FSVR-LCD.ttf'
+ROOT = Path(__file__).resolve().parents[2]
+OUTS = [ROOT / 'plugin' / skin / 'fonts' / 'FSVR-LCD.ttf' for skin in ('skin', 'skin_dark')]
 
 glyphs = {int(c): [int(r[i:i + 2], 16) for i in range(0, 14, 2)] for c, r in (g.split(':') for g in GLYPHS.split())}
 codes = [32] + sorted(glyphs)   # glyph 0 is .notdef, then space, then the dotted ones in code order
@@ -138,5 +139,6 @@ def build(tables):
 font = build(tables)
 adjust = (0xB1B0AFBA - checksum(font)) & 0xFFFFFFFF
 tables[b'head'] = head[:8] + struct.pack('>I', adjust) + head[12:]
-OUT.write_bytes(build(tables))
-print('wrote', OUT, len(codes), 'glyphs')
+for out in OUTS:
+    out.write_bytes(build(tables))
+    print('wrote', out, len(codes), 'glyphs')

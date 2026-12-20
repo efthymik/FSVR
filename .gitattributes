@@ -7,3 +7,4 @@
 *.png binary
 # The editor's skin is written by Hollow's web editor (docs/editor.md): collapse it in diffs.
 plugin/skin/** linguist-generated=true
+plugin/skin_dark/** linguist-generated=true

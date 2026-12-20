@@ -1,0 +1,2161 @@
+{
+ "size": [
+  1235,
+  566
+ ],
+ "widgets": [
+  {
+   "type": "embed",
+   "name": "subtabs",
+   "rect": [
+    0,
+    0,
+    1235,
+    38
+   ],
+   "view": "ops_tabs"
+  },
+  {
+   "type": "plate",
+   "name": "matrix_title",
+   "rect": [
+    821,
+    45,
+    104,
+    23
+   ],
+   "layer": 4,
+   "text": {
+    "text": "Algorithm",
+    "font": "caption_white_12",
+    "align": "left"
+   },
+   "pad": [
+    22,
+    4,
+    18,
+    0
+   ],
+   "fill": {
+    "image": "panels/group_tab_dark"
+   }
+  },
+  {
+   "type": "embed",
+   "name": "fm_matrix",
+   "rect": [
+    821,
+    65,
+    408,
+    472
+   ],
+   "view": "fm_matrix",
+   "layer": 3
+  },
+  {
+   "type": "button",
+   "name": "voiced",
+   "rect": [
+    14,
+    41,
+    34,
+    21
+   ],
+   "fill": {
+    "image": "buttons/nav_small"
+   },
+   "text": {
+    "text": "V",
+    "font": "caption_grey_12",
+    "align": "center",
+    "valign": "middle",
+    "onFont": "caption_white_12"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "hoverTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "action": {
+    "set": {
+     "layer": "v"
+    }
+   },
+   "tip": "Voiced operators"
+  },
+  {
+   "type": "button",
+   "name": "unvoiced",
+   "rect": [
+    52,
+    41,
+    34,
+    21
+   ],
+   "fill": {
+    "image": "buttons/nav_small"
+   },
+   "text": {
+    "text": "N",
+    "font": "caption_grey_12",
+    "align": "center",
+    "valign": "middle",
+    "onFont": "caption_white_12"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "hoverTiles": true,
+   "pressOffset": [
+    1,
+    1
+   ],
+   "action": {
+    "set": {
+     "layer": "u"
+    }
+   },
+   "tip": "Unvoiced (noise) operators, N on the unit"
+  },
+  {
+   "type": "plate",
+   "name": "envs_title",
+   "rect": [
+    92,
+    46,
+    108,
+    20
+   ],
+   "layer": 0,
+   "text": {
+    "text": "Envelopes",
+    "font": "caption_grey_12",
+    "align": "left"
+   },
+   "pad": [
+    22,
+    4,
+    22,
+    0
+   ],
+   "fill": {
+    "image": "panels/group_tab"
+   }
+  },
+  {
+   "type": "plate",
+   "name": "env_1_frame",
+   "rect": [
+    14,
+    66,
+    386,
+    112
+   ],
+   "layer": 0,
+   "fill": {
+    "image": "panels/group_box"
+   },
+   "context": [
+    {
+     "label": "Operator 1 Envelope",
+     "value": 0,
+     "disabled": true
+    },
+    {
+     "separator": true
+    },
+    {
+     "label": "Copy Envelope",
+     "value": 1,
+     "action": {
+      "data": {
+       "clip.request": "copy aeg op.1.{layer}.eg_ .{part}"
+      }
+     }
+    },
+    {
+     "label": "Paste Envelope",
+     "value": 2,
+     "action": {
+      "data": {
+       "clip.request": "paste aeg op.1.{layer}.eg_ .{part}"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "type": "button",
+   "name": "env_1_op",
+   "rect": [
+    22,
+    72,
+    60,
+    18
+   ],
+   "fill": {
+    "image": "panels/label_plate",
+    "tint": "@op1"
+   },
+   "text": {
+    "text": "Op 1",
+    "font": "op_chip_ink",
+    "align": "center"
+   },
+   "pad": [
+    3,
+    2,
+    2,
+    2
+   ],
+   "press": "up",
+   "action": {
+    "goto": "page_operator",
+    "stack": "pages",
+    "set": {
+     "op": "1"
+    }
+   },
+   "tip": "Operator 1's page"
+  },
+  {
+   "type": "number",
+   "name": "env_1_level",
+   "rect": [
+    330,
+    72,
+    60,
+    18
+   ],
+   "fill": {
+    "image": "panels/label_plate"
+   },
+   "text": {
+    "text": "",
+    "font": "value_dark_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "op.1.{layer}.level.{part}",
+   "tip": "Operator 1 level"
+  },
+  {
+   "type": "plate",
+   "name": "env_1_level_label",
+   "rect": [
+    270,
+    72,
+    58,
+    18
+   ],
+   "fill": {
+    "colour": "@caption"
+   },
+   "text": {
+    "text": "Level",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "env_1_screen",
+   "rect": [
+    22,
+    94,
+    370,
+    78
+   ],
+   "fill": {
+    "image": "displays/op_screen"
+   },
+   "surface": false
+  },
+  {
+   "type": "custom",
+   "name": "env_1",
+   "rect": [
+    22,
+    94,
+    370,
+    78
+   ],
+   "kind": "stage_env",
+   "surface": false,
+   "start": "op.1.{layer}.eg_l4.{part}",
+   "sustain": 3,
+   "range": [
+    0,
+    99
+   ],
+   "points": [
+    [
+     "op.1.{layer}.eg_hold.{part}",
+     "op.1.{layer}.eg_l4.{part}"
+    ],
+    [
+     "op.1.{layer}.eg_t1.{part}",
+     "op.1.{layer}.eg_l1.{part}"
+    ],
+    [
+     "op.1.{layer}.eg_t2.{part}",
+     "op.1.{layer}.eg_l2.{part}"
+    ],
+    [
+     "op.1.{layer}.eg_t3.{part}",
+     "op.1.{layer}.eg_l3.{part}"
+    ],
+    [
+     "op.1.{layer}.eg_t4.{part}",
+     "op.1.{layer}.eg_l4.{part}"
+    ]
+   ],
+   "grid": "#ffffff24",
+   "area": "@op1_line/40",
+   "curve": "@op1_line",
+   "handle": "#effff8ff",
+   "dots": "#ffffff59",
+   "area2": "@op1_line/05",
+   "glow": "@op1_line/22",
+   "ring": "#1a1e22ff",
+   "model": "fsvr.aeg",
+   "stepsParam": "gui.eg_steps",
+   "inputs": {
+    "L1": "op.1.{layer}.eg_l1.{part}",
+    "L2": "op.1.{layer}.eg_l2.{part}",
+    "L3": "op.1.{layer}.eg_l3.{part}",
+    "L4": "op.1.{layer}.eg_l4.{part}",
+    "T1": "op.1.{layer}.eg_t1.{part}",
+    "T2": "op.1.{layer}.eg_t2.{part}",
+    "T3": "op.1.{layer}.eg_t3.{part}",
+    "T4": "op.1.{layer}.eg_t4.{part}",
+    "hold": "op.1.{layer}.eg_hold.{part}",
+    "timeScale": "op.1.{layer}.eg_time_scale.{part}",
+    "attack": "part.attack.{part}",
+    "decay": "part.decay.{part}",
+    "release": "part.release.{part}"
+   },
+   "dbParam": "gui.eg_db",
+   "syncParam": "gui.eg_sync",
+   "text": {
+    "font": "plot_tiny"
+   },
+   "tip": "Drag a point to move it: sideways, the points after it move along; up and down, the stage after it keeps its length. Shift: finer. The curve is the engine's own, for middle C at velocity 64",
+   "context": [
+    {
+     "label": "Operator 1 Envelope",
+     "value": 0,
+     "disabled": true
+    },
+    {
+     "separator": true
+    },
+    {
+     "label": "Copy Envelope",
+     "value": 1,
+     "action": {
+      "data": {
+       "clip.request": "copy aeg op.1.{layer}.eg_ .{part}"
+      }
+     }
+    },
+    {
+     "label": "Paste Envelope",
+     "value": 2,
+     "action": {
+      "data": {
+       "clip.request": "paste aeg op.1.{layer}.eg_ .{part}"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "env_2_frame",
+   "rect": [
+    406,
+    66,
+    386,
+    112
+   ],
+   "layer": 0,
+   "fill": {
+    "image": "panels/group_box"
+   },
+   "context": [
+    {
+     "label": "Operator 2 Envelope",
+     "value": 0,
+     "disabled": true
+    },
+    {
+     "separator": true
+    },
+    {
+     "label": "Copy Envelope",
+     "value": 1,
+     "action": {
+      "data": {
+       "clip.request": "copy aeg op.2.{layer}.eg_ .{part}"
+      }
+     }
+    },
+    {
+     "label": "Paste Envelope",
+     "value": 2,
+     "action": {
+      "data": {
+       "clip.request": "paste aeg op.2.{layer}.eg_ .{part}"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "type": "button",
+   "name": "env_2_op",
+   "rect": [
+    414,
+    72,
+    60,
+    18
+   ],
+   "fill": {
+    "image": "panels/label_plate",
+    "tint": "@op2"
+   },
+   "text": {
+    "text": "Op 2",
+    "font": "op_chip_ink",
+    "align": "center"
+   },
+   "pad": [
+    3,
+    2,
+    2,
+    2
+   ],
+   "press": "up",
+   "action": {
+    "goto": "page_operator",
+    "stack": "pages",
+    "set": {
+     "op": "2"
+    }
+   },
+   "tip": "Operator 2's page"
+  },
+  {
+   "type": "number",
+   "name": "env_2_level",
+   "rect": [
+    722,
+    72,
+    60,
+    18
+   ],
+   "fill": {
+    "image": "panels/label_plate"
+   },
+   "text": {
+    "text": "",
+    "font": "value_dark_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "op.2.{layer}.level.{part}",
+   "tip": "Operator 2 level"
+  },
+  {
+   "type": "plate",
+   "name": "env_2_level_label",
+   "rect": [
+    662,
+    72,
+    58,
+    18
+   ],
+   "fill": {
+    "colour": "@caption"
+   },
+   "text": {
+    "text": "Level",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "env_2_screen",
+   "rect": [
+    414,
+    94,
+    370,
+    78
+   ],
+   "fill": {
+    "image": "displays/op_screen"
+   },
+   "surface": false
+  },
+  {
+   "type": "custom",
+   "name": "env_2",
+   "rect": [
+    414,
+    94,
+    370,
+    78
+   ],
+   "kind": "stage_env",
+   "surface": false,
+   "start": "op.2.{layer}.eg_l4.{part}",
+   "sustain": 3,
+   "range": [
+    0,
+    99
+   ],
+   "points": [
+    [
+     "op.2.{layer}.eg_hold.{part}",
+     "op.2.{layer}.eg_l4.{part}"
+    ],
+    [
+     "op.2.{layer}.eg_t1.{part}",
+     "op.2.{layer}.eg_l1.{part}"
+    ],
+    [
+     "op.2.{layer}.eg_t2.{part}",
+     "op.2.{layer}.eg_l2.{part}"
+    ],
+    [
+     "op.2.{layer}.eg_t3.{part}",
+     "op.2.{layer}.eg_l3.{part}"
+    ],
+    [
+     "op.2.{layer}.eg_t4.{part}",
+     "op.2.{layer}.eg_l4.{part}"
+    ]
+   ],
+   "grid": "#ffffff24",
+   "area": "@op2_line/40",
+   "curve": "@op2_line",
+   "handle": "#effff8ff",
+   "dots": "#ffffff59",
+   "area2": "@op2_line/05",
+   "glow": "@op2_line/22",
+   "ring": "#1a1e22ff",
+   "model": "fsvr.aeg",
+   "stepsParam": "gui.eg_steps",
+   "inputs": {
+    "L1": "op.2.{layer}.eg_l1.{part}",
+    "L2": "op.2.{layer}.eg_l2.{part}",
+    "L3": "op.2.{layer}.eg_l3.{part}",
+    "L4": "op.2.{layer}.eg_l4.{part}",
+    "T1": "op.2.{layer}.eg_t1.{part}",
+    "T2": "op.2.{layer}.eg_t2.{part}",
+    "T3": "op.2.{layer}.eg_t3.{part}",
+    "T4": "op.2.{layer}.eg_t4.{part}",
+    "hold": "op.2.{layer}.eg_hold.{part}",
+    "timeScale": "op.2.{layer}.eg_time_scale.{part}",
+    "attack": "part.attack.{part}",
+    "decay": "part.decay.{part}",
+    "release": "part.release.{part}"
+   },
+   "dbParam": "gui.eg_db",
+   "syncParam": "gui.eg_sync",
+   "text": {
+    "font": "plot_tiny"
+   },
+   "tip": "Drag a point to move it: sideways, the points after it move along; up and down, the stage after it keeps its length. Shift: finer. The curve is the engine's own, for middle C at velocity 64",
+   "context": [
+    {
+     "label": "Operator 2 Envelope",
+     "value": 0,
+     "disabled": true
+    },
+    {
+     "separator": true
+    },
+    {
+     "label": "Copy Envelope",
+     "value": 1,
+     "action": {
+      "data": {
+       "clip.request": "copy aeg op.2.{layer}.eg_ .{part}"
+      }
+     }
+    },
+    {
+     "label": "Paste Envelope",
+     "value": 2,
+     "action": {
+      "data": {
+       "clip.request": "paste aeg op.2.{layer}.eg_ .{part}"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "env_3_frame",
+   "rect": [
+    14,
+    184,
+    386,
+    112
+   ],
+   "layer": 0,
+   "fill": {
+    "image": "panels/group_box"
+   },
+   "context": [
+    {
+     "label": "Operator 3 Envelope",
+     "value": 0,
+     "disabled": true
+    },
+    {
+     "separator": true
+    },
+    {
+     "label": "Copy Envelope",
+     "value": 1,
+     "action": {
+      "data": {
+       "clip.request": "copy aeg op.3.{layer}.eg_ .{part}"
+      }
+     }
+    },
+    {
+     "label": "Paste Envelope",
+     "value": 2,
+     "action": {
+      "data": {
+       "clip.request": "paste aeg op.3.{layer}.eg_ .{part}"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "type": "button",
+   "name": "env_3_op",
+   "rect": [
+    22,
+    190,
+    60,
+    18
+   ],
+   "fill": {
+    "image": "panels/label_plate",
+    "tint": "@op3"
+   },
+   "text": {
+    "text": "Op 3",
+    "font": "op_chip_ink",
+    "align": "center"
+   },
+   "pad": [
+    3,
+    2,
+    2,
+    2
+   ],
+   "press": "up",
+   "action": {
+    "goto": "page_operator",
+    "stack": "pages",
+    "set": {
+     "op": "3"
+    }
+   },
+   "tip": "Operator 3's page"
+  },
+  {
+   "type": "number",
+   "name": "env_3_level",
+   "rect": [
+    330,
+    190,
+    60,
+    18
+   ],
+   "fill": {
+    "image": "panels/label_plate"
+   },
+   "text": {
+    "text": "",
+    "font": "value_dark_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "op.3.{layer}.level.{part}",
+   "tip": "Operator 3 level"
+  },
+  {
+   "type": "plate",
+   "name": "env_3_level_label",
+   "rect": [
+    270,
+    190,
+    58,
+    18
+   ],
+   "fill": {
+    "colour": "@caption"
+   },
+   "text": {
+    "text": "Level",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "env_3_screen",
+   "rect": [
+    22,
+    212,
+    370,
+    78
+   ],
+   "fill": {
+    "image": "displays/op_screen"
+   },
+   "surface": false
+  },
+  {
+   "type": "custom",
+   "name": "env_3",
+   "rect": [
+    22,
+    212,
+    370,
+    78
+   ],
+   "kind": "stage_env",
+   "surface": false,
+   "start": "op.3.{layer}.eg_l4.{part}",
+   "sustain": 3,
+   "range": [
+    0,
+    99
+   ],
+   "points": [
+    [
+     "op.3.{layer}.eg_hold.{part}",
+     "op.3.{layer}.eg_l4.{part}"
+    ],
+    [
+     "op.3.{layer}.eg_t1.{part}",
+     "op.3.{layer}.eg_l1.{part}"
+    ],
+    [
+     "op.3.{layer}.eg_t2.{part}",
+     "op.3.{layer}.eg_l2.{part}"
+    ],
+    [
+     "op.3.{layer}.eg_t3.{part}",
+     "op.3.{layer}.eg_l3.{part}"
+    ],
+    [
+     "op.3.{layer}.eg_t4.{part}",
+     "op.3.{layer}.eg_l4.{part}"
+    ]
+   ],
+   "grid": "#ffffff24",
+   "area": "@op3_line/40",
+   "curve": "@op3_line",
+   "handle": "#effff8ff",
+   "dots": "#ffffff59",
+   "area2": "@op3_line/05",
+   "glow": "@op3_line/22",
+   "ring": "#1a1e22ff",
+   "model": "fsvr.aeg",
+   "stepsParam": "gui.eg_steps",
+   "inputs": {
+    "L1": "op.3.{layer}.eg_l1.{part}",
+    "L2": "op.3.{layer}.eg_l2.{part}",
+    "L3": "op.3.{layer}.eg_l3.{part}",
+    "L4": "op.3.{layer}.eg_l4.{part}",
+    "T1": "op.3.{layer}.eg_t1.{part}",
+    "T2": "op.3.{layer}.eg_t2.{part}",
+    "T3": "op.3.{layer}.eg_t3.{part}",
+    "T4": "op.3.{layer}.eg_t4.{part}",
+    "hold": "op.3.{layer}.eg_hold.{part}",
+    "timeScale": "op.3.{layer}.eg_time_scale.{part}",
+    "attack": "part.attack.{part}",
+    "decay": "part.decay.{part}",
+    "release": "part.release.{part}"
+   },
+   "dbParam": "gui.eg_db",
+   "syncParam": "gui.eg_sync",
+   "text": {
+    "font": "plot_tiny"
+   },
+   "tip": "Drag a point to move it: sideways, the points after it move along; up and down, the stage after it keeps its length. Shift: finer. The curve is the engine's own, for middle C at velocity 64",
+   "context": [
+    {
+     "label": "Operator 3 Envelope",
+     "value": 0,
+     "disabled": true
+    },
+    {
+     "separator": true
+    },
+    {
+     "label": "Copy Envelope",
+     "value": 1,
+     "action": {
+      "data": {
+       "clip.request": "copy aeg op.3.{layer}.eg_ .{part}"
+      }
+     }
+    },
+    {
+     "label": "Paste Envelope",
+     "value": 2,
+     "action": {
+      "data": {
+       "clip.request": "paste aeg op.3.{layer}.eg_ .{part}"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "env_4_frame",
+   "rect": [
+    406,
+    184,
+    386,
+    112
+   ],
+   "layer": 0,
+   "fill": {
+    "image": "panels/group_box"
+   },
+   "context": [
+    {
+     "label": "Operator 4 Envelope",
+     "value": 0,
+     "disabled": true
+    },
+    {
+     "separator": true
+    },
+    {
+     "label": "Copy Envelope",
+     "value": 1,
+     "action": {
+      "data": {
+       "clip.request": "copy aeg op.4.{layer}.eg_ .{part}"
+      }
+     }
+    },
+    {
+     "label": "Paste Envelope",
+     "value": 2,
+     "action": {
+      "data": {
+       "clip.request": "paste aeg op.4.{layer}.eg_ .{part}"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "type": "button",
+   "name": "env_4_op",
+   "rect": [
+    414,
+    190,
+    60,
+    18
+   ],
+   "fill": {
+    "image": "panels/label_plate",
+    "tint": "@op4"
+   },
+   "text": {
+    "text": "Op 4",
+    "font": "op_chip_ink",
+    "align": "center"
+   },
+   "pad": [
+    3,
+    2,
+    2,
+    2
+   ],
+   "press": "up",
+   "action": {
+    "goto": "page_operator",
+    "stack": "pages",
+    "set": {
+     "op": "4"
+    }
+   },
+   "tip": "Operator 4's page"
+  },
+  {
+   "type": "number",
+   "name": "env_4_level",
+   "rect": [
+    722,
+    190,
+    60,
+    18
+   ],
+   "fill": {
+    "image": "panels/label_plate"
+   },
+   "text": {
+    "text": "",
+    "font": "value_dark_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "op.4.{layer}.level.{part}",
+   "tip": "Operator 4 level"
+  },
+  {
+   "type": "plate",
+   "name": "env_4_level_label",
+   "rect": [
+    662,
+    190,
+    58,
+    18
+   ],
+   "fill": {
+    "colour": "@caption"
+   },
+   "text": {
+    "text": "Level",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "env_4_screen",
+   "rect": [
+    414,
+    212,
+    370,
+    78
+   ],
+   "fill": {
+    "image": "displays/op_screen"
+   },
+   "surface": false
+  },
+  {
+   "type": "custom",
+   "name": "env_4",
+   "rect": [
+    414,
+    212,
+    370,
+    78
+   ],
+   "kind": "stage_env",
+   "surface": false,
+   "start": "op.4.{layer}.eg_l4.{part}",
+   "sustain": 3,
+   "range": [
+    0,
+    99
+   ],
+   "points": [
+    [
+     "op.4.{layer}.eg_hold.{part}",
+     "op.4.{layer}.eg_l4.{part}"
+    ],
+    [
+     "op.4.{layer}.eg_t1.{part}",
+     "op.4.{layer}.eg_l1.{part}"
+    ],
+    [
+     "op.4.{layer}.eg_t2.{part}",
+     "op.4.{layer}.eg_l2.{part}"
+    ],
+    [
+     "op.4.{layer}.eg_t3.{part}",
+     "op.4.{layer}.eg_l3.{part}"
+    ],
+    [
+     "op.4.{layer}.eg_t4.{part}",
+     "op.4.{layer}.eg_l4.{part}"
+    ]
+   ],
+   "grid": "#ffffff24",
+   "area": "@op4_line/40",
+   "curve": "@op4_line",
+   "handle": "#effff8ff",
+   "dots": "#ffffff59",
+   "area2": "@op4_line/05",
+   "glow": "@op4_line/22",
+   "ring": "#1a1e22ff",
+   "model": "fsvr.aeg",
+   "stepsParam": "gui.eg_steps",
+   "inputs": {
+    "L1": "op.4.{layer}.eg_l1.{part}",
+    "L2": "op.4.{layer}.eg_l2.{part}",
+    "L3": "op.4.{layer}.eg_l3.{part}",
+    "L4": "op.4.{layer}.eg_l4.{part}",
+    "T1": "op.4.{layer}.eg_t1.{part}",
+    "T2": "op.4.{layer}.eg_t2.{part}",
+    "T3": "op.4.{layer}.eg_t3.{part}",
+    "T4": "op.4.{layer}.eg_t4.{part}",
+    "hold": "op.4.{layer}.eg_hold.{part}",
+    "timeScale": "op.4.{layer}.eg_time_scale.{part}",
+    "attack": "part.attack.{part}",
+    "decay": "part.decay.{part}",
+    "release": "part.release.{part}"
+   },
+   "dbParam": "gui.eg_db",
+   "syncParam": "gui.eg_sync",
+   "text": {
+    "font": "plot_tiny"
+   },
+   "tip": "Drag a point to move it: sideways, the points after it move along; up and down, the stage after it keeps its length. Shift: finer. The curve is the engine's own, for middle C at velocity 64",
+   "context": [
+    {
+     "label": "Operator 4 Envelope",
+     "value": 0,
+     "disabled": true
+    },
+    {
+     "separator": true
+    },
+    {
+     "label": "Copy Envelope",
+     "value": 1,
+     "action": {
+      "data": {
+       "clip.request": "copy aeg op.4.{layer}.eg_ .{part}"
+      }
+     }
+    },
+    {
+     "label": "Paste Envelope",
+     "value": 2,
+     "action": {
+      "data": {
+       "clip.request": "paste aeg op.4.{layer}.eg_ .{part}"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "env_5_frame",
+   "rect": [
+    14,
+    302,
+    386,
+    112
+   ],
+   "layer": 0,
+   "fill": {
+    "image": "panels/group_box"
+   },
+   "context": [
+    {
+     "label": "Operator 5 Envelope",
+     "value": 0,
+     "disabled": true
+    },
+    {
+     "separator": true
+    },
+    {
+     "label": "Copy Envelope",
+     "value": 1,
+     "action": {
+      "data": {
+       "clip.request": "copy aeg op.5.{layer}.eg_ .{part}"
+      }
+     }
+    },
+    {
+     "label": "Paste Envelope",
+     "value": 2,
+     "action": {
+      "data": {
+       "clip.request": "paste aeg op.5.{layer}.eg_ .{part}"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "type": "button",
+   "name": "env_5_op",
+   "rect": [
+    22,
+    308,
+    60,
+    18
+   ],
+   "fill": {
+    "image": "panels/label_plate",
+    "tint": "@op5"
+   },
+   "text": {
+    "text": "Op 5",
+    "font": "op_chip_ink",
+    "align": "center"
+   },
+   "pad": [
+    3,
+    2,
+    2,
+    2
+   ],
+   "press": "up",
+   "action": {
+    "goto": "page_operator",
+    "stack": "pages",
+    "set": {
+     "op": "5"
+    }
+   },
+   "tip": "Operator 5's page"
+  },
+  {
+   "type": "number",
+   "name": "env_5_level",
+   "rect": [
+    330,
+    308,
+    60,
+    18
+   ],
+   "fill": {
+    "image": "panels/label_plate"
+   },
+   "text": {
+    "text": "",
+    "font": "value_dark_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "op.5.{layer}.level.{part}",
+   "tip": "Operator 5 level"
+  },
+  {
+   "type": "plate",
+   "name": "env_5_level_label",
+   "rect": [
+    270,
+    308,
+    58,
+    18
+   ],
+   "fill": {
+    "colour": "@caption"
+   },
+   "text": {
+    "text": "Level",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "env_5_screen",
+   "rect": [
+    22,
+    330,
+    370,
+    78
+   ],
+   "fill": {
+    "image": "displays/op_screen"
+   },
+   "surface": false
+  },
+  {
+   "type": "custom",
+   "name": "env_5",
+   "rect": [
+    22,
+    330,
+    370,
+    78
+   ],
+   "kind": "stage_env",
+   "surface": false,
+   "start": "op.5.{layer}.eg_l4.{part}",
+   "sustain": 3,
+   "range": [
+    0,
+    99
+   ],
+   "points": [
+    [
+     "op.5.{layer}.eg_hold.{part}",
+     "op.5.{layer}.eg_l4.{part}"
+    ],
+    [
+     "op.5.{layer}.eg_t1.{part}",
+     "op.5.{layer}.eg_l1.{part}"
+    ],
+    [
+     "op.5.{layer}.eg_t2.{part}",
+     "op.5.{layer}.eg_l2.{part}"
+    ],
+    [
+     "op.5.{layer}.eg_t3.{part}",
+     "op.5.{layer}.eg_l3.{part}"
+    ],
+    [
+     "op.5.{layer}.eg_t4.{part}",
+     "op.5.{layer}.eg_l4.{part}"
+    ]
+   ],
+   "grid": "#ffffff24",
+   "area": "@op5_line/40",
+   "curve": "@op5_line",
+   "handle": "#effff8ff",
+   "dots": "#ffffff59",
+   "area2": "@op5_line/05",
+   "glow": "@op5_line/22",
+   "ring": "#1a1e22ff",
+   "model": "fsvr.aeg",
+   "stepsParam": "gui.eg_steps",
+   "inputs": {
+    "L1": "op.5.{layer}.eg_l1.{part}",
+    "L2": "op.5.{layer}.eg_l2.{part}",
+    "L3": "op.5.{layer}.eg_l3.{part}",
+    "L4": "op.5.{layer}.eg_l4.{part}",
+    "T1": "op.5.{layer}.eg_t1.{part}",
+    "T2": "op.5.{layer}.eg_t2.{part}",
+    "T3": "op.5.{layer}.eg_t3.{part}",
+    "T4": "op.5.{layer}.eg_t4.{part}",
+    "hold": "op.5.{layer}.eg_hold.{part}",
+    "timeScale": "op.5.{layer}.eg_time_scale.{part}",
+    "attack": "part.attack.{part}",
+    "decay": "part.decay.{part}",
+    "release": "part.release.{part}"
+   },
+   "dbParam": "gui.eg_db",
+   "syncParam": "gui.eg_sync",
+   "text": {
+    "font": "plot_tiny"
+   },
+   "tip": "Drag a point to move it: sideways, the points after it move along; up and down, the stage after it keeps its length. Shift: finer. The curve is the engine's own, for middle C at velocity 64",
+   "context": [
+    {
+     "label": "Operator 5 Envelope",
+     "value": 0,
+     "disabled": true
+    },
+    {
+     "separator": true
+    },
+    {
+     "label": "Copy Envelope",
+     "value": 1,
+     "action": {
+      "data": {
+       "clip.request": "copy aeg op.5.{layer}.eg_ .{part}"
+      }
+     }
+    },
+    {
+     "label": "Paste Envelope",
+     "value": 2,
+     "action": {
+      "data": {
+       "clip.request": "paste aeg op.5.{layer}.eg_ .{part}"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "env_6_frame",
+   "rect": [
+    406,
+    302,
+    386,
+    112
+   ],
+   "layer": 0,
+   "fill": {
+    "image": "panels/group_box"
+   },
+   "context": [
+    {
+     "label": "Operator 6 Envelope",
+     "value": 0,
+     "disabled": true
+    },
+    {
+     "separator": true
+    },
+    {
+     "label": "Copy Envelope",
+     "value": 1,
+     "action": {
+      "data": {
+       "clip.request": "copy aeg op.6.{layer}.eg_ .{part}"
+      }
+     }
+    },
+    {
+     "label": "Paste Envelope",
+     "value": 2,
+     "action": {
+      "data": {
+       "clip.request": "paste aeg op.6.{layer}.eg_ .{part}"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "type": "button",
+   "name": "env_6_op",
+   "rect": [
+    414,
+    308,
+    60,
+    18
+   ],
+   "fill": {
+    "image": "panels/label_plate",
+    "tint": "@op6"
+   },
+   "text": {
+    "text": "Op 6",
+    "font": "op_chip_ink",
+    "align": "center"
+   },
+   "pad": [
+    3,
+    2,
+    2,
+    2
+   ],
+   "press": "up",
+   "action": {
+    "goto": "page_operator",
+    "stack": "pages",
+    "set": {
+     "op": "6"
+    }
+   },
+   "tip": "Operator 6's page"
+  },
+  {
+   "type": "number",
+   "name": "env_6_level",
+   "rect": [
+    722,
+    308,
+    60,
+    18
+   ],
+   "fill": {
+    "image": "panels/label_plate"
+   },
+   "text": {
+    "text": "",
+    "font": "value_dark_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "op.6.{layer}.level.{part}",
+   "tip": "Operator 6 level"
+  },
+  {
+   "type": "plate",
+   "name": "env_6_level_label",
+   "rect": [
+    662,
+    308,
+    58,
+    18
+   ],
+   "fill": {
+    "colour": "@caption"
+   },
+   "text": {
+    "text": "Level",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "env_6_screen",
+   "rect": [
+    414,
+    330,
+    370,
+    78
+   ],
+   "fill": {
+    "image": "displays/op_screen"
+   },
+   "surface": false
+  },
+  {
+   "type": "custom",
+   "name": "env_6",
+   "rect": [
+    414,
+    330,
+    370,
+    78
+   ],
+   "kind": "stage_env",
+   "surface": false,
+   "start": "op.6.{layer}.eg_l4.{part}",
+   "sustain": 3,
+   "range": [
+    0,
+    99
+   ],
+   "points": [
+    [
+     "op.6.{layer}.eg_hold.{part}",
+     "op.6.{layer}.eg_l4.{part}"
+    ],
+    [
+     "op.6.{layer}.eg_t1.{part}",
+     "op.6.{layer}.eg_l1.{part}"
+    ],
+    [
+     "op.6.{layer}.eg_t2.{part}",
+     "op.6.{layer}.eg_l2.{part}"
+    ],
+    [
+     "op.6.{layer}.eg_t3.{part}",
+     "op.6.{layer}.eg_l3.{part}"
+    ],
+    [
+     "op.6.{layer}.eg_t4.{part}",
+     "op.6.{layer}.eg_l4.{part}"
+    ]
+   ],
+   "grid": "#ffffff24",
+   "area": "@op6_line/40",
+   "curve": "@op6_line",
+   "handle": "#effff8ff",
+   "dots": "#ffffff59",
+   "area2": "@op6_line/05",
+   "glow": "@op6_line/22",
+   "ring": "#1a1e22ff",
+   "model": "fsvr.aeg",
+   "stepsParam": "gui.eg_steps",
+   "inputs": {
+    "L1": "op.6.{layer}.eg_l1.{part}",
+    "L2": "op.6.{layer}.eg_l2.{part}",
+    "L3": "op.6.{layer}.eg_l3.{part}",
+    "L4": "op.6.{layer}.eg_l4.{part}",
+    "T1": "op.6.{layer}.eg_t1.{part}",
+    "T2": "op.6.{layer}.eg_t2.{part}",
+    "T3": "op.6.{layer}.eg_t3.{part}",
+    "T4": "op.6.{layer}.eg_t4.{part}",
+    "hold": "op.6.{layer}.eg_hold.{part}",
+    "timeScale": "op.6.{layer}.eg_time_scale.{part}",
+    "attack": "part.attack.{part}",
+    "decay": "part.decay.{part}",
+    "release": "part.release.{part}"
+   },
+   "dbParam": "gui.eg_db",
+   "syncParam": "gui.eg_sync",
+   "text": {
+    "font": "plot_tiny"
+   },
+   "tip": "Drag a point to move it: sideways, the points after it move along; up and down, the stage after it keeps its length. Shift: finer. The curve is the engine's own, for middle C at velocity 64",
+   "context": [
+    {
+     "label": "Operator 6 Envelope",
+     "value": 0,
+     "disabled": true
+    },
+    {
+     "separator": true
+    },
+    {
+     "label": "Copy Envelope",
+     "value": 1,
+     "action": {
+      "data": {
+       "clip.request": "copy aeg op.6.{layer}.eg_ .{part}"
+      }
+     }
+    },
+    {
+     "label": "Paste Envelope",
+     "value": 2,
+     "action": {
+      "data": {
+       "clip.request": "paste aeg op.6.{layer}.eg_ .{part}"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "env_7_frame",
+   "rect": [
+    14,
+    420,
+    386,
+    112
+   ],
+   "layer": 0,
+   "fill": {
+    "image": "panels/group_box"
+   },
+   "context": [
+    {
+     "label": "Operator 7 Envelope",
+     "value": 0,
+     "disabled": true
+    },
+    {
+     "separator": true
+    },
+    {
+     "label": "Copy Envelope",
+     "value": 1,
+     "action": {
+      "data": {
+       "clip.request": "copy aeg op.7.{layer}.eg_ .{part}"
+      }
+     }
+    },
+    {
+     "label": "Paste Envelope",
+     "value": 2,
+     "action": {
+      "data": {
+       "clip.request": "paste aeg op.7.{layer}.eg_ .{part}"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "type": "button",
+   "name": "env_7_op",
+   "rect": [
+    22,
+    426,
+    60,
+    18
+   ],
+   "fill": {
+    "image": "panels/label_plate",
+    "tint": "@op7"
+   },
+   "text": {
+    "text": "Op 7",
+    "font": "op_chip_ink",
+    "align": "center"
+   },
+   "pad": [
+    3,
+    2,
+    2,
+    2
+   ],
+   "press": "up",
+   "action": {
+    "goto": "page_operator",
+    "stack": "pages",
+    "set": {
+     "op": "7"
+    }
+   },
+   "tip": "Operator 7's page"
+  },
+  {
+   "type": "number",
+   "name": "env_7_level",
+   "rect": [
+    330,
+    426,
+    60,
+    18
+   ],
+   "fill": {
+    "image": "panels/label_plate"
+   },
+   "text": {
+    "text": "",
+    "font": "value_dark_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "op.7.{layer}.level.{part}",
+   "tip": "Operator 7 level"
+  },
+  {
+   "type": "plate",
+   "name": "env_7_level_label",
+   "rect": [
+    270,
+    426,
+    58,
+    18
+   ],
+   "fill": {
+    "colour": "@caption"
+   },
+   "text": {
+    "text": "Level",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "env_7_screen",
+   "rect": [
+    22,
+    448,
+    370,
+    78
+   ],
+   "fill": {
+    "image": "displays/op_screen"
+   },
+   "surface": false
+  },
+  {
+   "type": "custom",
+   "name": "env_7",
+   "rect": [
+    22,
+    448,
+    370,
+    78
+   ],
+   "kind": "stage_env",
+   "surface": false,
+   "start": "op.7.{layer}.eg_l4.{part}",
+   "sustain": 3,
+   "range": [
+    0,
+    99
+   ],
+   "points": [
+    [
+     "op.7.{layer}.eg_hold.{part}",
+     "op.7.{layer}.eg_l4.{part}"
+    ],
+    [
+     "op.7.{layer}.eg_t1.{part}",
+     "op.7.{layer}.eg_l1.{part}"
+    ],
+    [
+     "op.7.{layer}.eg_t2.{part}",
+     "op.7.{layer}.eg_l2.{part}"
+    ],
+    [
+     "op.7.{layer}.eg_t3.{part}",
+     "op.7.{layer}.eg_l3.{part}"
+    ],
+    [
+     "op.7.{layer}.eg_t4.{part}",
+     "op.7.{layer}.eg_l4.{part}"
+    ]
+   ],
+   "grid": "#ffffff24",
+   "area": "@op7_line/40",
+   "curve": "@op7_line",
+   "handle": "#effff8ff",
+   "dots": "#ffffff59",
+   "area2": "@op7_line/05",
+   "glow": "@op7_line/22",
+   "ring": "#1a1e22ff",
+   "model": "fsvr.aeg",
+   "stepsParam": "gui.eg_steps",
+   "inputs": {
+    "L1": "op.7.{layer}.eg_l1.{part}",
+    "L2": "op.7.{layer}.eg_l2.{part}",
+    "L3": "op.7.{layer}.eg_l3.{part}",
+    "L4": "op.7.{layer}.eg_l4.{part}",
+    "T1": "op.7.{layer}.eg_t1.{part}",
+    "T2": "op.7.{layer}.eg_t2.{part}",
+    "T3": "op.7.{layer}.eg_t3.{part}",
+    "T4": "op.7.{layer}.eg_t4.{part}",
+    "hold": "op.7.{layer}.eg_hold.{part}",
+    "timeScale": "op.7.{layer}.eg_time_scale.{part}",
+    "attack": "part.attack.{part}",
+    "decay": "part.decay.{part}",
+    "release": "part.release.{part}"
+   },
+   "dbParam": "gui.eg_db",
+   "syncParam": "gui.eg_sync",
+   "text": {
+    "font": "plot_tiny"
+   },
+   "tip": "Drag a point to move it: sideways, the points after it move along; up and down, the stage after it keeps its length. Shift: finer. The curve is the engine's own, for middle C at velocity 64",
+   "context": [
+    {
+     "label": "Operator 7 Envelope",
+     "value": 0,
+     "disabled": true
+    },
+    {
+     "separator": true
+    },
+    {
+     "label": "Copy Envelope",
+     "value": 1,
+     "action": {
+      "data": {
+       "clip.request": "copy aeg op.7.{layer}.eg_ .{part}"
+      }
+     }
+    },
+    {
+     "label": "Paste Envelope",
+     "value": 2,
+     "action": {
+      "data": {
+       "clip.request": "paste aeg op.7.{layer}.eg_ .{part}"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "env_8_frame",
+   "rect": [
+    406,
+    420,
+    386,
+    112
+   ],
+   "layer": 0,
+   "fill": {
+    "image": "panels/group_box"
+   },
+   "context": [
+    {
+     "label": "Operator 8 Envelope",
+     "value": 0,
+     "disabled": true
+    },
+    {
+     "separator": true
+    },
+    {
+     "label": "Copy Envelope",
+     "value": 1,
+     "action": {
+      "data": {
+       "clip.request": "copy aeg op.8.{layer}.eg_ .{part}"
+      }
+     }
+    },
+    {
+     "label": "Paste Envelope",
+     "value": 2,
+     "action": {
+      "data": {
+       "clip.request": "paste aeg op.8.{layer}.eg_ .{part}"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "type": "button",
+   "name": "env_8_op",
+   "rect": [
+    414,
+    426,
+    60,
+    18
+   ],
+   "fill": {
+    "image": "panels/label_plate",
+    "tint": "@op8"
+   },
+   "text": {
+    "text": "Op 8",
+    "font": "op_chip_ink",
+    "align": "center"
+   },
+   "pad": [
+    3,
+    2,
+    2,
+    2
+   ],
+   "press": "up",
+   "action": {
+    "goto": "page_operator",
+    "stack": "pages",
+    "set": {
+     "op": "8"
+    }
+   },
+   "tip": "Operator 8's page"
+  },
+  {
+   "type": "number",
+   "name": "env_8_level",
+   "rect": [
+    722,
+    426,
+    60,
+    18
+   ],
+   "fill": {
+    "image": "panels/label_plate"
+   },
+   "text": {
+    "text": "",
+    "font": "value_dark_12",
+    "align": "center",
+    "valign": "middle"
+   },
+   "pad": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "fine": 0.2,
+   "reset": false,
+   "editable": true,
+   "param": "op.8.{layer}.level.{part}",
+   "tip": "Operator 8 level"
+  },
+  {
+   "type": "plate",
+   "name": "env_8_level_label",
+   "rect": [
+    662,
+    426,
+    58,
+    18
+   ],
+   "fill": {
+    "colour": "@caption"
+   },
+   "text": {
+    "text": "Level",
+    "font": "caption_grey_12",
+    "align": "center"
+   },
+   "pad": [
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "plate",
+   "name": "env_8_screen",
+   "rect": [
+    414,
+    448,
+    370,
+    78
+   ],
+   "fill": {
+    "image": "displays/op_screen"
+   },
+   "surface": false
+  },
+  {
+   "type": "custom",
+   "name": "env_8",
+   "rect": [
+    414,
+    448,
+    370,
+    78
+   ],
+   "kind": "stage_env",
+   "surface": false,
+   "start": "op.8.{layer}.eg_l4.{part}",
+   "sustain": 3,
+   "range": [
+    0,
+    99
+   ],
+   "points": [
+    [
+     "op.8.{layer}.eg_hold.{part}",
+     "op.8.{layer}.eg_l4.{part}"
+    ],
+    [
+     "op.8.{layer}.eg_t1.{part}",
+     "op.8.{layer}.eg_l1.{part}"
+    ],
+    [
+     "op.8.{layer}.eg_t2.{part}",
+     "op.8.{layer}.eg_l2.{part}"
+    ],
+    [
+     "op.8.{layer}.eg_t3.{part}",
+     "op.8.{layer}.eg_l3.{part}"
+    ],
+    [
+     "op.8.{layer}.eg_t4.{part}",
+     "op.8.{layer}.eg_l4.{part}"
+    ]
+   ],
+   "grid": "#ffffff24",
+   "area": "@op8_line/40",
+   "curve": "@op8_line",
+   "handle": "#effff8ff",
+   "dots": "#ffffff59",
+   "area2": "@op8_line/05",
+   "glow": "@op8_line/22",
+   "ring": "#1a1e22ff",
+   "model": "fsvr.aeg",
+   "stepsParam": "gui.eg_steps",
+   "inputs": {
+    "L1": "op.8.{layer}.eg_l1.{part}",
+    "L2": "op.8.{layer}.eg_l2.{part}",
+    "L3": "op.8.{layer}.eg_l3.{part}",
+    "L4": "op.8.{layer}.eg_l4.{part}",
+    "T1": "op.8.{layer}.eg_t1.{part}",
+    "T2": "op.8.{layer}.eg_t2.{part}",
+    "T3": "op.8.{layer}.eg_t3.{part}",
+    "T4": "op.8.{layer}.eg_t4.{part}",
+    "hold": "op.8.{layer}.eg_hold.{part}",
+    "timeScale": "op.8.{layer}.eg_time_scale.{part}",
+    "attack": "part.attack.{part}",
+    "decay": "part.decay.{part}",
+    "release": "part.release.{part}"
+   },
+   "dbParam": "gui.eg_db",
+   "syncParam": "gui.eg_sync",
+   "text": {
+    "font": "plot_tiny"
+   },
+   "tip": "Drag a point to move it: sideways, the points after it move along; up and down, the stage after it keeps its length. Shift: finer. The curve is the engine's own, for middle C at velocity 64",
+   "context": [
+    {
+     "label": "Operator 8 Envelope",
+     "value": 0,
+     "disabled": true
+    },
+    {
+     "separator": true
+    },
+    {
+     "label": "Copy Envelope",
+     "value": 1,
+     "action": {
+      "data": {
+       "clip.request": "copy aeg op.8.{layer}.eg_ .{part}"
+      }
+     }
+    },
+    {
+     "label": "Paste Envelope",
+     "value": 2,
+     "action": {
+      "data": {
+       "clip.request": "paste aeg op.8.{layer}.eg_ .{part}"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "type": "button",
+   "name": "envs_db",
+   "rect": [
+    206,
+    45,
+    46,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "dB",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    3,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    2,
+    2
+   ],
+   "param": "gui.eg_db",
+   "tip": "The amplitude envelopes in dB (on) or as linear amplitude (off)"
+  },
+  {
+   "type": "button",
+   "name": "envs_sync",
+   "rect": [
+    256,
+    45,
+    58,
+    18
+   ],
+   "fill": {
+    "image": "buttons/toggle_row"
+   },
+   "text": {
+    "text": "Sync",
+    "font": "caption_grey_12",
+    "valign": "middle"
+   },
+   "pad": [
+    3,
+    2,
+    2,
+    2
+   ],
+   "toggle": true,
+   "pressOffset": [
+    2,
+    2
+   ],
+   "param": "gui.eg_sync",
+   "tip": "All eight plots on one time axis, fitted to the longest envelope and zoomed together"
+  }
+ ]
+}

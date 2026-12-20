@@ -1175,6 +1175,17 @@ int main() {
             s.until([] { return false; }, 400);
             CHECK(s.data("perf.name") == "Nightmare", "Load Last Patch on, the standalone reopened on \"%s\"", s.data("perf.name").c_str());
         }
+        // Theme (Options > Display) is a per-user option in Settings.json, Light by default.
+        {
+            Rig s;
+            CHECK(s.is("gui.theme", 0), "Theme did not default to Light");
+        }
+        settings = "{\"theme\": 1}\n";
+        writeBytes(tmp / "Settings.json", std::vector<uint8_t>(settings.begin(), settings.end()));
+        {
+            Rig s;
+            CHECK(s.is("gui.theme", 1), "Settings.json's Theme did not reach the instance");
+        }
         // Polyphony (Options > Special) reaches the instance from Settings.json, and the engine then plays past the FS1R's 32 channels: A020 Vox Morph layers two parts, so forty keys are eighty channels at 128 voices.
         settings = "{\"poly\": 3}\n";
         writeBytes(tmp / "Settings.json", std::vector<uint8_t>(settings.begin(), settings.end()));

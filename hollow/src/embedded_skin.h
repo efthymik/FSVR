@@ -11,4 +11,12 @@ struct EmbeddedFile {
 };
 extern const EmbeddedFile kSkinFiles[];
 extern const size_t kSkinFileCount;
+// The skins a product embeds as themes: the first is its default, and a skin's "themes" names the rest.
+struct EmbeddedSkinTheme {
+    const char* name;
+    const EmbeddedFile* files;
+    size_t count;
+};
+extern const EmbeddedSkinTheme kSkinThemes[];
+extern const size_t kSkinThemeCount;
 } // namespace hollow

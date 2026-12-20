@@ -6,6 +6,20 @@
 #include <hollow/hollow.h>
 #include "core/core.h"
 #include "embedded_skin.h"
+
+namespace hollow {
+// The two embedded skins FSVR ships: the default light aqua one (kSkinFiles, from plugin/skin) and the dark
+// graphite one (kDarkSkinFiles, from plugin/skin_dark), named for loadSkin(theme) and skin.json "themes".
+// They live in this translation unit, which every link pulls in, so a static library link resolves the
+// core's reference to kSkinThemes.
+extern const EmbeddedFile kDarkSkinFiles[];
+extern const size_t kDarkSkinFileCount;
+const EmbeddedSkinTheme kSkinThemes[] = {
+    {"light", kSkinFiles, kSkinFileCount},
+    {"dark", kDarkSkinFiles, kDarkSkinFileCount},
+};
+const size_t kSkinThemeCount = sizeof kSkinThemes / sizeof kSkinThemes[0];
+} // namespace hollow
 #include "audio_fseq.h"
 #include "fsvr.h"
 #include "display/egview.h"
@@ -616,7 +630,7 @@ private:
     // Options (page_options): kept for every instance, not with a session, in <Documents>/FSVR/Settings.json under
     // these keys, then "scale", the GUI scale a new window opens at
     static constexpr std::pair<const char*, const char*> kOptions[] = {
-        {"keysTop", "gui.keys_top"}, {"egModern", "gui.eg_modern"}, {"loadLast", "opt.load_last"}, {"speed", "opt.speed"}, {"filter32", "opt.filter32"},
+        {"keysTop", "gui.keys_top"}, {"egModern", "gui.eg_modern"}, {"theme", "gui.theme"}, {"loadLast", "opt.load_last"}, {"speed", "opt.speed"}, {"filter32", "opt.filter32"},
         {"poly", "opt.poly"}};
     static constexpr size_t kScale = sizeof kOptions / sizeof kOptions[0];
     static constexpr int kPoly[4] = {32, 64, 96, 128};   // opt.poly's steps, the voices Device::setPolyphony gets

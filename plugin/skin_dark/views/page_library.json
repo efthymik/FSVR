@@ -1,0 +1,19 @@
+{
+ "size": [
+  1235,
+  566
+ ],
+ "widgets": [
+  {
+   "type": "embed",
+   "name": "library",
+   "rect": [
+    12,
+    16,
+    1215,
+    502
+   ],
+   "view": "library_browser"
+  }
+ ]
+}

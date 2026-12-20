@@ -1112,6 +1112,10 @@ std::shared_ptr<Skin> loadFiles(std::shared_ptr<const Files> all, std::string* e
     skin->closeModal = sj["close"]["modal"].str();
     skin->closeIf = Loader::cond(sj["close"]["if"]);
     skin->settingsView = sj["standalone"]["settings"].str();
+    if (const Json& tj = sj["themes"]; tj.type == Json::Object) {   // "themes": { "param": "gui.theme", "names": ["dark", "light"] }
+        skin->themeParam = tj["param"].str();
+        for (auto& n : tj["names"].items) skin->themeNames.push_back(n.str());
+    }
     skin->icon = ld.image(sj["standalone"]["icon"].str());
     // "steppers": { "width": 9, "plates": { "<plate image>": ["<down image>", "<up image>"], ... } }
     if (const Json& st = sj["steppers"]; st.type == Json::Object) {
@@ -1246,7 +1250,7 @@ uint64_t skinDirStamp(const std::string& dir) {
     return h;
 }
 
-std::shared_ptr<Skin> loadSkin() {
+std::shared_ptr<Skin> loadSkin(const std::string& theme) {
     std::string err;
 #if defined(_MSC_VER)
 #pragma warning(suppress : 4996)   // getenv is fine here: read once, never stored
@@ -1256,10 +1260,22 @@ std::shared_ptr<Skin> loadSkin() {
         if (auto s = loadSkinDir(env, &err)) return s;
         std::fprintf(stderr, "hollow: HOLLOW_SKIN_DIR %s: %s", env, err.c_str());
     }
+    const EmbeddedFile* table = kSkinFiles;
+    size_t count = kSkinFileCount;
+    std::string name;
+    if (kSkinThemeCount > 0) {
+        size_t pick = 0;
+        for (size_t i = 0; !theme.empty() && i < kSkinThemeCount; ++i)
+            if (theme == kSkinThemes[i].name) { pick = i; break; }
+        table = kSkinThemes[pick].files;
+        count = kSkinThemes[pick].count;
+        name = kSkinThemes[pick].name;
+    }
     auto files = std::make_shared<Files>();
-    for (size_t i = 0; i < kSkinFileCount; ++i) (*files)[kSkinFiles[i].path].assign((const char*)kSkinFiles[i].data, kSkinFiles[i].size);
+    for (size_t i = 0; i < count; ++i) (*files)[table[i].path].assign((const char*)table[i].data, table[i].size);
     auto skin = loadFiles(files, &err);
     if (!skin) skin = std::make_shared<Skin>();   // an empty skin still opens, as a blank window
+    if (skin) skin->themeName = name;
     if (env && *env) skin->dir = env;              // keep watching the folder until it loads
     return skin;
 }
