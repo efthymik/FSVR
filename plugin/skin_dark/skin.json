@@ -115,6 +115,18 @@
    "colour": "#f5f9fbff",
    "shadow": null
   },
+  "library_index_grey_11": {
+   "colour": "#8f9da6ff"
+  },
+  "library_index_black_11": {
+   "colour": "#f5f9fbff"
+  },
+  "library_row_dim_12": {
+   "colour": "#8f9da6ff",
+   "caret": "#c9edf6ff",
+   "selection": "#2a6a72cc",
+   "shadow": null
+  },
   "library_row_white_12": {
    "colour": "#eaf0f3f5",
    "caret": "#c9edf6ff",

@@ -1548,6 +1548,21 @@ int main() {
                       "the dark skin's palette was not overlaid");
                 CHECK(u.tabLit("tab_options"), "the Options tab is not lit in dark");
                 u.shot("options_dark");
+                {   // the browser's chosen row is dark here, so the bank's fold arrow is light on it, as its name is
+                    u.click("tab_browser");
+                    u.row("pages/library/banks", 0);
+                    u.settle();
+                    Rect r;
+                    CHECK(u.rect("pages/library/banks", r) && u.lit("pages/library/banks", 0), "the dark browser does not light the chosen bank");
+                    CHECK((u.gui.pixels()[(size_t)(r.y + 11) * u.gui.width() + r.x + 5] & 0xff00) > 0xc000, "the chosen bank's mark is dark on its dark row");
+                    u.shot("library_dark");
+                    const double grid = u.get("browse.grid");
+                    u.set("browse.grid", 1);
+                    u.settle();
+                    u.shot("library_grid_dark");
+                    u.set("browse.grid", grid);
+                    u.click("tab_options");
+                }
                 {
                     auto dark = loadSkin("dark");
                     CHECK(dark && dark->themeName == "dark", "loadSkin(dark) did not select the dark theme");
