@@ -151,11 +151,21 @@ struct Ui {   // one instance and its editor, run a block and a GUI tick at a ti
         gui.rightUp(x, y, false);
         run(2);
     }
+    int bankShown(int n) const {   // where the Bank column shows its row n: the sections of the banks before it are folded away
+        std::istringstream rows(st->data("bank.list"));
+        int folded = 0, own = 0;
+        std::string row;
+        for (int k = 1; k <= n && std::getline(rows, row); ++k)
+            if (row.compare(0, 1, " ") == 0) ++own;
+            else folded += own, own = 0;
+        return n - folded;
+    }
     // A list's row n (browser lists: 23 px rows, 2 px apart), counted from the list's top as it is scrolled.
     bool row(const std::string& list, int n, bool right = false) {
         Rect r;
         run();   // the list scrolled to what it now shows
         if (!rect(list, r)) return false;
+        if (list == "pages/library/banks") n = bankShown(n);
         const int x = r.x + 60, y = r.y + n * 25 + 11;
         if (right) rclickAt(x, y);
         else clickAt(x, y);
@@ -186,7 +196,7 @@ struct Ui {   // one instance and its editor, run a block and a GUI tick at a ti
         Rect r;
         if (!gui.widgetRect(list, r)) return false;
         const auto& px = gui.pixels();
-        const int x = r.x + r.w - 20, y = r.y + n * 25 + 11;
+        const int x = r.x + r.w - 20, y = r.y + n * 25 + 4;   // over a bank's lock
         return (px[(size_t)y * gui.width() + x] & 0xffffff) == selectFill();
     }
     void drag(int x, int y, int dx, int dy) {
@@ -235,7 +245,7 @@ struct Ui {   // one instance and its editor, run a block and a GUI tick at a ti
         for (int k = 0; k * 25 + 23 <= r.h; ++k) {
             bool ink = false;
             for (int y = std::max(r.y + k * 25, r.y + 3); y < r.y + k * 25 + 23 && !ink; ++y)
-                for (int x = r.x + 3; x < r.x + 252 && !ink; ++x) {
+                for (int x = r.x + 3; x < r.x + 200 && !ink; ++x) {   // short of what an empty list says
                     const uint32_t p = px[(size_t)y * gui.width() + x] & 0xffffff;
                     ink = p != rowFill() && p != selectFill() && p != gapFill();
                 }
@@ -276,10 +286,10 @@ struct Ui {   // one instance and its editor, run a block and a GUI tick at a ti
         return got == want;
     }
     void presetMenuIs(const std::string& title, const char* what) {   // what a preset's menu opens with
-        std::vector<std::string> want = {title, "-", "Rename", "Delete", "-", "Edit Attributes", "Copy Attributes", "Paste Attributes"}, got = gui.menuLabels();
+        std::vector<std::string> want = {title, "-", "Rename", "Delete", "-", "Preset Details", "Copy Details", "Paste Details"}, got = gui.menuLabels();
         CHECK(std::find(got.begin(), got.end(), "Star") != got.end(), "%s: the menu has no Star", what);
         got.resize(std::min(got.size(), want.size()));
-        CHECK(got == want, "%s: the menu does not open with Rename to Paste Attributes under \"%s\"", what, title.c_str());
+        CHECK(got == want, "%s: the menu does not open with Rename to Paste Details under \"%s\"", what, title.c_str());
     }
     bool choose(const std::string& label) {
         const bool ok = gui.chooseMenu(label);
@@ -455,6 +465,34 @@ int main() {
         u.row("pages/library/banks", 0);   // back to the factory bank
         CHECK(u.until([&] { return u.data("live.browse.view") == "-1 -2 0" && u.lines("live.browse.perf.list") == 384; }),
               "the factory bank did not come back (bank %g, category %g)", u.get("browse.bank"), u.get("browse.category"));
+        std::string whole;
+        CHECK(u.until([&] { return !(whole = u.data("live.info.cover")).empty(); }), "the factory bank shows no cover");
+        {   // its mark unfolds its sections: three of performances, eleven of voices
+            Rect r;
+            CHECK(u.rect("pages/library/banks", r), "the Bank column is not on the page");
+            auto dark = [&] { return (u.gui.pixels()[(size_t)(r.y + 11) * u.gui.width() + r.x + 5] & 0xff00) < 0x6000; };   // the mark's middle, by its green
+            CHECK(dark(), "the chosen bank's mark is light on its light row");
+            u.clickAt(r.x + 5, r.y + 11);
+            CHECK(dark(), "opened, the chosen bank's mark is light on its light row");
+            u.shot("library_open");
+            u.row("pages/library/banks", 2);
+            CHECK(!dark(), "the mark of a bank not chosen is dark on its dark row");
+            CHECK(u.until([&] { return u.data("live.browse.view") == "-1.1 -2 0" && u.lines("live.browse.perf.list") == 128; }), "Preset B lists %d performances", u.lines("live.browse.perf.list"));
+            CHECK(u.until([&] { return u.data("live.info.bank") == "Yamaha FS1R"; }), "the right column shows \"%s\"", u.data("live.info.bank").c_str());
+            CHECK(u.until([&] { return u.data("live.info.cover") != whole; }), "Preset B shows the bank's cover");
+            u.shot("library_sections");
+            u.click("pages/library/tab_voice");
+            CHECK(u.until([&] { return u.lineOf("bank.list", "  Preset K") == 11; }) && u.data("live.browse.view") == "-1.1 -2 0", "the Voices tab has not the voices' sections");
+            u.row("pages/library/banks", 11);
+            CHECK(u.until([&] { return u.data("live.browse.view") == "-1.10 -2 0" && u.lines("live.browse.voice.list") == 128; }), "Preset K lists %d voices", u.lines("live.browse.voice.list"));
+            u.click("pages/library/tab_perf");   // which has no K
+            CHECK(u.until([&] { return u.data("live.browse.view") == "-1 -2 0" && u.lines("live.browse.perf.list") == 384; }), "back on Performances the bank lists %d", u.lines("live.browse.perf.list"));
+            u.clickAt(r.x + 5, r.y + 11);
+            u.row("pages/library/banks", 1);
+            CHECK(u.until([&] { return u.data("live.browse.view") == "0 -2 0"; }), "the folded bank shows its sections still");
+            u.row("pages/library/banks", 0);
+            CHECK(u.until([&] { return u.data("live.browse.view") == "-1 -2 0"; }), "the factory bank did not come back");
+        }
         u.row("pages/library/perfs", 0);
         CHECK(u.until([&] { return u.data("perf.name") == "Zap !" && u.is("perf.bank", 0); }), "Zap ! did not load (\"%s\")", u.data("perf.name").c_str());
         CHECK(u.shows("topbar/next_patch") && !u.shows("topbar/next_user_patch"), "a factory performance shows the user arrows");
@@ -2670,21 +2708,63 @@ int main() {
                 stars("A002\t1\n", "the second starred row's star");
                 u.clickAt(f.x + f.w / 2, f.y + f.h / 2);
                 u.run(2);
-                CHECK(u.get("browse.starred") == 0 && u.shownRows("pages/library/perfs") == 16, "every row did not come back");
+                CHECK(u.get("browse.starred") == 0 && u.shownRows("pages/library/perfs") == 17, "every row did not come back");
                 u.rclickAt(L.x + 60, L.y + 25 + 11);
                 u.choose("Star");
                 stars("", "Star in the row's menu");
                 CHECK(u.get("perf.program") == program, "a star loaded a preset");
 
-                // Grid: the same rows as cells of 158 x 44, five to a line, and a click on one still chooses it
+                // Grid: the same rows as cells of 158 x 22 in five columns of 77, and a click on one still chooses it. A star takes a
+                // press only where there is one, the tooltip has what the cell leaves out, and the count is of what is shown
+                star(1);
+                stars("A002\t1\n", "a star for the grid");
                 u.click("pages/library/grid");
                 u.run(2);
                 const double was = u.get("browse.perf");
-                u.clickAt(L.x + 161 + 60, L.y + 47 + 20);
-                CHECK(u.until([&] { return u.get("browse.perf") == 7; }), "the second cell of the grid's second line chose row %g, not 7", u.get("browse.perf"));
-                u.shot("library_grid");
-                u.click("pages/library/grid");
+                u.clickAt(L.x + 161 + 148, L.y + 25 + 11);   // where a starred one has its star, on the second column's second
+                CHECK(u.until([&] { return u.get("browse.perf") == 79; }), "the second cell of the grid's second column chose row %g, not 79", u.get("browse.perf"));
+                auto key = [&](Key k, double to, const char* what) {
+                    u.gui.keyDown(k, false, false);
+                    u.run(2);
+                    CHECK(u.get("browse.perf") == to, "%s in the grid went to row %g, not %g", what, u.get("browse.perf"), to);
+                };
+                key(KeyDown, 80, "Down");
+                key(KeyRight, 157, "Right");
+                key(KeyLeft, 80, "Left");
+                key(KeyUp, 79, "Up");
+                key(KeyLeft, 2, "Left");
+                key(KeyLeft, 2, "Left in the first column");
+                stars("A002\t1\n", "a press where a cell shows no star");
+                u.gui.mouseMove(L.x + 60, L.y + 25 + 11, false);
+                CHECK(u.gui.tipOf("pages/library/perfs").rfind("Vocal\n", 0) == 0 && u.gui.tipOf("pages/library/perfs").find("002\nMIDI: ") != std::string::npos, "the second cell's tooltip is \"%s\"",
+                      u.gui.tipOf("pages/library/perfs").c_str());
+                CHECK(u.until([&] { return u.data("live.browse.perf.count") == "384 performances"; }) && u.shows("pages/library/count_perf") && !u.shows("pages/library/head_name"), "over the grid it says \"%s\"",
+                      u.data("live.browse.perf.count").c_str());
+                u.st->setData("mark.drop", "\tcopy\t1\tA003,A009\t4");
+                CHECK(u.until([&] { return u.data("live.mark.perf") == "A003\t4\nA009\t4\n"; }), "the colours are \"%s\"", u.data("live.mark.perf").c_str());
                 u.run(2);
+                u.shot("library_grid");
+                u.st->setData("mark.drop", "\tcopy\t2\tA003,A009\t0");
+                CHECK(u.until([&] { return u.data("live.mark.perf").empty(); }), "the colours stayed");
+                u.set("browse.starred", 1);
+                CHECK(u.until([&] { return u.data("live.browse.perf.count") == "1 performance"; }) && u.shownRows("pages/library/perfs") == 1, "with the starred ones it says \"%s\"", u.data("live.browse.perf.count").c_str());
+                u.set("browse.starred", 0);
+                u.st->setData("live.browse.filter", "vocoder");
+                u.run(2);
+                u.shot("library_grid_few");
+                u.set("browse.grid", 0);   // a row to a line, to count them by
+                CHECK(u.until([&] { return u.data("live.browse.perf.count") == std::to_string(u.shownRows("pages/library/perfs")) + " performances"; }), "a search says \"%s\" of %d rows",
+                      u.data("live.browse.perf.count").c_str(), u.shownRows("pages/library/perfs"));
+                u.st->setData("live.browse.filter", "");
+                u.set("browse.grid", 1);
+                u.settle();
+                u.gui.wheel(L.x + 200, L.y + 100, 40, false);
+                u.run(2);
+                u.clickAt(L.x + 148, L.y + 25 + 11);
+                stars("", "a press on a cell's star");
+                u.click("pages/library/list");
+                u.run(2);
+                CHECK(u.get("browse.grid") == 0 && u.shows("pages/library/head_name"), "List left the grid");
                 u.clickAt(L.x + 60, L.y + (int)(was - 1) * 25 + 11);
                 CHECK(u.until([&] { return u.get("browse.perf") == was; }), "back in the list row %g did not load", was);
             }
@@ -2948,7 +3028,7 @@ int main() {
                   after - before, u.gui.listBuilds("bank.list") - after);
         }
 
-        // ---- a factory preset's right-click menu: read only, its attributes copy ----------------------
+        // ---- a factory preset's right-click menu: read only, its details copy -------------------------
         u.row("pages/library/banks", 0);
         u.settle();
         u.row("pages/library/perfs", 1, true);   // A002 Shaman
@@ -2959,16 +3039,27 @@ int main() {
               "a factory preset's Delete offered to delete it");
         u.click(M + "cancel");
         u.row("pages/library/perfs", 1, true);
-        u.choose("Edit Attributes");
-        CHECK(u.until([&] { return u.gui.modal() == "dialog_attributes" && u.data("item.name") == "Shaman"; }) && !u.shows(M + "ok"),
-              "a factory preset's attributes opened writable (\"%s\")", u.data("item.name").c_str());
+        u.choose("Preset Details");
+        CHECK(u.until([&] { return u.gui.modal() == "dialog_preset_details" && u.data("item.name") == "Shaman"; }) && !u.shows(M + "ok"),
+              "a factory preset's details opened writable (\"%s\")", u.data("item.name").c_str());
         u.click(M + "copy");
-        CHECK(u.until([&] { return u.data("live.message").rfind("Copied", 0) == 0; }), "Copy Attributes said \"%s\"", u.data("live.message").c_str());
+        CHECK(u.until([&] { return u.data("live.message").rfind("Copied", 0) == 0; }), "Copy Details said \"%s\"", u.data("live.message").c_str());
         u.click(M + "cancel");
-        CHECK(u.gui.modal().empty(), "Cancel did not close Attributes");
+        CHECK(u.gui.modal().empty(), "Cancel did not close Preset Details");
         u.row("pages/library/perfs", 2);   // a left-click after all that still loads, and lights its row alone
         CHECK(u.until([&] { return u.data("perf.name") == "Nightmare"; }), "a left-click after the right-click menus loaded \"%s\"", u.data("perf.name").c_str());
         CHECK(u.lit("pages/library/perfs", 2) && !u.lit("pages/library/perfs", 1), "after the right-click menus the lit row is not the loaded one");
+
+        // Several picked: the menu is for them all, so it has no Rename
+        u.st->setData("live.browse.perf.picked", "A002\nA003\n");
+        u.row("pages/library/perfs", 1, true);
+        {
+            const auto labels = u.gui.menuLabels();
+            CHECK(!labels.empty() && labels[0] == "2 performances" && std::find(labels.begin(), labels.end(), "Rename") == labels.end() &&
+                      std::find(labels.begin(), labels.end(), "Preset Details") != labels.end(), "two presets' menu opens with \"%s\"", labels.empty() ? "" : labels[0].c_str());
+        }
+        u.gui.keyDown(KeyEscape, false, false);
+        u.st->setData("live.browse.perf.picked", "");
 
         // Presets dragged onto a colour take it, and a click on the colour lists them alone
         {
@@ -3023,7 +3114,17 @@ int main() {
             CHECK(all.size() == 384, "the factory bank lists %d performances", (int)all.size());
             if (u.rect(box, fr)) {
                 int count = 0, place = 0;
-                CHECK(u.shownRows(list) == 16, "the browser shows %d rows with nothing typed", u.shownRows(list));
+                CHECK(u.shownRows(list) == 17, "the browser shows %d rows with nothing typed", u.shownRows(list));
+                // Clear Filters is there while something narrows the list, and lets all of it go
+                CHECK(!u.shows(L + "clear"), "Clear Filters shows with nothing to clear");
+                u.click(L + "starred");
+                filter("xyzzy");
+                CHECK(u.until([&] { return u.get("browse.filtered") == 1; }), "a search and the star filter nothing");
+                u.settle();
+                u.shot("library_empty");
+                u.click(L + "clear");
+                CHECK(u.until([&] { return u.data(kFilter).empty() && u.get("browse.starred") == 0 && u.get("browse.filtered") == 0; }) && u.shownRows(list) == 17,
+                      "Clear Filters left \"%s\", the star %g and %d rows", u.data(kFilter).c_str(), u.get("browse.starred"), u.shownRows(list));
                 // Nightmare is the one loaded and lit: a filter that leaves it out lights nothing, and the row left loads what it names
                 filter("shaman");
                 expect("shaman", "Shaman", count, place);
@@ -3036,8 +3137,8 @@ int main() {
                 for (const char* text : {"VOCAL", "b028", "zap", "xyzzy"}) {
                     filter(text);
                     expect(text, "Shaman", count, place);
-                    CHECK(u.shownRows(list) == std::min(count, 16), "\"%s\" shows %d rows, %d expected", text, u.shownRows(list), count);
-                    if (place >= 0 && place < 16) CHECK(u.lit(list, place), "\"%s\" does not light Shaman, row %d", text, place);
+                    CHECK(u.shownRows(list) == std::min(count, 17), "\"%s\" shows %d rows, %d expected", text, u.shownRows(list), count);
+                    if (place >= 0 && place < 17) CHECK(u.lit(list, place), "\"%s\" does not light Shaman, row %d", text, place);
                     else CHECK(!u.lit(list, 0) && !u.lit(list, 1), "\"%s\" lights a row though Shaman is not among them", text);
                     if (std::string(text) == "VOCAL") u.shot("library_filter");
                 }
@@ -3054,7 +3155,7 @@ int main() {
                 CHECK(u.data(kFilter) == "zap" && !u.gui.wantsKeys(), "Escape left \"%s\" in the filter, keys wanted %d", u.data(kFilter).c_str(), u.gui.wantsKeys());
                 // the cross at the box's right end empties it and leaves the box open for typing; the lit row is still Shaman's
                 u.clickAt(fr.x + fr.w - fr.h / 2, fr.y + fr.h / 2);
-                CHECK(u.data(kFilter).empty() && u.shownRows(list) == 16 && u.gui.wantsKeys(), "the cross left \"%s\", %d rows, keys wanted %d", u.data(kFilter).c_str(),
+                CHECK(u.data(kFilter).empty() && u.shownRows(list) == 17 && u.gui.wantsKeys(), "the cross left \"%s\", %d rows, keys wanted %d", u.data(kFilter).c_str(),
                       u.shownRows(list), u.gui.wantsKeys());
                 CHECK(u.lit(list, 1) && !u.lit(list, 2), "after the cross the lit row is not Shaman's");
                 u.typeKeys("nightmare", kFilter.c_str());
@@ -3079,7 +3180,7 @@ int main() {
                 u.run(3);
                 CHECK(u.shownRows(bank) == 2, "\"bass\" shows %d of the bank's rows, not 2", u.shownRows(bank));
                 u.row(bank, 1, true);
-                CHECK(u.data("item.context").rfind("2\tU3\tCharlie", 0) == 0, "the right-click on the second row left shown named \"%s\"", u.data("item.context").c_str());
+                CHECK(u.data("item.context").rfind("2\tU3\t3\tCharlie", 0) == 0, "the right-click on the second row left shown named \"%s\"", u.data("item.context").c_str());
                 u.presetMenuIs("Performance: Charlie", "a filtered user preset's");
                 u.gui.keyDown(KeyEscape, false, false);
                 u.run(2);
@@ -3094,7 +3195,7 @@ int main() {
         {   // a preset dragged onto a bank
             Rect from{}, to{};
             if (u.rect("pages/library/perfs", from) && u.rect("pages/library/banks", to))
-                u.drag(from.x + 80, from.y + 11, to.x + 40 - from.x - 80, to.y + bankRow * 25 - from.y);
+                u.drag(from.x + 80, from.y + 11, to.x + 40 - from.x - 80, to.y + u.bankShown(bankRow) * 25 - from.y);
             CHECK(u.until([&] { return u.lines("live.browse.perf.list") == 2; }), "a preset dragged onto its bank left %d there (%s)", u.lines("live.browse.perf.list"),
                   u.data("live.message").c_str());
             u.row("pages/library/perfs", 1, true);
@@ -3104,7 +3205,7 @@ int main() {
             CHECK(u.until([&] { return u.lines("live.browse.perf.list") == 1; }), "the copy was not deleted");
         }
 
-        // ---- a user preset's right-click menu: Rename, Edit Attributes, Paste Attributes, Delete --------
+        // ---- a user preset's right-click menu: Rename, Preset Details, Paste Details, Delete -----------
         u.row("pages/library/banks", bankRow);
         u.settle();
         u.row("pages/library/perfs", 0, true);
@@ -3117,18 +3218,29 @@ int main() {
         u.click(M + "rename");
         CHECK(u.until([&] { return u.data("live.browse.perf.list").find("\tZap Two\t") != std::string::npos; }), "Rename did not rename (%s)", u.data("live.message").c_str());
         u.row("pages/library/perfs", 0, true);
-        u.choose("Paste Attributes");
+        u.choose("Paste Details");
         CHECK(u.until([&] { return u.data("live.browse.perf.list").find("Zap Two\tVocal") != std::string::npos && u.get("item.category") == 19; }),
-              "Paste Attributes did not paste Shaman's Vocal");
+              "Paste Details did not paste Shaman's Vocal");
         u.settle();
         u.row("pages/library/perfs", 0, true);
-        u.choose("Edit Attributes");
-        CHECK(u.until([&] { return u.gui.modal() == "dialog_attributes" && u.data("item.name") == "Zap Two"; }) && u.shows(M + "ok"), "a user preset's attributes are not writable");
+        u.choose("Preset Details");
+        CHECK(u.until([&] { return u.gui.modal() == "dialog_preset_details" && u.data("item.name") == "Zap Two"; }) && u.shows(M + "ok"), "a user preset's details are not writable");
         u.settle();
         u.click(M + "category");
         u.choose("Bass");
+        u.click(M + "author");
+        u.fill("Ann");
+        u.click(M + "tags");
+        u.fill("warm, wide");
+        u.shot("dialog_preset_details");
         u.click(M + "ok");
-        CHECK(u.until([&] { return u.data("live.browse.perf.list").find("Zap Two\tBass") != std::string::npos; }), "Edit Attributes did not set Bass");
+        CHECK(u.until([&] { return u.data("live.browse.perf.list").find("Zap Two\tBass") != std::string::npos; }), "Preset Details did not set Bass");
+        u.settle();
+        u.row("pages/library/perfs", 0, true);
+        u.choose("Preset Details");
+        CHECK(u.until([&] { return u.data("item.author") == "Ann" && u.data("item.file_tags") == "warm, wide"; }), "Preset Details opened again with the author \"%s\", tags \"%s\"",
+              u.data("item.author").c_str(), u.data("item.file_tags").c_str());
+        u.click(M + "cancel");
         u.row("pages/library/perfs", 0);   // loads it (the rename moved nothing, but it is its own row now)
         u.settle();
         u.row("pages/library/perfs", 0, true);
@@ -3159,23 +3271,37 @@ int main() {
             u.st->setData("sysex.export", (tmp / "Library" / "Old.syx").u8string());
             CHECK(u.until([&] { return u.lineOf("bank.list", "Old") > 0; }), "a .syx in the library folder is not a bank");
             u.row("pages/library/banks", u.lineOf("bank.list", "Old"), true);
-            u.menuIs({"Bank: Old", "-", "Rename", "Delete", "Convert SysEx to Folder"}, "a .syx bank's");
+            u.menuIs({"Bank: Old", "-", "Rename", "Make SysEx Editable", "Delete"}, "a .syx bank's");
             u.gui.keyDown(KeyEscape, false, false);
-            // and its presets are read only: the dialogs say why
+            // and its presets are read only: the dialogs say why, and offer to make it editable
             u.row("pages/library/banks", u.lineOf("bank.list", "Old"));
             u.settle();
-            const std::pair<const char*, const char*> asks[] = {{"Rename", "dialog_rename"}, {"Delete", "dialog_delete"}, {"Edit Attributes", "dialog_attributes"}};
+            const std::pair<const char*, const char*> asks[] = {{"Rename", "dialog_rename"}, {"Delete", "dialog_delete"}, {"Preset Details", "dialog_preset_details"}};
             for (auto& [choice, dialog] : asks) {
                 u.row("pages/library/perfs", 0, true);
                 u.choose(choice);
-                CHECK(u.until([&] { return u.gui.modal() == dialog && u.get("item.readonly") == 1 && u.data("item.why").rfind("The Old bank is read only. Convert", 0) == 0; }) &&
-                          u.shows(M + "read_only"), "%s on a .syx bank's preset does not say why not (\"%s\")", choice, u.data("item.why").c_str());
+                CHECK(u.until([&] { return u.gui.modal() == dialog && u.get("item.readonly") == 2 && u.data("item.why").rfind("The Old bank is read only. Make Editable", 0) == 0; }) &&
+                          u.shows(M + "read_only") && u.shows(M + "editable"), "%s on a .syx bank's preset does not say why not (\"%s\")", choice, u.data("item.why").c_str());
                 u.settle();
                 u.shot((std::string("syx_") + dialog).c_str());
                 u.click(M + "cancel");
             }
-            fs::remove(tmp / "Library" / "Old.syx", ec);
-            CHECK(u.until([&] { return u.lineOf("bank.list", "Old") == 0; }), "the .syx is still a bank");
+            // Make Editable in one of them: the bank is a folder, and the dialog goes on about the preset there
+            u.row("pages/library/perfs", 0, true);
+            u.choose("Rename");
+            CHECK(u.until([&] { return u.gui.modal() == "dialog_rename" && u.get("item.readonly") == 2; }), "Rename did not open");
+            u.settle();
+            u.click(M + "editable");
+            CHECK(u.until([&] { return u.get("item.readonly") == 0 && there(tmp / "Library" / "Old"); }) && u.gui.modal() == "dialog_rename" && u.shows(M + "rename") && !u.shows(M + "editable"),
+                  "Make Editable said \"%s\"", u.data("live.message").c_str());
+            CHECK(!there(tmp / "Library" / "Old.syx") && u.get("browse.bank") == u.lineOf("bank.list", "Old"), "the .syx is still there, or its folder is not the bank browsed");
+            u.settle();
+            u.click(M + "name");
+            u.fill("Now Mine");
+            u.click(M + "rename");
+            CHECK(u.until([&] { return u.data("live.browse.perf.list").find("\tNow Mine\t") != std::string::npos; }), "Rename after Make Editable said \"%s\"", u.data("live.message").c_str());
+            fs::remove_all(tmp / "Library" / "Old", ec);
+            CHECK(u.until([&] { return u.lineOf("bank.list", "Old") == 0; }), "the folder is still a bank");
         }
         // The focused list's ring lies under what is on a higher layer: the status box over the Banks column's foot
         // covers the ring's right edge, which shows above the box
@@ -3376,7 +3502,7 @@ int main() {
             loads("Zap !");
 
             // Shift+F10 opens the selected row's menu, the row given to it as a right-click gives it
-            CHECK(reaches(KeyDown, 1) && key(KeyF10, true) && u.data("item.context").rfind("1\tA002\tShaman", 0) == 0, "Shift+F10 on Shaman's row named \"%s\"",
+            CHECK(reaches(KeyDown, 1) && key(KeyF10, true) && u.data("item.context").rfind("1\tA002\t002\tShaman", 0) == 0, "Shift+F10 on Shaman's row named \"%s\"",
                   u.data("item.context").c_str());
             CHECK(u.gui.menuLabels().size() > 2 && u.gui.menuLabels()[0] == "Performance: Shaman", "Shift+F10 on Shaman's row opened no menu of its own");
             {   // the menu names the keys that choose its items without it
@@ -3390,7 +3516,7 @@ int main() {
             CHECK(focus() == list && key(KeyF2) && u.until([&] { return u.gui.modal() == "dialog_rename"; }) && u.data("item.context").rfind("1\tA002", 0) == 0,
                   "F2 on Shaman's row opened \"%s\" for \"%s\"", u.gui.modal().c_str(), u.data("item.context").c_str());
             key(KeyEscape);
-            CHECK(u.gui.modal().empty() && focus() == list && key(KeyEnter) && u.until([&] { return u.gui.modal() == "dialog_attributes"; }),
+            CHECK(u.gui.modal().empty() && focus() == list && key(KeyEnter) && u.until([&] { return u.gui.modal() == "dialog_preset_details"; }),
                   "Enter on the row opened \"%s\", the focus on \"%s\"", u.gui.modal().c_str(), focus().c_str());
             key(KeyEscape);
             CHECK(key(KeyDelete) && u.until([&] { return u.gui.modal() == "dialog_delete"; }), "Delete on the row opened \"%s\"", u.gui.modal().c_str());
