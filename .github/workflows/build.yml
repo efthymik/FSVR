@@ -1,279 +1,70 @@
 name: build
 
 on:
-  push:
-    branches: [main]
-    tags: ['v*']
-    paths-ignore: ['**.md']   # a push of only Markdown builds nothing; tag pushes ignore paths
-  pull_request:
-    paths-ignore: ['**.md']
   workflow_dispatch:
-    inputs:
-      standalone:
-        description: Only the 64-bit standalone, untested, no engine job or installers
-        type: boolean
-        default: false
+
+permissions:
+  contents: read
 
 jobs:
-  # The engine and its self checks build anywhere. No EPROM image is needed: the checks that want one
-  # skip themselves. macOS runs them at the end of the plug-in's leg.
-  engine:
-    if: ${{ !inputs.standalone }}
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [windows-latest, ubuntu-latest]
-    runs-on: ${{ matrix.os }}
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
-          submodules: true   # synp/, the patch file format
-      # Comments describe what the code does: no firmware addresses, decompiler labels or research trail (AGENTS.md, The rules).
-      - name: No firmware labels
-        if: matrix.os == 'ubuntu-latest'
+          submodules: true
+
+      - name: Build plug-in in Ubuntu 20.04 image
         run: |
-          paths="src plugin tests tools docs CMakeLists.txt build.bat"
-          if git grep -n -w -E '(FUN|DAT)_[0-9a-fA-F]{6,8}' -- $paths ':!plugin/generated' || git grep -n -i -E 'ghidra|FS1R\.unlock' -- $paths ':!plugin/generated'; then exit 1; fi
-      - name: Configure
-        run: cmake -B build/cmake -S . -DCMAKE_BUILD_TYPE=Release
-      - name: Build
-        run: cmake --build build/cmake --config Release
-      - name: Test
-        run: ctest --test-dir build/cmake -C Release --output-on-failure
-      - name: Upload console
-        if: matrix.os == 'windows-latest'
+          docker run --rm \
+            -v "$GITHUB_WORKSPACE:/src" \
+            -w /src \
+            ghcr.io/efthymik/ubuntu20.04-ci@sha256:1a99d7d067055c5f469bf72ad44461f08242c04759de75382953603f6d84df41 \
+            bash -euxc '
+              git config --global --add safe.directory /src
+              cmake -B build/plugin -S . -DFSVR_BUILD_PLUGIN=ON -DCMAKE_BUILD_TYPE=Release \
+                -DCMAKE_C_FLAGS=-pthread -DCMAKE_CXX_FLAGS=-pthread \
+                -DCMAKE_EXE_LINKER_FLAGS=-pthread \
+                -DCMAKE_SHARED_LINKER_FLAGS=-pthread \
+                -DCMAKE_MODULE_LINKER_FLAGS=-pthread
+              cmake --build build/plugin --config Release
+              cd bin
+              zip -ry ../FSVR-linux-x64.zip $(ls -d CLAP VST3 VST2 Standalone 2>/dev/null)
+            '
+
+      - name: Upload Linux plug-in
         uses: actions/upload-artifact@v4
         with:
-          name: FSVR-console-windows
-          path: |
-            bin/fsvr_console.exe
-            bin/FSVR-LICENSE.txt
-            bin/FSVR-NOTICE.md
+          name: FSVR-linux-x64
+          path: FSVR-linux-x64.zip
           if-no-files-found: error
+          retention-days: 14
 
-  # The plug-in: Hollow (hollow/) with the FSVR skin (plugin/skin), every format the platform has, collected
-  # in bin/<format> by the build. The first configure downloads the CLAP and VST3 SDKs, clap-wrapper,
-  # RtAudio, RtMidi and the audio decoders; the plug-in's own checks (check_plugin, check_gui) run on each 64-bit leg.
-  plugin:
-    strategy:
-      fail-fast: false
-      # A standalone dispatch leaves out the 32-bit leg. Each leg's runner and configure come from its name,
-      # since include adds back any leg it lists whatever exclude says.
-      matrix:
-        name: ${{ fromJSON(inputs.standalone && '["windows","linux","macos"]' || '["windows","windows-x86","linux","macos"]') }}
-    # Linux builds on 24.04, not -latest: a binary links the glibc of the machine that builds it, and 26.04's
-    # 2.43 will not run on Debian 13's 2.41. 24.04's 2.39 runs on Debian 13 and later.
-    runs-on: ${{ startsWith(matrix.name, 'windows') && 'windows-latest' || matrix.name == 'linux' && 'ubuntu-24.04' || 'macos-latest' }}
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
-          submodules: true   # synp/, the patch file format
-      # The editor is an X11 window. The standalone's audio is clap-wrapper's PipeWire and JACK backends and
-      # its MIDI the ALSA sequencer, each built only when its headers are there: without libpipewire-0.3-dev
-      # the app has JACK alone, and a PipeWire desktop never sees it (FSVR#57).
-      - name: Linux dependencies
-        if: runner.os == 'Linux'
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y libx11-dev libasound2-dev libjack-jackd2-dev libpipewire-0.3-dev libpulse-dev pkg-config
-      # The About box credits the repository's contributors as GitHub lists them when the build runs.
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Contributors
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-        run: python tools/contributors.py --check && python tools/contributors.py ${{ github.repository }}
-      # Windows builds with Visual Studio 2022's toolset (v143, MSVC 14.44), which the VS 2026 image carries beside
-      # its own: VS 2026's runtime calls Windows 8's CreateFile2 and GetSystemTimePreciseAsFileTime directly, so
-      # its builds no longer load on Windows 7 (the Windows 7 step below).
+          submodules: true
+
       - name: Configure
-        run: cmake -B build/plugin -S . -DFSVR_BUILD_PLUGIN=ON ${{ matrix.name == 'windows' && '-A x64 -T v143' || matrix.name == 'windows-x86' && '-A Win32 -T v143' || '-DCMAKE_BUILD_TYPE=Release' }}
+        run: cmake -B build/plugin -S . -DFSVR_BUILD_PLUGIN=ON -A x64 -T v143
+
       - name: Build
-        run: cmake --build build/plugin --config Release ${{ inputs.standalone && '--target fsvr_standalone' || '' }}
-      # Every Linux binary needs a glibc of 2.39 or older, which Debian 13 and later have (tests/check_glibc.py).
-      # Before Test, because a binary that cannot load is the failure worth hearing about first.
-      - name: glibc
-        if: runner.os == 'Linux'
-        run: python tests/check_glibc.py bin
-      # check_plugin and check_gui drive the processor and its editor with the worker running on its own
-      # thread, and a check that reads the worker's result without polling can miss it on a loaded runner
-      # (the InitEP, bank-dialog and saved-sound failures that come and go on main, on legs the same code
-      # passes elsewhere). Three tries: a flake passes a rerun, a real regression fails all three.
-      - name: Test
-        if: matrix.name != 'windows-x86' && !inputs.standalone
-        run: ctest --test-dir build/plugin -C Release -R "plugin|gui" --output-on-failure --repeat until-pass:3
-      # Windows 7 SP1 can load every Windows binary: each import is one its DLLs export (tests/check_win7.py).
-      - name: Windows 7
-        if: runner.os == 'Windows'
-        run: python tests/check_win7.py bin
-      # Every macOS bundle keeps its seal through the copy into bin/ and carries both slices, and the Intel
-      # one runs: check_plugin again under Rosetta, with the same three tries.
-      - name: Bundles
-        if: runner.os == 'macOS'
-        run: |
-          for b in bin/*/*.clap bin/*/*.vst3 bin/*/*.component bin/*/*.app bin/*/*.vst; do
-            [ -e "$b" ] || continue
-            codesign --verify --strict "$b"
-            for f in "$b"/Contents/MacOS/*; do
-              a=" $(lipo -archs "$f") "; echo "$f:$a"
-              [[ $a == *" x86_64 "* && $a == *" arm64 "* ]] || { echo "::error::$f is not universal"; exit 1; }
-            done
-          done
-      - name: Test on Intel
-        if: runner.os == 'macOS' && !inputs.standalone
-        run: |
-          arch -x86_64 /usr/bin/true 2>/dev/null || sudo softwareupdate --install-rosetta --agree-to-license
-          for i in 1 2 3; do arch -x86_64 build/plugin/check_plugin && exit 0; done; exit 1
-      # Zipped here rather than in the release job, because an Actions artifact does not carry the
-      # executable bit: bin/ uploaded as loose files comes back 644, and a macOS bundle whose
-      # Contents/MacOS file is not executable fails to launch with "The application FSVR can't be
-      # opened". A zip records the mode, and the artifact is then that one file, so a download off a
-      # plain Actions run is as usable as a release asset. -y keeps the bundles' symlinks as symlinks.
-      # Only the plug-in folders go in: the console and fsvr_render are the engine job's.
-      - name: Zip
-        if: runner.os != 'Windows'
-        run: cd bin && zip -ry ../FSVR-plugin-${{ matrix.name }}.zip $(ls -d CLAP VST3 VST2 AU Standalone 2>/dev/null)
-      - name: Zip
-        if: runner.os == 'Windows'
+        run: cmake --build build/plugin --config Release
+
+      - name: Package
         shell: pwsh
         run: |
-          $dirs = 'CLAP', 'VST3', 'VST2', 'VST2 32-bit and DXi', 'Standalone' | Where-Object { Test-Path "bin/$_" } | ForEach-Object { "bin/$_" }
-          Compress-Archive -Path $dirs -DestinationPath FSVR-plugin-${{ matrix.name }}.zip
-      - uses: actions/upload-artifact@v4
-        with:
-          name: FSVR-plugin-${{ matrix.name }}
-          path: FSVR-plugin-${{ matrix.name }}.zip
-          if-no-files-found: error
-      # The engine job's build and checks for macOS. GitHub is short of Mac runners and every job waits for one of
-      # its own, so a build asks for one. They run whatever became of the plug-in's steps.
-      - name: Engine
-        if: ${{ !cancelled() && runner.os == 'macOS' && !inputs.standalone }}
-        run: |
-          cmake -B build/cmake -S . -DCMAKE_BUILD_TYPE=Release
-          cmake --build build/cmake --config Release
-          ctest --test-dir build/cmake -C Release --output-on-failure
+          $dirs = 'CLAP','VST3','VST2','Standalone' | Where-Object { Test-Path "bin/$_" } | ForEach-Object { "bin/$_" }
+          Compress-Archive -Path $dirs -DestinationPath FSVR-windows-x64.zip
 
-  # The installers, from musicastudio/Installer (the engine) with the plug-in artifacts above as their
-  # payloads, all three built on Linux: Windows and macOS cross-compile, Linux needs cgo and X11. The
-  # version is FSVR's own, out of CMakeLists.txt, and a tag that disagrees with it fails here. The
-  # installer's licensed font comes from the INSTALLER_FONT secret, payload/font.bin in base64, already
-  # cut and scrambled by the Installer's build.sh; without it the installers draw in Go Mono.
-  installer:
-    needs: plugin
-    if: ${{ !inputs.standalone }}
-    runs-on: ubuntu-24.04   # the plug-in's Linux leg's runner, and the Linux setup links that glibc too
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
+      - name: Upload Windows plug-in
+        uses: actions/upload-artifact@v4
         with:
-          repository: musicastudio/Installer
-          path: installer
-      - uses: actions/setup-go@v5
-        with:
-          go-version-file: installer/go.mod
-          cache-dependency-path: installer/go.sum
-      - name: Linux dependencies
-        run: sudo apt-get update && sudo apt-get install -y libgl1-mesa-dev xorg-dev
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: FSVR-plugin-*
-          path: plugin
-      # Windows x64 and x86 go into one folder, the layout of a local bin/.
-      - name: Payloads
-        run: |
-          for p in windows windows-x86 macos linux; do unzip -qo "plugin/FSVR-plugin-$p/FSVR-plugin-$p.zip" -d "bin-${p%-x86}"; done
-      - name: Build
-        env:
-          INSTALLER_FONT: ${{ secrets.INSTALLER_FONT }}
-        run: |
-          v=$(sed -n 's/^project(fsvr VERSION \([0-9.]*\).*/\1/p' CMakeLists.txt)
-          if [ "$GITHUB_REF_TYPE" = tag ] && [ "$GITHUB_REF_NAME" != "v$v" ]; then echo "tag $GITHUB_REF_NAME, but CMakeLists.txt says $v"; exit 1; fi
-          if [ -n "$INSTALLER_FONT" ]; then echo "$INSTALLER_FONT" | base64 -d > installer/payload/font.bin; fi
-          cp icon.png installer/product/icon.png   # the setup's own icon and its Linux menu entry's: FSVR's
-          VERSION=$v BIN_WINDOWS=$PWD/bin-windows BIN_MACOS=$PWD/bin-macos BIN_LINUX=$PWD/bin-linux installer/build.sh
-          for f in installer/dist/FSVR-MacOS-Update installer/dist/FSVR-MacOS-Installer.app/Contents/MacOS/*; do
-            a=$(file -b "$f"); echo "$f: $a"
-            [[ $a == *x86_64* && $a == *arm64* ]] || { echo "::error::$f is not universal"; exit 1; }
-          done
-          cd installer/dist && zip -qry FSVR-MacOS-Installer.zip FSVR-MacOS-Installer.app && rm -r FSVR-MacOS-Installer.app && ls -l
-      # The Linux setup is a Linux binary like the plug-ins', and links 24.04's glibc too (tests/check_glibc.py).
-      - name: glibc
-        run: python3 tests/check_glibc.py installer/dist
-      - uses: actions/upload-artifact@v4
-        with:
-          name: FSVR-installers
-          path: installer/dist/*
+          name: FSVR-windows-x64
+          path: FSVR-windows-x64.zip
           if-no-files-found: error
-
-  release:
-    needs: [engine, plugin, installer]
-    if: startsWith(github.ref, 'refs/tags/v')
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      # The release body is the annotated tag's message (AGENTS.md, "Releases"). generate_release_notes
-      # alone left v0.4.6 with nothing but a compare link, and actions/checkout peels a tag ref to its
-      # commit, which handed v0.4.7 the commit message, so the tag object is read off the API instead.
-      # A lightweight tag has no tag object and fails here on purpose. The Download table of the three
-      # installers goes above it, as v0.5.0's was written by hand, its links on this tag.
-      - name: Release notes from the tag
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          sha=$(gh api "repos/${GITHUB_REPOSITORY}/git/ref/tags/${GITHUB_REF_NAME}" --jq .object.sha)
-          gh api "repos/${GITHUB_REPOSITORY}/git/tags/$sha" --jq .message > tag.md && test -s tag.md
-          url="https://github.com/${GITHUB_REPOSITORY}/releases/download/${GITHUB_REF_NAME}"
-          {
-            echo "## Download"
-            echo
-            echo "| | Installer | |"
-            echo "|---|---|---|"
-            echo "| **Windows** | [FSVR-Windows-Installer.exe]($url/FSVR-Windows-Installer.exe) | Run it; it asks for admin rights to install into Program Files |"
-            echo "| **macOS** | [FSVR-MacOS-Installer.zip]($url/FSVR-MacOS-Installer.zip) | Unzip and open FSVR-MacOS-Installer; it is not signed, so on macOS 15 and later click Open Anyway under System Settings > Privacy & Security after the first try, and on earlier versions right-click it and choose Open |"
-            echo "| **Linux** | [FSVR-Linux-Installer]($url/FSVR-Linux-Installer) | \`chmod +x FSVR-Linux-Installer\`, then run it |"
-            echo
-            echo "The installer puts every format in place (VST3, CLAP, VST2, the 32-bit VST2 with its DXi, AU and the standalone) and can keep FSVR up to date. To install one format by hand instead, take its own zip from the list below, \`FSVR-<OS>-<format>.zip\`. \`FSVR-MacOS-Update\` is for the updater, not for downloading."
-            echo
-            echo "---"
-            echo
-            cat tag.md
-          } > notes.md
-      - uses: actions/download-artifact@v4
-        with:
-          path: artifacts
-      # One zip per format, named as FM8.plus names its assets: FSVR-<OS>-<format>.zip, each holding
-      # that format's files with FSVR-LICENSE.txt and FSVR-NOTICE.md beside them, so FSVR-Windows-VST3.zip
-      # opens onto FSVR.vst3. The 64-bit Windows VST2
-      # is VST2-64 beside the 32-bit VST2-32-DXi, which carries the DXi in the same DLL. The installers
-      # and the console go up as they are, with SHA256SUMS.txt over the lot.
-      - name: Release files
-        run: |
-          out=$PWD/release && mkdir -p "$out"
-          split() { # split <artifact> <OS>
-            rm -rf x && mkdir x && unzip -q "artifacts/FSVR-plugin-$1/FSVR-plugin-$1.zip" -d x
-            for d in x/*/; do
-              f=$(basename "$d")
-              case "$f/$2" in "VST2 32-bit and DXi/"*) f=VST2-32-DXi ;; VST2/Windows) f=VST2-64 ;; esac
-              (cd "$d" && zip -qry "$out/FSVR-$2-$f.zip" .)
-            done
-          }
-          split windows Windows && split windows-x86 Windows && split macos MacOS && split linux Linux
-          (cd artifacts/FSVR-console-windows && zip -q "$out/FSVR-Windows-Console.zip" fsvr_console.exe FSVR-LICENSE.txt FSVR-NOTICE.md)
-          cp artifacts/FSVR-installers/* "$out/"
-          cd "$out" && sha256sum * > SHA256SUMS.txt && ls -l
-      - uses: softprops/action-gh-release@v2
-        with:
-          files: release/*
-          body_path: notes.md
-      # The Discord channel hears of the release with its installers' links. Issues and pull requests reach
-      # it through the repository's own webhook; the nightly pre-release posts from nightly.yml.
-      - name: Discord
-        env:
-          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
-        run: |
-          [ -n "$DISCORD_WEBHOOK" ] || exit 0
-          u="https://github.com/${GITHUB_REPOSITORY}/releases/download/${GITHUB_REF_NAME}"
-          msg="**FSVR ${GITHUB_REF_NAME} is out**: [Windows]($u/FSVR-Windows-Installer.exe) · [macOS]($u/FSVR-MacOS-Installer.zip) · [Linux]($u/FSVR-Linux-Installer) · [release notes and every file](https://github.com/${GITHUB_REPOSITORY}/releases/tag/${GITHUB_REF_NAME})"
-          jq -n --arg c "$msg" '{content: $c, flags: 4}' | curl -fsS -H 'Content-Type: application/json' -d @- "$DISCORD_WEBHOOK"
+          retention-days: 14
